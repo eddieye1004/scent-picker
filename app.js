@@ -1530,7 +1530,11 @@ function buildWheel(cfg) {
     const rText = (WHEEL.r1i + WHEEL.r1o) / 2;
     const familyMid = famStart + (i + 0.5) * famStep;
     const familyMidNormalized = ((familyMid + 180) % 360 + 360) % 360 - 180;
+    const familyMidRad = familyMid * Math.PI / 180;
     const upright = familyMidNormalized <= 0;
+    /* 顶部／底部保留横排弧字；左右四个侧边大类改成正字竖排。
+       每个字单独落在浅弧上，只改坐标、不旋转字形，阅读顺序统一从上到下。 */
+    const isSide = Math.abs(Math.cos(familyMidRad)) > 0.5;
     const [tx0, ty0] = polar(rText, upright ? a0 : a1);
     const [tx1, ty1] = polar(rText, upright ? a1 : a0);
     const arcTextId = 'wheel-arc-' + (++wheelArcSeq);
@@ -1541,14 +1545,38 @@ function buildWheel(cfg) {
         + ' ' + tx1.toFixed(2) + ' ' + ty1.toFixed(2),
       fill: 'none', stroke: 'none',
     }));
-    const labelText = svgEl('text', { class: 'fam-arc-text', 'text-anchor': 'middle' });
+    const labelText = svgEl('text', {
+      class: 'fam-arc-text' + (isSide ? ' is-side' : ''),
+      'text-anchor': 'middle',
+    });
     const tp = svgEl('textPath', { href: '#' + arcTextId, startOffset: '50%' });
     tp.textContent = f.zh;
     labelText.appendChild(tp);
     g.appendChild(labelText);
-    /* 六族统一走同一条 rText=193 的圆弧 textPath：每个字的基线都沿圆切线，
-       不再给侧边另造“只转 ±15°”的逐字 upright 层。路径方向已按半盘翻转，
-       所以顶底横排保持不变，左右侧也是贴弧而非竖排堆字。 */
+    if (isSide) {
+      const chars = [...f.zh];
+      const [cx, cy] = polar(rText, familyMid);
+      const radialX = Math.cos(familyMidRad);
+      const radialY = Math.sin(familyMidRad);
+      /* 侧边字列用「等距竖向 + 正弦浅弧」：中字略向外弓，首尾收回。
+         比在 30° 扇区中线上取三个圆环点更竖直，也不会出现折线感。 */
+      chars.forEach((ch, j) => {
+        const t = (j - (chars.length - 1) / 2) / Math.max(1, (chars.length - 1) / 2);
+        const bow = 6 * (1 - t * t);
+        const x = cx + radialX * bow;
+        const y = cy + t * 22 + radialY * bow;
+        const charText = svgEl('text', {
+          class: 'fam-arc-upright-char',
+          x: x.toFixed(2),
+          y: y.toFixed(2),
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central',
+          'aria-hidden': 'true',
+        });
+        charText.textContent = ch;
+        g.appendChild(charText);
+      });
+    }
     svg.appendChild(g);
     outerG.push(g);
   });
@@ -2415,6 +2443,12 @@ function renderFamily() {
      行的顺序在 stage-lead 内部：胶囊 → 第 1 步 → 先闻方向，
      读起来是"回上一层"在前，标题在后。 */
   const stageTop = el('div', { class: 'stage-top' });
+  stageTop.appendChild(el('button', {
+    class: 'wheel-feeling-entry',
+    type: 'button',
+    /* 先回入口页确认，不因误触立即清掉已选家族与避雷答案。 */
+    onclick: () => showEntry(),
+  }, '按感觉选'));
 
   wrap.appendChild(el('div', { class: 'stage-lead' },
     stageTop,
@@ -2474,20 +2508,7 @@ function renderFamily() {
   /* 主路径先给圆盘与下一步；按感觉入口已移到首屏中央，不再藏在底部。 */
   wrap.appendChild(navBar('family'));
 
-  /* 第 6 屏「整族排除」在家族入口下**不出现**（实测 0/30 组合改变 top-3，
-     见 STEPS 里 dislikedFamilies 的 when）。但这里必须告诉用户它去哪了 ——
-     否则从情绪入口来的用户会发现自己少了一屏，以为出了 bug；
-     而家族入口的用户则完全不知道"整族划掉"这个能力存在。
-     说清两件事：① 你选的大类已经天然排除了别的族；② 真想排除就去点香调。 */
-  if (state.answers.family) {
-    wrap.appendChild(el('div', { class: 'term-note' },
-      '下一屏可点名不要的香调，如“不要香草”。'
-    ));
-  }
-
-  // 详情放按钮之后：先让用户能立刻前进，再给"这个大类是什么"的补充阅读。
-  // 反过来放的话，一选中家族说明区就把"下一步"顶到折叠线以下，
-  // 桌面 1440×900 实测按钮落在 1131px 处，必须滚动才点得到。
+  // 详情只在选中大类后出现：代表香材与风格集中在选中详情里，盘下不再堆说明。
   wrap.appendChild(familyPanel(state.answers.family));
   return wrap;
 }
@@ -2499,9 +2520,10 @@ function familyPanel(famId) {
     box.innerHTML = '';
     if (!fam) {
       box.classList.add('is-empty');
-      box.appendChild(el('p', { class: 'fam-empty' }, '上面转盘里挑一个大类，这里会展开它的代表香材、风格和使用场合'));
+      box.hidden = true;
       return;
     }
+    box.hidden = false;
     box.classList.remove('is-empty');
     box.appendChild(el('div', { class: 'fam-head' },
       el('span', { class: 'fam-group' }, GROUP_ZH[fam.group] || ''),
@@ -2852,21 +2874,13 @@ function deriveFromPreset(id) {
    这一屏的核心不是选项，是那张说明 —— 让用户看懂再选。
    数据覆盖 348/400，其余 52 瓶不参与这一维打分（不扣分）。 */
 const CONCENTRATIONS = [
-  { id: 'eau-de-cologne', zh: '古龙水 EDC', desc: '香精浓度约 2–4%；留香 1–3 小时，随时补喷，夏天最舒服' },
-  { id: 'eau-de-toilette', zh: '淡香水 EDT', desc: '香精浓度约 5–15%；留香 3–5 小时，日常通勤主力' },
-  { id: 'eau-de-parfum', zh: '淡香精 EDP', desc: '香精浓度约 15–20%；留香 5–8 小时，一瓶顶一天' },
-  { id: 'parfum', zh: '香精 Parfum', desc: '香精浓度约 20–30%；留香 8 小时以上，一两喷就够' },
+  { id: 'eau-de-cologne', zh: '古龙水', desc: '香精浓度约 2–4%；留香 1–3 小时，适合炎热天气' },
+  { id: 'eau-de-toilette', zh: '淡香水', desc: '香精浓度约 5–15%；留香 3–5 小时，日常通勤主力' },
+  { id: 'eau-de-parfum', zh: '淡香精', desc: '香精浓度约 15–20%；留香 5–8 小时，日常更持久' },
+  { id: 'parfum', zh: '香精', desc: '香精浓度约 20–30%；留香 8 小时以上，分量最浓' },
 ];
 
-/* 类型只改变散发展示，不参与打分：以“适中”档现有外圈为基准，
-   EDC / EDT / EDP / Parfum = 0.6 / 0.8 / 1.0 / 1.25。
-   浓度页的旧粒子场已在 Batch 5 B5 删除；这里只保留范围、透明度与 Parfum 脉冲。 */
-const CONCENTRATION_FX = {
-  'eau-de-cologne': { factor: .6, opacity: .35 },
-  'eau-de-toilette': { factor: .8, opacity: .5 },
-  'eau-de-parfum': { factor: 1, opacity: .65 },
-  'parfum': { factor: 1.25, opacity: .8, pulse: true },
-};
+/* 浓度类型只由用户独立选择，不参与五档扩散尺度的自动换算。 */
 
 /* ---------- 第 9 步：留香时长 ----------
    **这一屏的值全部是推断的。** 数据源没有持香实测字段，
@@ -4094,24 +4108,14 @@ function renderConcentration() {
   /* ---- ① 想让它在多远的地方闻得到：场景图 + 原生滑杆 ---- */
   wrap.appendChild(el('div', { class: 'chips-label' }, '想让它在多远的地方闻得到'));
 
-  /* 五档体感 + 每档一句白话。读数只写「适中：办公室里刚好」这种话，
-     不写「3/5」—— 新手要的是分量感，不是分数。 */
+  /* 五档只描述扩散距离；浓度类型是另一道独立选择，不在档位之间做自动映射。 */
   const LEVELS = [
     { v: 1, zh: '贴肤', hint: '只有贴近才闻得到' },
-    { v: 2, zh: '很淡', hint: '自己和身边人闻得到' },
-    { v: 3, zh: '适中', hint: '办公室里刚好' },
-    { v: 4, zh: '明显', hint: '进门会被注意到' },
-    { v: 5, zh: '很浓', hint: '一两喷就够' },
+    { v: 2, zh: '靠近', hint: '自己和身边人闻得到' },
+    { v: 3, zh: '交谈距离', hint: '面对面聊天时刚好' },
+    { v: 4, zh: '周围可闻', hint: '走进同一空间能察觉' },
+    { v: 5, zh: '更远可闻', hint: '在更大的空间里仍有存在感' },
   ];
-  /* 档位 → 大致对应的浓度类型（读数下那行灰字）。2、3 两档都落在
-     淡香水 EDT 的体感带里，所以「适中」对应的是 EDT 而不是 EDP。 */
-  const LEVEL_CONC = {
-    1: '古龙水 EDC',
-    2: '淡香水 EDT',
-    3: '淡香水 EDT',
-    4: '淡香精 EDP',
-    5: '香精 Parfum',
-  };
 
   /* ---- 场景图：中间人形剪影，周围向外扩散的同心波纹 ----
      整块 aria-hidden + pointer-events:none —— 波纹只做展示，不可点；
@@ -4122,59 +4126,34 @@ function renderConcentration() {
   const rippleMid = el('div', { class: 'conc-ripple', 'data-r': '2' });
   const rippleOut = el('div', { class: 'conc-ripple', 'data-r': '3' });
   const pulse = el('div', { class: 'conc-pulse' });
-  /* 背影剪影（Batch5 B4 重画）：viewBox 0 0 120 180，实际占位盒 120×180。
-     头椭圆 20×24（约占全身 1/7 高，不再是大头），下接一段可见脖颈（宽 14、长 13）；
-     肩线横向拉开到 60（远宽于颈），肩→腰收窄到 46、再微微外扩到胯；
-     两侧各一道手臂缝线，锁骨/后颈一片低透明度柔影（不是深色一团）。
-     三段同色相接无空段；不再使用保龄球瓶式的整块钟形。
-     雾层不动（B5 另腿负责），这里只重画人形本身。 */
+  /* 人物按照片里的站立标识小人稍作优化，只保留上半身：圆头、直身、双臂下垂。
+      不画领子、衣服、腿、下半身、五官或香水瓶；香雾从人物背后均匀扩散。 */
   const figure = el('div', { class: 'conc-figure', html:
-    '<svg viewBox="0 0 120 180" focusable="false">'
-    + '<defs><radialGradient id="conc-clav" cx="50%" cy="30%" r="68%">'
-    + '<stop offset="0%" stop-color="rgba(0,0,0,.26)"/>'
-    + '<stop offset="60%" stop-color="rgba(0,0,0,.12)"/>'
-    + '<stop offset="100%" stop-color="rgba(0,0,0,0)"/>'
-    + '</radialGradient></defs>'
-    + '<ellipse cx="60" cy="22" rx="10" ry="12"/>'
-    + '<path d="M54 30 C54 37 53.6 42 52.5 47 L67.5 47 C66.4 42 66 37 66 30 Z"/>'
-    + '<path d="M52 46 Q45 49 36 53 Q30.6 55 30 57 C30.4 60 34.6 63 35 67 C35.4 72 31.6 79 32 85 C32.4 92 36.2 98 37 104 C37.8 110 34 115 34 121 C34 131 38.4 140 39 148 C39.6 160 41.5 171 42 180 L78 180 C78.5 171 80.4 160 81 148 C81.6 140 86 131 86 121 C86 115 82.2 110 83 104 C83.8 98 87.6 92 88 85 C88.4 79 84.6 72 85 67 C85.4 63 89.6 60 90 57 Q89.4 55 84 53 Q75 49 68 46 Z"/>'
-    + '<path d="M37 66 C36 78 36 90 40 101" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1.4" stroke-linecap="round"/>'
-    + '<path d="M83 66 C84 78 84 90 80 101" fill="none" stroke="rgba(0,0,0,.20)" stroke-width="1.4" stroke-linecap="round"/>'
-    + '<ellipse cx="60" cy="52" rx="23" ry="7" fill="url(#conc-clav)" opacity="0.5"/>'
+    '<svg viewBox="0 0 140 110" focusable="false">'
+    + '<circle class="conc-figure-head" cx="70" cy="18" r="10"/>'
+    + '<path class="conc-figure-body" d="M61 30 L79 30 L84 34 L88 72 L81 73 L79 44 L79 96 L61 96 L61 44 L59 73 L52 72 L56 34 Z"/>'
     + '</svg>' });
-  /* 锁骨香雾是独立表现层：画布 116×80，锚点在锁骨中点上方 6px。
-     四层错位柔雾（空气 / 雾体 / 缕丝 / 柔光）共同随五档递增；
-     不再叠硬圆弧或 multiply 暗核，避免靶心感与颈部暗斑。 */
+  /* 香雾使用均匀径向扩散纹理，叠加极淡空气层与锁骨柔光；不使用方向性喷雾。 */
   const mist = el('div', { class: 'conc-mist', html:
-    '<div class="conc-mist-air"></div>'
+    '<img class="conc-mist-texture" src="./assets/conc-perfume-mist.png" alt="">'
+    + '<div class="conc-mist-air"></div>'
     + '<div class="conc-mist-body"></div>'
     + '<div class="conc-mist-wisp"></div>'
     + '<div class="conc-mist-bloom"></div>' });
   scene.append(glow, rippleIn, rippleMid, rippleOut, pulse, figure, mist);
 
-  /* 波纹直径 = 滑块档位 × 类型系数。16%（贴肤）→ 128%（铺过舞台），
+  /* 波纹直径 = 滑块档位。16%（贴肤）→ 128%（更远可闻），
      拖动时收连续值（1.00–5.00 都有），不按档跳；松手后再缓动吸附到整数档。
      CSS 的 max-width 再把所有场景层限制在视口宽减 32px。 */
   const paintScene = (v) => {
     const t = Math.min(1, Math.max(0, (Number(v) - 1) / 4));
-    const fx = CONCENTRATION_FX[state.answers.concentration];
-    const d = Number(((16 + t * (128 - 16)) * (fx ? fx.factor : 1)).toFixed(3));
+    const d = Number((16 + t * (128 - 16)).toFixed(3));
     scene.dataset.intensity = String(Math.min(5, Math.max(1, Math.round(Number(v)))));
     glow.style.width = (d * 0.5) + '%';
     rippleIn.style.width = (d * 0.42) + '%';
     rippleMid.style.width = (d * 0.72) + '%';
     rippleOut.style.width = d + '%';
     pulse.style.width = d + '%';
-  };
-
-  /* 类型切换只改散发层：半径由 paintScene 同步，Parfum 的第四圈在这里更新；
-     人物、滑杆、读数与其他答案都保持原地不动。 */
-  const paintTypeEffect = () => {
-    const fx = CONCENTRATION_FX[state.answers.concentration];
-    const opacity = fx ? fx.opacity : 0;
-    scene.style.setProperty('--conc-opacity', fx ? String(opacity) : '1');
-    scene.dataset.concentrationFx = fx ? state.answers.concentration : 'none';
-    pulse.classList.toggle('is-parfum', !!fx && !!fx.pulse);
   };
 
   /* ---- 原生滑杆：这一屏唯一的命中来源 ---- */
@@ -4201,14 +4180,12 @@ function renderConcentration() {
   };
 
   const read = el('div', { class: 'conc-read' });
-  const concLine = el('p', { class: 'conc-conc' });
   const paintRead = () => {
     const v = Number(state.answers.intensity);
     const L = LEVELS.find((x) => x.v === v) || LEVELS[2];
     read.innerHTML = '';
     read.appendChild(el('b', {}, L.zh));
     read.appendChild(el('span', {}, '：' + L.hint));
-    concLine.textContent = '大致对应：' + (LEVEL_CONC[v] || LEVEL_CONC[3]);
     slider.setAttribute('aria-valuetext', L.zh + '：' + L.hint);
     paintTicks();
   };
@@ -4296,12 +4273,11 @@ function renderConcentration() {
   });
 
   paintScene(state.answers.intensity);
-  paintTypeEffect();
   paintRead();
   wrap.appendChild(scene);
   wrap.appendChild(el('div', { class: 'conc-slider-wrap' }, slider, ticks));
   wrap.appendChild(read);
-  wrap.appendChild(concLine);
+  wrap.appendChild(el('p', { class: 'conc-scale-note' }, '刻度为距离体感示意，非实测扩散范围'));
 
   /* ---- ② 按香水类型筛选（EDC / EDT / EDP / Parfum） ---- */
   wrap.appendChild(el('div', { class: 'chips-label', style: 'margin-top:20px' },
@@ -4310,11 +4286,7 @@ function renderConcentration() {
     state.answers.concentration = id;
     const inferred = CONC_TO_LONGEVITY[id];
     if (inferred != null) state.answers.longevity = inferred;
-    /* 只写 state 并原地刷新散发效果，不整屏 render()：choiceGrid 自己会把
-     选中态刷到整组；滑杆、读数与人物保持不动，其他屏的答案一个都不碰。 */
-    paintScene(Number(slider.value));
-    paintTypeEffect();
-    firePulse();
+    /* 类型是独立答案：不重写滑杆档位、不改扩散尺度，也不整屏重绘。 */
   });
   wrap.appendChild(grid);
 
