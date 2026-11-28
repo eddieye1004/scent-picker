@@ -838,6 +838,19 @@ ok('批 3-2a 空态盘心保持 is-idle 引导态',
   !!appRoot.querySelector('.disc-hub')
     && appRoot.querySelector('.disc-hub').classList.contains('is-idle'),
   appRoot.querySelector('.disc-hub')?.className);
+ok('P1-5 圆盘顶部只有一条操作指引',
+  appRoot.querySelectorAll('.stage-lead .q-help').length === 1,
+  `指引 ${appRoot.querySelectorAll('.stage-lead .q-help').length} 条`);
+ok('P1-5「按感觉选」是独立文字按钮',
+  appRoot.querySelectorAll('.wheel-feeling-entry').length === 1
+  && appRoot.querySelector('.wheel-feeling-entry')?.textContent === '按感觉选'
+  && appRoot.querySelector('.wheel-feeling-entry')?.tagName === 'BUTTON',
+  appRoot.querySelector('.wheel-feeling-entry')?.textContent || '(无按钮)');
+ok('P1-5 未选大类时盘下不堆空态提示框与说明',
+  appRoot.querySelectorAll('.term-note').length === 0
+  && !!appRoot.querySelector('.fam-panel')
+  && appRoot.querySelector('.fam-panel').hidden === true,
+  `term-note ${appRoot.querySelectorAll('.term-note').length} / fam-panel hidden ${appRoot.querySelector('.fam-panel')?.hidden}`);
 
 /* 扇形本体必须自己挂着点击 —— 只把事件绑在标签上的话，
    用户戳扇区那一大块面积会毫无反应，等于"看起来能点"。 */
@@ -868,6 +881,13 @@ ok('点扇形本体选中了家族', checkedCount >= 1, `选中 ${checkedCount} 
    点外圈若只是高亮、不展开下一层，那就还是一层圆盘。 */
 const midAfter = appRoot.querySelectorAll('.disc-sector.lvl2');
 ok('选中家族后中圈展开子家族', midAfter.length > 0, `中圈扇区 ${midAfter.length}`);
+ok('P1-5 选中详情承接代表香材与风格说明，盘下不再堆第二条说明',
+  !!appRoot.querySelector('.fam-panel')
+  && appRoot.querySelector('.fam-panel').hidden === false
+  && /代表香材/.test(appRoot.querySelector('.fam-panel').textContent)
+  && appRoot.querySelector('.fam-panel').textContent.length > 0
+  && appRoot.querySelectorAll('.term-note').length === 0,
+  appRoot.querySelector('.fam-panel')?.textContent.slice(0, 80) || '(无详情)');
 
 /* ---- 盘心示意图（需求③）：香材剖面标本条 ----
    旧版只在"已选定"时才画，于是"常态与选中态要区分"这句话无从落地。
@@ -1046,18 +1066,33 @@ ok('批 3-1a 中圈弧字层已删除（不再露出胶囊残字）',
   appRoot.querySelectorAll('.sub-arc-text').length === 0);
 ok('批 3-1a 中圈只保留胶囊文字',
   appRoot.querySelectorAll('.sub-arc-btn .zh').length > 0);
-ok('Batch 5 B1 外圈六名统一走主题弧字，无侧边竖排替代层',
+ok('Batch 5 B1 外圈顶底横排弧字，左右四族为正字竖排',
   appRoot.querySelectorAll('.fam-arc-text textPath').length === 6
+    && appRoot.querySelectorAll('.fam-arc-text.is-side').length === 4
+    && appRoot.querySelectorAll('.fam-arc-upright-char').length === 12
     && appRoot.querySelectorAll('.sector-g.lvl1').length === 6
-    && appRoot.querySelectorAll('.fam-arc-guide').length === 6
-    && appRoot.querySelectorAll('.fam-arc-upright-char').length === 0
-    && appRoot.querySelectorAll('.fam-arc-text.is-side').length === 0,
-  `textPath ${appRoot.querySelectorAll('.fam-arc-text textPath').length} 条 / 弧轨 ${appRoot.querySelectorAll('.fam-arc-guide').length} 条`);
+    && appRoot.querySelectorAll('.fam-arc-guide').length === 6,
+  `弧字 ${appRoot.querySelectorAll('.fam-arc-text textPath').length} 条 / 竖排字 ${appRoot.querySelectorAll('.fam-arc-upright-char').length} 个`);
+const sideFamGroups = [...appRoot.querySelectorAll('.sector-g.lvl1')]
+  .filter((g) => g.querySelector('.fam-arc-text.is-side'));
+ok('P1-5 左右大类逐字正立，沿浅弧自上而下且弧度柔和',
+  sideFamGroups.length === 4 && sideFamGroups.every((g) => {
+    const chars = [...g.querySelectorAll('.fam-arc-upright-char')];
+    if (chars.length !== 3 || chars.some((c) => c.getAttribute('transform'))) return false;
+    const ys = chars.map((c) => Number(c.getAttribute('y')));
+    const xs = chars.map((c) => Number(c.getAttribute('x')));
+    const midBow = Math.abs(xs[1] - (xs[0] + xs[2]) / 2);
+    return ys[1] - ys[0] > 18 && ys[2] - ys[1] > 18 && midBow > 3;
+  }),
+  '4 组 × 3 字，y 等距、中字外弓、无 transform');
 const famGuides = [...appRoot.querySelectorAll('.fam-arc-guide')];
 ok('Batch 5 B1 上下半盘各三条同向弧轨，左上美食调不倒字',
   famGuides.filter((g) => /A 193 193 0 0 1/.test(g.getAttribute('d'))).length === 3
     && famGuides.filter((g) => /A 193 193 0 0 0/.test(g.getAttribute('d'))).length === 3,
   `顺/逆弧轨 ${famGuides.filter((g) => /A 193 193 0 0 1/.test(g.getAttribute('d'))).length}/${famGuides.filter((g) => /A 193 193 0 0 0/.test(g.getAttribute('d'))).length}`);
+ok('P1-5 弧字使用可辨的切向字距，三字串也跨出明显圆心角',
+  /\.wheel \.fam-arc-text\s*\{[^}]*font-size:\s*16px[^}]*letter-spacing:\s*\.75em/.test(fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8')),
+  'font-size 16px / letter-spacing .75em');
 const specimens = [...appRoot.querySelectorAll('.hub-specimen-item .specimen-svg')];
 ok('Batch 5 B2 当前图标是 24×24 同一视框',
   specimens.length === 1 && specimens.every((s) => s.getAttribute('viewBox') === '0 0 24 24'),
@@ -1248,6 +1283,13 @@ ok('换小类后旧图标退出 DOM，盘心仍只有 1 枚',
     /* 桩的 querySelectorAll 不支持后代选择器（见文件开头的说明），
        所以这里按 .disc-sector.lvl1 取全集再过滤，不要写 `.label-layer .disc-sector`。 */
     String(appRoot.querySelectorAll('.disc-sector.lvl1').filter((b) => b.getAttribute('aria-checked') === 'true').length));
+  ok('P1-5 连续切两种小类再切大类，盘心无残影或旧图标',
+    appRoot.querySelectorAll('.hub-specimen-item').length === 0
+      && appRoot.querySelectorAll('.hub-glyph svg').length === 0
+      && appRoot.querySelectorAll('.hub-emblem svg').length === 1
+      && appRoot.querySelector('.disc-hub').classList.contains('has-emblem')
+      && !appRoot.querySelector('.disc-hub').classList.contains('has-glyph'),
+    `specimen ${appRoot.querySelectorAll('.hub-specimen-item').length} / glyph ${appRoot.querySelectorAll('.hub-glyph svg').length} / emblem ${appRoot.querySelectorAll('.hub-emblem svg').length}`);
 
   /* 把状态还原成「有家族 + 有小类」，后面的流程断言才有东西可走 */
   appRoot.querySelectorAll('.sector-g')[0].dispatch('click');
@@ -1457,6 +1499,40 @@ ok('换小类后旧图标退出 DOM，盘心仍只有 1 枚',
   await new Promise((r) => setTimeout(r, 500));
   appRoot.querySelectorAll('.disc-sector.lvl2')[0].dispatch('click');
   await new Promise((r) => setTimeout(r, 400));
+
+  /* 顶部「按感觉选」先回入口确认，不因误触清掉已有路径答案。 */
+  const keptPath = JSON.stringify({
+    family: appMod.__state.answers.family,
+    subfamily: appMod.__state.answers.subfamily,
+    direction: appMod.__state.answers.direction,
+    unwanted: appMod.__state.answers.unwanted,
+    noSmell: appMod.__state.answers.noSmell,
+  });
+  appRoot.querySelector('.wheel-feeling-entry').dispatch('click');
+  await new Promise((r) => setTimeout(r, 250));
+  ok('P1-5 点顶部「按感觉选」先回入口，不清已有家族与避雷答案',
+    stepId() === 'entry' && JSON.stringify({
+      family: appMod.__state.answers.family,
+      subfamily: appMod.__state.answers.subfamily,
+      direction: appMod.__state.answers.direction,
+      unwanted: appMod.__state.answers.unwanted,
+      noSmell: appMod.__state.answers.noSmell,
+    }) === keptPath,
+    `step ${stepId()} / kept ${JSON.stringify({
+      family: appMod.__state.answers.family,
+      subfamily: appMod.__state.answers.subfamily,
+      direction: appMod.__state.answers.direction,
+      unwanted: appMod.__state.answers.unwanted,
+      noSmell: appMod.__state.answers.noSmell,
+    }) === keptPath}`);
+  appRoot.querySelectorAll('.entry-card')[1].dispatch('click');
+  await new Promise((r) => setTimeout(r, 400));
+  ok('从入口重选香型圆盘可恢复原选择，不产生重复路径状态',
+    stepId() === 'family'
+      && appMod.__state.answers.family === 'citrus'
+      && !!appMod.__state.answers.subfamily
+      && appRoot.querySelectorAll('.disc-sector.lvl1').filter((b) => b.getAttribute('aria-checked') === 'true').length === 1,
+    `step ${stepId()} / family ${appMod.__state.answers.family} / sub ${appMod.__state.answers.subfamily}`);
 }
 
 /* ==== 圆盘 → 底噪的接线（v7 第 1 步的增量，不是取回的那块）====
@@ -2218,18 +2294,47 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('场景图存在且整块 aria-hidden（波纹只做展示）',
     !!scene && scene.attrs['aria-hidden'] === 'true',
     scene ? String(scene.attrs['aria-hidden']) : '(无场景图)');
-  ok('场景图里是人形剪影 + 三个不绘制的扩散状态节点，且没有一个 button',
+  ok('场景图保留标准 pictogram 标识人物、香雾与三个不绘制的扩散状态节点，且没有一个 button',
     !!scene
-    && scene.querySelectorAll('svg').length === 1
+    && scene.querySelectorAll('.conc-figure').length === 1
+    && scene.querySelectorAll('.conc-figure-head').length === 1
+    && scene.querySelectorAll('.conc-figure-body').length === 1
+    && scene.querySelectorAll('.conc-figure-line').length === 0
+    && scene.querySelectorAll('.conc-mist-texture').length === 1
+    && scene.querySelectorAll('.conc-mist-spray').length === 0
     && scene.querySelectorAll('.conc-ripple').length === 3
     && scene.querySelectorAll('button').length === 0,
-    `svg ${scene ? scene.querySelectorAll('svg').length : 0} / `
+    `figure ${scene ? scene.querySelectorAll('.conc-figure').length : 0} / `
+    + `head ${scene ? scene.querySelectorAll('.conc-figure-head').length : 0} / `
+    + `body ${scene ? scene.querySelectorAll('.conc-figure-body').length : 0} / `
+    + `mist texture ${scene ? scene.querySelectorAll('.conc-mist-texture').length : 0} / `
     + `ripples ${scene ? scene.querySelectorAll('.conc-ripple').length : 0} / `
     + `buttons ${scene ? scene.querySelectorAll('button').length : 0}`);
+
+  ok('香雾使用均匀径向扩散纹理与柔化层，不再使用湍流毛边',
+    !!scene
+    && scene.querySelectorAll('.conc-mist-texture').length === 1
+    && scene.querySelectorAll('feTurbulence').length === 0
+    && scene.querySelectorAll('feDisplacementMap').length === 0,
+    `texture ${scene ? scene.querySelectorAll('.conc-mist-texture').length : 0} / turbulence ${scene ? scene.querySelectorAll('feTurbulence').length : 0}`);
+  ok('香雾均匀向四周扩散，没有点状粒子、细烟线或方向性喷雾',
+    !!scene
+    && scene.querySelectorAll('.conc-mist-texture').length === 1
+    && scene.querySelectorAll('.mist-veils path').length === 0
+    && scene.querySelectorAll('.mist-threads path').length === 0
+    && scene.querySelectorAll('.mist-droplets circle').length === 0,
+    `texture ${scene ? scene.querySelectorAll('.conc-mist-texture').length : 0} / veils ${scene ? scene.querySelectorAll('.mist-veils path').length : 0} / threads ${scene ? scene.querySelectorAll('.mist-threads path').length : 0} / droplets ${scene ? scene.querySelectorAll('.mist-droplets circle').length : 0}`);
 
   /* ---- 3-5a：固定舞台与人物/涟漪同心（几何规则由真实浏览器另行验收）---- */
   const concCss = fs.readFileSync(path.join(ROOT, 'styles/src/90-quiz-v6.css'), 'utf8');
   const mistCss = fs.readFileSync(path.join(ROOT, 'styles/src/104-batch4-wheel-concentration.css'), 'utf8');
+  ok('人物是实心几何 pictogram，雾层位于人物后方向外散发',
+    /\.conc-figure circle,\s*\.conc-figure path\s*\{[^}]*fill:\s*var\(--ink-2/.test(mistCss)
+    && !/\.conc-figure circle,\s*\.conc-figure path\s*\{[^}]*fill:\s*none/.test(mistCss)
+    && /\.conc-figure\s*\{[^}]*z-index:\s*4/.test(mistCss)
+    && /\.conc-mist\s*\{[^}]*z-index:\s*3/.test(mistCss)
+    && scene.querySelectorAll('.conc-figure-body').length === 1,
+    'solid upper-body pictogram / mist behind figure');
   const sceneRule = (concCss.match(/\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   const mobileSceneRule = (concCss.match(/@media\s*\(max-width:\s*620px\)[\s\S]*?\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   ok('浓度舞台桌面 280×280、手机 240×240，且溢出可见',
@@ -2246,54 +2351,17 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && /margin:\s*auto/.test(centerRule) && /translate:\s*-50%\s+-50%/.test(centerRule)
     && /aspect-ratio:\s*1\s*\/\s*1/.test(centerRule) && !/\btransform\s*:/.test(centerRule),
     centerRule.trim());
-  const figureRule = (concCss.match(/\.conc-figure\s*\{([^}]*)\}/s) || [])[1] || '';
-  ok('人物 120×180、z-index 3，与涟漪共用舞台中心',
-    /position:\s*absolute/.test(figureRule) && /inset:\s*0/.test(figureRule)
-    && /width:\s*120px/.test(figureRule) && /height:\s*180px/.test(figureRule)
-    && /z-index:\s*3/.test(figureRule) && /margin:\s*auto/.test(figureRule)
-    && /right:\s*auto/.test(figureRule) && /bottom:\s*auto/.test(figureRule)
-    && /translate:\s*-50%\s+-50%/.test(figureRule)
-    && /padding:\s*0/.test(figureRule) && /pointer-events:\s*none/.test(figureRule),
-    figureRule.trim());
-  const svg = scene.querySelector('svg');
-  const ellipses = scene.querySelectorAll('ellipse');
-  const head = ellipses[0];
-  const collar = ellipses[1];
-  const paths = scene.querySelectorAll('path');
-  const neck = paths[0];
-  const body = paths[1];
-  const seams = paths.slice(2);
-  const viewBox = String(svg?.attrs.viewBox || '').split(/\s+/).map(Number);
+  ok('人物与雾共用舞台中心，雾锚点落在锁骨位置',
+    /left:\s*calc\(50%\s*-\s*110px\)/.test(mistCss)
+    && /top:\s*calc\(50%\s*-\s*49px\)/.test(mistCss)
+    && /transform-origin:\s*110px\s+49px/.test(mistCss)
+    && scene.querySelectorAll('.conc-figure').length === 1,
+    'mist origin = stage center / one figure');
   const pulseFrames = (concCss.match(/@keyframes\s+conc-pulse\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
-  const neckD = String(neck?.attrs.d || '');
-  const bodyD = String(body?.attrs.d || '');
-  /* Batch 5 腿 B4 重画：人形结构逐条钉死（这些正是 Eddie 真机判「不像人」的四处）。
-     头 ~1/7、颈窄于头、肩线远宽于颈、肩→腰收窄、两道路径作手臂缝、锁骨柔影。
-     断言读节点属性（头椭圆尺寸 + 路径坐标 + 缝线/柔影是否存在），不靠肉眼看图。 */
-  ok('人形剪影重画达标：头约占 1/7、头颈分明、宽肩线、肩→腰收窄、两侧手臂缝、锁骨为淡柔影',
-    viewBox.length === 4 && viewBox[2] === 120 && viewBox[3] === 180
-    && scene.querySelectorAll('svg').length === 1
-    /* 头：椭圆 rx10×ry12（高 24 ≈ 180 的 1/7.5），水平居中 60 */
-    && Number(head?.attrs.cx) === 60
-    && Number(head?.attrs.rx) === 10 && Number(head?.attrs.ry) === 12
-    && (Number(head?.attrs.ry) * 2) / 180 > 1 / 8
-    && (Number(head?.attrs.ry) * 2) / 180 < 1 / 6
-    /* 颈：下宽 15（67.5−52.5），窄于头宽 20 —— 头颈分明有可见脖颈 */
-    && /^M54 30/.test(neckD) && /L67\.5 47/.test(neckD)
-    /* 肩：肩线左右到 x30/x90（肩宽 60），远宽于颈宽 15 */
-    && /Q30\.6 55 30 57/.test(bodyD) && /90 57/.test(bodyD)
-    /* 腰：收到 x37/x83（腰宽 46）< 肩宽 60，肩到腰明确收窄 */
-    && /37 104/.test(bodyD) && /83 104/.test(bodyD)
-    /* 手臂：两侧各一道路径（带 stroke、无填充），剪影两侧因此有手臂线 */
-    && seams.length === 2
-    && seams.every((p) => p.attrs.fill === 'none' && !!p.attrs.stroke)
-    /* 锁骨影：柔光椭圆、低不透明度（≤.6），不是一团深色淤青 */
-    && !!collar && /^url\(#/.test(String(collar.attrs.fill || ''))
-    && Number(collar.attrs.opacity) <= 0.6
-    /* pulse 动画只写 scale，不写 translate（回到本条的几何前提） */
-    && /scale\(\.9\)/.test(pulseFrames) && /scale\(1\.22\)/.test(pulseFrames)
+  ok('浓度扩散保留一次性柔光反馈，且不使用位移动画',
+    /scale\(\.9\)/.test(pulseFrames) && /scale\(1\.22\)/.test(pulseFrames)
     && !/translate/.test(pulseFrames),
-    `viewBox ${svg?.attrs.viewBox} / head ${head?.attrs.rx}×${head?.attrs.ry} / neckD ${neckD.slice(0, 14)} / seams ${seams.length} / 锁骨影 ${collar && collar.attrs.opacity}`);
+    'conc-pulse scale .9 → 1.22');
 
   /* 滑杆：唯一命中来源，原生语义齐全。 */
   const slider = appRoot.querySelector('.conc-slider');
@@ -2305,29 +2373,31 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('滑杆初值等于当前答案（默认 3）',
     Number(slider.value) === Number(appMod.__state.answers.intensity),
     `滑杆 ${slider.value} / state ${appMod.__state.answers.intensity}`);
-  ok('滑杆 aria-valuetext 是白话档名（读屏不念 3/5）',
-    /适中/.test(String(slider.attrs['aria-valuetext']))
+  ok('滑杆 aria-valuetext 是距离描述（读屏不念 3/5）',
+    /交谈距离/.test(String(slider.attrs['aria-valuetext']))
     && !/\d\s*\/\s*5/.test(String(slider.attrs['aria-valuetext'])),
     String(slider.attrs['aria-valuetext']));
 
-  /* 刻度：五档白话名，点刻度直接跳档；不进 tab 序、对读屏隐藏。 */
+  /* 刻度：五档距离描述，点刻度直接跳档；不进 tab 序、对读屏隐藏。 */
   const ticks = appRoot.querySelectorAll('.conc-tick');
-  ok('五个刻度：贴肤/很淡/适中/明显/很浓',
-    ticks.length === 5 && ticks.map((t) => t.textContent).join(',') === '贴肤,很淡,适中,明显,很浓',
+  ok('五个刻度：贴肤/靠近/交谈距离/周围可闻/更远可闻',
+    ticks.length === 5 && ticks.map((t) => t.textContent).join(',') === '贴肤,靠近,交谈距离,周围可闻,更远可闻',
     ticks.map((t) => t.textContent).join(','));
   ok('刻度不进 tab 序且对读屏隐藏（键盘与读屏只走滑杆）',
     ticks.length === 5 && ticks.every((t) => t.attrs.tabindex === '-1' && t.attrs['aria-hidden'] === 'true'),
     ticks.map((t) => `${t.attrs.tabindex}/${t.attrs['aria-hidden']}`).join(' '));
 
   const read = appRoot.querySelector('.conc-read');
-  const concLine = appRoot.querySelector('.conc-conc');
-  ok('读数只写白话「适中：办公室里刚好」，不写「3/5」',
-    !!read && read.textContent === '适中：办公室里刚好'
+  const scaleNote = appRoot.querySelector('.conc-scale-note');
+  ok('读数只写距离体感，不写「3/5」',
+    !!read && read.textContent === '交谈距离：面对面聊天时刚好'
     && !/\d\s*\/\s*\d/.test(read.textContent),
     read ? read.textContent : '(无读数)');
-  ok('读数下有一行灰字「大致对应：淡香水 EDT」',
-    !!concLine && concLine.textContent === '大致对应：淡香水 EDT',
-    concLine ? concLine.textContent : '(无灰字)');
+  ok('刻度标明是体感示意，且没有档位到浓度类型的自动对应文案',
+    !!scaleNote && scaleNote.textContent === '刻度为距离体感示意，非实测扩散范围'
+    && !appRoot.querySelector('.conc-conc')
+    && !/大致对应|自动等同/.test(getStepText()),
+    scaleNote ? scaleNote.textContent : '(无体感示意标注)');
 
   /* 旧扩散场的按钮/环/读数不得复活（它们的命中问题正是这次改版的起因）。 */
   const residue = appRoot.querySelectorAll('.diffuse-hit').length
@@ -2339,19 +2409,18 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   /* 点刻度直接跳档：state、滑杆值、读数一次到位。 */
   ticks[4].dispatch('click');
   await new Promise((r) => setTimeout(r, 60));
-  ok('点「很浓」刻度直接跳到第 5 档',
+  ok('点「更远可闻」刻度直接跳到第 5 档',
     Number(appMod.__state.answers.intensity) === 5 && slider.value === '5',
     `state ${appMod.__state.answers.intensity} / 滑杆 ${slider.value}`);
-  ok('跳档后读数与灰字都换成第 5 档的',
-    read.textContent === '很浓：一两喷就够' && concLine.textContent === '大致对应：香精 Parfum',
-    `${read.textContent} / ${concLine.textContent}`);
+  ok('跳档后读数换成第 5 档的距离描述',
+    read.textContent === '更远可闻：在更大的空间里仍有存在感',
+    read.textContent);
 
-  /* 波纹半径跟档位走（半径=扩散距离）：外圈直径随档位增大。
-     （.conc-pulse 的宽与外圈同值，用单一 class 选择器取它，桩不支持复合选择器。） */
+  /* 波纹半径跟档位走（半径=扩散距离）：外圈直径随档位增大。 */
   const pulse = appRoot.querySelector('.conc-pulse');
   const wideAt5 = parseFloat(String(pulse.style.width));
   slider.value = '2';
-  slider.dispatch('input'); /* 方向键与滑杆换值同走 input 事件 */
+  slider.dispatch('input');
   await new Promise((r) => setTimeout(r, 60));
   const wideAt2 = parseFloat(String(pulse.style.width));
   ok('波纹半径跟档位走（档位越小波纹越小）',
@@ -2362,33 +2431,36 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('滑杆换值（方向键同路）后 state 同步为 2',
     Number(appMod.__state.answers.intensity) === 2,
     `state ${appMod.__state.answers.intensity}`);
-  ok('换值后读数、灰字、aria-valuetext 一起换到 2 档',
-    read.textContent === '很淡：自己和身边人闻得到'
-    && concLine.textContent === '大致对应：淡香水 EDT'
-    && /很淡/.test(String(slider.attrs['aria-valuetext'])),
-    `${read.textContent} / ${concLine.textContent} / ${slider.attrs['aria-valuetext']}`);
+  ok('换值后读数与 aria-valuetext 一起换到 2 档',
+    read.textContent === '靠近：自己和身边人闻得到'
+    && /靠近/.test(String(slider.attrs['aria-valuetext'])),
+    `${read.textContent} / ${slider.attrs['aria-valuetext']}`);
 
-  /* ② 按香水类型筛选：档位还是 EDC…Parfum 那一组。 */
+  /* ② 浓度类型是独立选择，EDT 统一显示「淡香水」，不再出现喷数提示。 */
   ok('浓度类型区标题是「按香水类型筛选」',
     /按香水类型筛选/.test(getStepText()), getStepText().slice(0, 120));
   const grid = appRoot.querySelector('.choice-grid');
   const concIds = grid ? grid.querySelectorAll('[role="radio"]').map((x) => x.attrs['data-id']) : [];
+  const concLabels = grid ? grid.querySelectorAll('.choice-zh').map((x) => x.textContent) : [];
   ok('香水类型卡是 EDC…Parfum 这一组档位',
     concIds.includes('eau-de-parfum') && concIds.includes('eau-de-toilette'), concIds.join(','));
+  ok('EDT 统一称「淡香水」，类型卡无喷数提示',
+    concLabels.join(',') === '古龙水,淡香水,淡香精,香精'
+    && !/EDT|EDP|Parfum|一两喷|补喷/.test(getStepText()),
+    concLabels.join(','));
 
-  /* Batch 5 B5：旧粒子场已删除；未选类型时只保留滑块默认波纹。 */
+  /* 旧粒子场不得复活；未选类型时场景只由滑杆档位驱动。 */
   const particlePool = scene ? scene.querySelectorAll('.conc-particle') : [];
-  const fxSceneStyle = scene ? scene.style : null;
-  ok('未选浓度类型时无粒子节点、透明度倍率为 1，保留滑块默认半径',
+  ok('未选浓度类型时无粒子节点、无类型倍率，保留滑块默认半径',
     particlePool.length === 0 && !scene.querySelector('.conc-particles')
-    && fxSceneStyle?.getPropertyValue('--conc-opacity') === '1'
-    && fxSceneStyle?.getPropertyValue('--conc-particle-opacity') === ''
+    && !scene.style.getPropertyValue('--conc-opacity')
     && !pulse.classList.contains('is-parfum')
     && Math.abs(parseFloat(String(pulse.style.width)) - 44) < .001,
-    `粒子 ${particlePool.length} / opacity ${fxSceneStyle?.getPropertyValue('--conc-opacity')} / 外圈 ${pulse.style.width}`);
+    `粒子 ${particlePool.length} / 外圈 ${pulse.style.width}`);
 
   /* 切换浓度类型：只写自己的答案，其他答案一律保留（不清空）。 */
   const before = { ...appMod.__state.answers };
+  const widthBeforeType = parseFloat(String(pulse.style.width));
   const edpBtn = grid ? grid.querySelector('[data-id="eau-de-parfum"]') : null;
   if (edpBtn) { edpBtn.dispatch('click'); await new Promise((r) => setTimeout(r, 60)); }
   const after = appMod.__state.answers;
@@ -2403,26 +2475,23 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('只选扩散未选类型时点跳过本步，扩散答案保留；选类型后底栏切下一步',
     Number(after.intensity) === 2 && !!btnBy(/下一步/)
     && getStepText().includes('已选浓度类型；扩散答案会一起保留'));
-  ok('切浓度类型后滑杆与读数原地不动（不整屏重绘）',
-    slider.value === '2' && read.textContent === '很淡：自己和身边人闻得到',
-    `滑杆 ${slider.value} / ${read.textContent}`);
+  ok('切浓度类型后滑杆、读数与扩散尺度原地不动',
+    slider.value === '2' && read.textContent === '靠近：自己和身边人闻得到'
+    && Math.abs(parseFloat(String(pulse.style.width)) - widthBeforeType) < .001,
+    `滑杆 ${slider.value} / ${read.textContent} / 外圈 ${pulse.style.width}`);
 
-  /* Batch 5 B5：四类型参数 = 五档滑块基准 × 类型系数；不再有粒子池。
-     Parfum 复用现有 pulse。逐档复算，避免只验“适中”而漏掉其他档位。 */
-  const figureMark = JSON.stringify({
-    viewBox: scene.querySelector('svg')?.attrs.viewBox,
-    head: scene.querySelector('ellipse')?.attrs.cx,
-    paths: scene.querySelectorAll('path').map((p) => p.attrs.d),
+  /* 五档共用同一尺度；类型选择不改变任何一档的半径。 */
+  const mistMark = JSON.stringify({
+    texture: scene.querySelector('.conc-mist-texture')?.attrs.src,
+    air: scene.querySelectorAll('.conc-mist-air').length,
+    body: scene.querySelectorAll('.conc-mist-body').length,
+    wisp: scene.querySelectorAll('.conc-mist-wisp').length,
+    bloom: scene.querySelectorAll('.conc-mist-bloom').length,
   });
-  const fxCases = [
-    { id: 'eau-de-cologne', factor: .6, alpha: .35, pulse: false },
-    { id: 'eau-de-toilette', factor: .8, alpha: .5, pulse: false },
-    { id: 'eau-de-parfum', factor: 1, alpha: .65, pulse: false },
-    { id: 'parfum', factor: 1.25, alpha: .8, pulse: true },
-  ];
+  const typeIds = ['eau-de-cologne', 'eau-de-toilette', 'eau-de-parfum', 'parfum'];
   const baseWidths = [16, 44, 72, 100, 128];
-  const fxRecords = fxCases.map((item) => {
-    const button = grid.querySelector(`[data-id="${item.id}"]`);
+  const widthRecords = typeIds.map((id) => {
+    const button = grid.querySelector(`[data-id="${id}"]`);
     if (button) button.dispatch('click');
     const widths = [];
     const intensities = [];
@@ -2432,64 +2501,57 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
       widths.push(parseFloat(String(pulse.style.width)));
       intensities.push(Number(scene.dataset.intensity));
     }
-    return {
-      ...item, widths, intensities,
-      sceneOpacity: Number(fxSceneStyle.getPropertyValue('--conc-opacity')),
-      hasPulse: pulse.classList.contains('is-parfum'),
-      particleCount: scene.querySelectorAll('.conc-particle').length,
-    };
+    return { id, widths, intensities };
   });
-  ok('四类型逐档半径、透明度与 Parfum pulse 全部符合定版，且全程无粒子',
-    fxRecords.every((record) => record.widths.every((width, index) =>
-      Math.abs(width - Number((baseWidths[index] * record.factor).toFixed(3))) < .001)
-      && record.intensities.every((v, index) => v === index + 1)
-      && Math.abs(record.sceneOpacity - record.alpha) < .001
-      && record.hasPulse === record.pulse && record.particleCount === 0),
-    fxRecords.map((r) => `${r.id}: ${r.widths.join('/')}% · ${r.alpha} · particles=${r.particleCount}`).join(' ｜ '));
-  ok('人物剪影不随类型改变，旧粒子池不复活',
+  ok('四类型逐档半径完全一致，五档同尺度且逐档扩大',
+    widthRecords.every((record) => record.widths.every((width, index) =>
+      Math.abs(width - baseWidths[index]) < .001)
+      && record.intensities.every((v, index) => v === index + 1)),
+    widthRecords.map((r) => `${r.id}: ${r.widths.join('/')}%`).join(' ｜ '));
+  ok('雾层结构不随类型改变，旧粒子池不复活',
     JSON.stringify({
-      viewBox: scene.querySelector('svg')?.attrs.viewBox,
-      head: scene.querySelector('ellipse')?.attrs.cx,
-      paths: scene.querySelectorAll('path').map((p) => p.attrs.d),
-    }) === figureMark
+      texture: scene.querySelector('.conc-mist-texture')?.attrs.src,
+      air: scene.querySelectorAll('.conc-mist-air').length,
+      body: scene.querySelectorAll('.conc-mist-body').length,
+      wisp: scene.querySelectorAll('.conc-mist-wisp').length,
+      bloom: scene.querySelectorAll('.conc-mist-bloom').length,
+    }) === mistMark
     && scene.querySelectorAll('.conc-particle').length === 0
     && scene.querySelectorAll('.conc-particles').length === 0
-    && scene.querySelectorAll('svg').length === 1,
-    `粒子 ${scene.querySelectorAll('.conc-particle').length} / SVG ${scene.querySelectorAll('svg').length}`);
+    && scene.querySelectorAll('.conc-figure').length === 1,
+    `粒子 ${scene.querySelectorAll('.conc-particle').length} / figure ${scene.querySelectorAll('.conc-figure').length} / mist texture ${scene.querySelectorAll('.conc-mist-texture').length}`);
 
-  const parfumPulseRule = (concCss.match(/\.conc-pulse\.is-parfum\s*\{([^}]*)\}/s) || [])[1] || '';
-  ok('类型切换 300ms、场景直径封顶；旧圆环撤下，四层柔雾/锁骨锚点/五档递增符合 B5 修复规格',
+  ok('浓度场景保留几何封顶与径向雾纹理，五档共用 220×170 画布并逐级放大',
     /transition:\s*width\s+\.3s\s+var\(--ease,\s*ease\),\s*opacity\s+\.3s/.test(concCss)
     && /max-width:\s*calc\(100vw\s*-\s*32px\)/.test(centerRule)
-    && /opacity:\s*calc\(var\(--conc-opacity,\s*\.8\)\s*\*\s*\.24\)/.test(parfumPulseRule)
     && /\.conc-ripple\s*\{\s*display:\s*none;\s*\}/.test(concCss)
     && !/border:\s*1(?:\.5)?px/.test((concCss.match(/\.conc-pulse\s*\{([^}]*)\}/s) || [])[1] || '')
-    && /\.conc-glow\s*\{\s*opacity:\s*calc\(var\(--conc-opacity,\s*1\)\s*\*\s*\.6\)/.test(concCss)
-    && /width:\s*116px/.test(mistCss) && /height:\s*80px/.test(mistCss)
-    && /top:\s*calc\(50%\s*-\s*82px\)/.test(mistCss)
-    && /transform-origin:\s*58px\s+48px/.test(mistCss) && /isolation:\s*isolate/.test(mistCss)
+    && /width:\s*220px/.test(mistCss) && /height:\s*170px/.test(mistCss)
+    && /top:\s*calc\(50%\s*-\s*49px\)/.test(mistCss)
+    && /transform-origin:\s*110px\s+49px/.test(mistCss) && /isolation:\s*isolate/.test(mistCss)
+    && /filter:\s*none;/.test(mistCss)
+    && /\.conc-mist-texture\s*\{/.test(mistCss)
+    && !/--mist-spread/.test(mistCss)
     && /\.conc-mist-air\s*\{/.test(mistCss) && /\.conc-mist-body\s*\{/.test(mistCss)
     && /\.conc-mist-wisp\s*\{/.test(mistCss) && /\.conc-mist-bloom\s*\{/.test(mistCss)
     && !/conc-mist-arc/.test(mistCss) && !/mix-blend-mode:\s*multiply/.test(mistCss)
     && (mistCss.match(/radial-gradient\(/g) || []).length >= 12
-    && /--mist-scale:\s*\.36;/.test(mistCss) && /--mist-scale:\s*\.52;/.test(mistCss)
-    && /--mist-scale:\s*\.68;/.test(mistCss) && /--mist-scale:\s*\.84;/.test(mistCss)
-    && /--mist-scale:\s*1;/.test(mistCss)
-    && /--mist-body-opacity:\s*\.28;/.test(mistCss) && /--mist-body-opacity:\s*\.44;/.test(mistCss)
-    && /--mist-body-opacity:\s*\.62;/.test(mistCss) && /--mist-body-opacity:\s*\.80;/.test(mistCss)
-    && /--mist-body-opacity:\s*\.98;/.test(mistCss)
-    && /--mist-air-opacity:\s*\.96;/.test(mistCss) && /--mist-wisp-opacity:\s*\.68;/.test(mistCss)
-    && /--mist-bloom-opacity:\s*\.82;/.test(mistCss)
+    && /--mist-scale:\s*\.28;/.test(mistCss) && /--mist-scale:\s*\.44;/.test(mistCss)
+    && /--mist-scale:\s*\.66;/.test(mistCss) && /--mist-scale:\s*\.92;/.test(mistCss)
+    && /--mist-scale:\s*1\.28;/.test(mistCss)
+    && /--mist-body-opacity:\s*\.24;/.test(mistCss)
+    && /--mist-air-opacity:\s*\.34;/.test(mistCss)
+    && /--mist-texture-opacity:\s*\.95;/.test(mistCss)
     && /scale\(calc\(var\(--mist-scale\)\s*\*\s*\.72\)\)/.test(mistCss)
     && /scale\(calc\(var\(--mist-scale\)\s*\*\s*1\.12\)\)/.test(mistCss)
     && /560ms\s+cubic-bezier\(\.16,\s+1,\s*\.3,\s*1\)/.test(mistCss),
-    `${centerRule.trim()} ｜ mist 116×80 / origin 58,48 / four soft layers / five density levels / no arcs`);
+    `${centerRule.trim()} ｜ mist 220×170 / origin 110,49 / radial texture + four soft layers / five density levels / no arcs`);
 
   /* 类型与滑块是两条独立输入：切类型不重写档位/读数，切档位仍能连续改半径。 */
   slider.value = '3';
   slider.dispatch('input');
-  for (const item of fxCases) {
-    const button = grid.querySelector(`[data-id="${item.id}"]`);
+  for (const id of typeIds) {
+    const button = grid.querySelector(`[data-id="${id}"]`);
     if (button) button.dispatch('click');
   }
   const mist = scene.querySelector('.conc-mist');
@@ -2504,7 +2566,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   const tickCancelsCommit = !mist.classList.contains('is-committing')
     && !pulse.classList.contains('is-live');
   ok('反复切类型后滑杆与读数保持独立，场景节点不增长；拖动/刻度会取消旧扩散动画',
-    slider.value === '3' && read.textContent === '适中：办公室里刚好'
+    slider.value === '3' && read.textContent === '交谈距离：面对面聊天时刚好'
     && scene.querySelectorAll('.conc-particle').length === 0
     && scene.querySelectorAll('.conc-particles').length === 0
     && scene.querySelectorAll('.conc-mist-arc').length === 0
@@ -2512,6 +2574,23 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-ripple').length === 3
     && typeAnimating && dragCancelsCommit && tickCancelsCommit,
     `滑杆 ${slider.value} / ${read.textContent} / 粒子 ${scene.querySelectorAll('.conc-particle').length} / 雾层 ${mist.querySelectorAll('div').length} / 硬弧 ${scene.querySelectorAll('.conc-mist-arc').length} / cancel=${dragCancelsCommit},${tickCancelsCommit}`);
+
+  /* 回退不产生隐式类型：从未选类型到下一题再退回，concentration 仍为空。 */
+  appMod.__state.answers.concentration = null;
+  appMod.__state.answers.intensity = 5;
+  slider.value = '5';
+  slider.dispatch('input');
+  const nextBtn = btnBy(/下一步/);
+  if (nextBtn) nextBtn.dispatch('click');
+  await new Promise((r) => setTimeout(r, 60));
+  const prevBtn = btnBy(/上一题/);
+  if (prevBtn) prevBtn.dispatch('click');
+  await new Promise((r) => setTimeout(r, 60));
+  ok('拖动不会替用户切换类型，回退后也不产生隐式浓度答案',
+    stepId() === 'concentration'
+    && appMod.__state.answers.concentration === null
+    && Number(appMod.__state.answers.intensity) === 5,
+    `step ${stepId()} / concentration ${appMod.__state.answers.concentration} / intensity ${appMod.__state.answers.intensity}`);
 
   /* 恢复本段原有下游状态：2 档 + EDP。 */
   slider.value = '2';
@@ -4728,6 +4807,14 @@ console.log(picks[0] ? picks[0].textContent.slice(0, 420) : '(无)');
   ok('换批耗尽：设置 exhausted 标记', /view\.exhausted\s*=\s*true/.test(appSrcForFinal));
   ok('换批耗尽：结果页渲染提示节点', appSrcForFinal.includes("class: 'reshuffle-exhausted'"));
 }
+
+/* 刷新等价于重开：默认扩散档不写成任何浓度类型答案。 */
+appMod.__restart();
+ok('刷新后不产生隐式浓度答案（类型仍为空，扩散回默认档）',
+  stepId() === 'entry'
+  && appMod.__state.answers.concentration === null
+  && Number(appMod.__state.answers.intensity) === 3,
+  `step ${stepId()} / concentration ${appMod.__state.answers.concentration} / intensity ${appMod.__state.answers.intensity}`);
 
 fs.unlinkSync(tmpApp);
 

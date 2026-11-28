@@ -918,6 +918,7 @@
 /* 窄屏：胶囊不换行折成两截；提示压在按钮上方一行 */
 @media (max-width: 620px) {
   #app[data-step="family"] .actions {
+    position: static;
     column-gap: 10px;
   }
   #app[data-step="family"] .actions .btn:not(.ghost) {

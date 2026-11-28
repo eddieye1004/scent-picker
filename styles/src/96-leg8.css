@@ -6,9 +6,10 @@
 /* ---------- 圆盘文字：中圈只留胶囊，外圈只留主题弧字 ---------- */
 .wheel { --wheel-text: var(--ink); }
 .wheel .fam-arc-text {
-  font-size: 13px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 1px;
+  /* 加大字号、适度收字距：保留可辨弧度，但不再把三字串拆成三块。 */
+  letter-spacing: .75em;
   fill: var(--wheel-text);
   pointer-events: none;
   transition: opacity 160ms var(--ease-out);
@@ -118,8 +119,9 @@
   position: relative;
   inset: auto;
   display: none;
-  width: 64px;
-  height: 64px;
+  width: min(96px, 60%);
+  height: auto;
+  aspect-ratio: 1;
   margin: 0;
   flex: none;
   opacity: 1;
@@ -130,8 +132,8 @@
   display: grid;
 }
 #app[data-step="family"] .wheel .hub-emblem .emblem-svg {
-  width: 64px;
-  height: 64px;
+  width: 100%;
+  height: 100%;
 }
 #app[data-step="family"] .wheel .disc-hub .hub-kicker,
 #app[data-step="family"] .wheel .disc-hub .hub-go,
@@ -154,35 +156,26 @@
   display: none;
 }
 #app[data-step="family"] .wheel .hub-specimen-grid {
-  /* 图标仍保持 16px，但命中格随盘心安全半径增大：320 用 20px，
-     360 用 24px，390 及以上用 26px。4×6 网格的外接圆始终收在盘心内，
-     格子之间保留 2px 间隙，不会出现透明热区重叠误触。 */
-  --hub-cell: 20px;
   display: grid;
-  grid-template-columns: repeat(4, var(--hub-cell));
-  grid-auto-rows: var(--hub-cell);
-  gap: 2px;
+  grid-template-columns: minmax(0, 112px);
+  grid-auto-rows: minmax(0, 112px);
   justify-content: center;
   pointer-events: none;
-}
-@media (min-width: 360px) {
-  #app[data-step="family"] .wheel .hub-specimen-grid { --hub-cell: 24px; }
-}
-@media (min-width: 390px) {
-  #app[data-step="family"] .wheel .hub-specimen-grid { --hub-cell: 26px; }
 }
 #app[data-step="family"] .wheel .hub-specimen-item {
   display: grid;
   place-items: center;
-  width: var(--hub-cell);
-  height: var(--hub-cell);
-  border-radius: 3px;
-  opacity: .78;
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  opacity: 1;
 }
 #app[data-step="family"] .wheel .hub-specimen-item .specimen-svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 88px;
+  height: 88px;
+  max-width: 80%;
+  max-height: 80%;
 }
 #app[data-step="family"] .wheel .hub-specimen-item.is-selected {
   opacity: 1;
@@ -369,6 +362,37 @@
 }
 @media (prefers-reduced-motion: reduce) {
   #app[data-step="family"] .wheel .hub-emblem.is-confirming { animation: none; }
+}
+
+/* ---------- P1-5：顶部单指引 + 独立文字入口；盘心只留当前图形 ---------- */
+#app[data-step="family"] .stage-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+#app[data-step="family"] .wheel-feeling-entry {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  background: transparent;
+  color: var(--blue);
+  font: 600 14px/1.2 var(--font-body);
+  cursor: pointer;
+}
+#app[data-step="family"] .wheel-feeling-entry:hover { color: var(--blue-deep); }
+#app[data-step="family"] .wheel-feeling-entry:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+#app[data-step="family"] .wheel .disc-hub.has-emblem .hub-zh,
+#app[data-step="family"] .wheel .disc-hub.has-emblem .hub-desc {
+  display: none;
+}
+#app[data-step="family"] .wheel .disc-hub.has-glyph .hub-zh,
+#app[data-step="family"] .wheel .disc-hub.has-glyph .hub-desc {
+  display: none;
 }
 
 /* ---------- 批 3-3：首屏入口二选一 ---------- */

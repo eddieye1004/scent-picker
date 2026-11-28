@@ -5,20 +5,17 @@
 
 /* ---------- 腿 B：四个侧边大类名沿浅弧竖排正字 ---------- */
 .wheel .fam-arc-text.is-side { opacity: 0; }
-.wheel .fam-arc-upright {
+.wheel .fam-arc-upright-char {
   fill: var(--wheel-text);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: 0;
+  text-anchor: middle;
+  dominant-baseline: central;
   pointer-events: none;
   transition: opacity 160ms var(--ease-out);
 }
-.wheel .fam-arc-upright-char {
-  writing-mode: horizontal-tb;
-  text-orientation: mixed;
-  dominant-baseline: central;
-}
-.wheel.is-open .fam-arc-upright { opacity: 0; }
+.wheel.is-open .fam-arc-upright-char { opacity: 0; }
 
 /* 24 格只在有效小类态挂载；与中圈共用 chooseSub，不新增问卷步骤。
    网格本身是一个键盘焦点，方向键移动 activedescendant，Enter/空格确认。 */
@@ -62,34 +59,61 @@
   transform: rotate(0deg) scale(var(--pill-scale, 1));
 }
 
-/* 人物三段同色；只保留体积投影，不再用旧肩线细节掩盖轮廓。
-   投影压低、放宽、降低不透明度：早先 0 7px/9px/.20 把头部阴影硬投在后颈上，
-   读成一片"锁骨淤青"；改成近乎正下方的柔光，锁骨处只由剪影内的柔影交代。 */
-.conc-figure svg { filter: drop-shadow(0 3px 8px rgba(0, 0, 0, .14)); }
-
-/* ---------- 腿 D：锁骨锚点的四层柔雾 ---------- */
-.conc-mist {
-  --mist-scale: .36;
-  --mist-air-opacity: .32;
-  --mist-body-opacity: .28;
-  --mist-wisp-opacity: .14;
-  --mist-bloom-opacity: .16;
-  --mist-lift: 0px;
-  --mist-spread: .94;
-  --mist-blue: #7896BC;
-  --mist-deep: #5F7FA6;
-  --mist-light: #E1ECF8;
+/* ---------- 腿 D：标准 pictogram 标识小人上半身 + 舞台中心的香水淡雾 ----------
+   人物使用无领、无袖的圆头、宽肩与垂直躯干实心几何体块，腰部以下直接裁掉；雾从人物背后向四周散发。
+   同一张 220×170 画布只做等比缩放，五档共享尺度；最外档边界仍收在
+   390px 视口内。宽幅平滑雾片负责「香水感」，不画粒子或细烟线。 */
+.conc-figure {
   position: absolute;
-  left: calc(50% - 58px);
-  /* 人物盒顶 = 舞台中心 - 90；锁骨 y=62，雾锚点再上移 6px。
-     transform-origin y=48，因此画布顶 = 舞台中心 - 90 + 62 - 6 - 48 = 中心 - 82。 */
-  top: calc(50% - 82px);
+  left: 50%;
+  top: 50%;
   z-index: 4;
-  width: 116px;
-  height: 80px;
+  width: 132px;
+  height: 104px;
+  translate: -50% -45%;
+  pointer-events: none;
+}
+.conc-figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.conc-figure circle,
+.conc-figure path {
+  fill: var(--ink-2, #6f6a61);
+  stroke: none;
+  shape-rendering: geometricPrecision;
+}
+.conc-figure-head { opacity: .76; }
+.conc-figure-body { opacity: .62; }
+/* 08 号参考的雾是暖白与淡金，不沿用页面蓝色主色做场心。 */
+.conc-scene .conc-glow {
+  background: radial-gradient(circle,
+    rgba(201, 168, 120, .30) 0%, rgba(255, 233, 196, .16) 48%, transparent 72%);
+}
+.conc-mist {
+  --mist-scale: .28;
+  --mist-air-opacity: .08;
+  --mist-body-opacity: .05;
+  --mist-wisp-opacity: .05;
+  --mist-bloom-opacity: .12;
+  --mist-texture-opacity: .35;
+  --mist-lift: 0px;
+  --mist-blue: #D9C2A8;
+  --mist-deep: #B99A6F;
+  --mist-light: #FFF8EC;
+  position: absolute;
+  left: calc(50% - 110px);
+  /* 无人物场景：雾锚点直接落在舞台中心。 */
+  top: calc(50% - 49px);
+  z-index: 3;
+  width: 220px;
+  height: 170px;
   isolation: isolate;
+  filter: none;
   transform: scale(var(--mist-scale));
-  transform-origin: 58px 48px;
+  transform-origin: 110px 49px;
   transition: transform 160ms cubic-bezier(.2, .7, .25, 1);
   pointer-events: none;
 }
@@ -98,116 +122,123 @@
   pointer-events: none;
   transition: opacity 160ms cubic-bezier(.2, .7, .25, 1);
 }
-/* 空气层：三团宽雾只负责锁骨与肩线的外轮廓；整体下移、上方收窄，
-   避免第 5 档在头侧形成“背光晕”。 */
+.conc-mist-texture {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: var(--mist-texture-opacity);
+  filter: blur(1.2px) saturate(.92);
+  transition: opacity 160ms cubic-bezier(.2, .7, .25, 1);
+}
+/* 空气层：宽边界、低不透明度，五档都能读出“往外扩”。 */
 .conc-mist-air {
-  inset: -18px -30px -22px -30px;
+  inset: 4px 2px 8px;
   z-index: 0;
   background:
-    radial-gradient(ellipse 52px 28px at 34% 68%,
-      color-mix(in srgb, var(--mist-blue) 28%, transparent), transparent 74%),
-    radial-gradient(ellipse 46px 30px at 64% 58%,
-      color-mix(in srgb, var(--mist-deep) 20%, transparent), transparent 76%),
-    radial-gradient(ellipse 34px 24px at 52% 82%,
-      color-mix(in srgb, var(--mist-light) 32%, transparent), transparent 78%);
-  filter: blur(7px);
-  mix-blend-mode: screen;
+    radial-gradient(ellipse 108px 66px at 28% 55%,
+      color-mix(in srgb, var(--mist-blue) 34%, transparent), transparent 74%),
+    radial-gradient(ellipse 118px 74px at 70% 50%,
+      color-mix(in srgb, var(--mist-deep) 28%, transparent), transparent 76%),
+    radial-gradient(ellipse 88px 58px at 50% 76%,
+      color-mix(in srgb, var(--mist-light) 54%, transparent), transparent 78%);
+  filter: blur(9px);
   opacity: var(--mist-air-opacity);
-  transform: translateY(var(--mist-lift)) scaleX(var(--mist-spread));
+  transform: translateY(var(--mist-lift));
   transition: transform 160ms cubic-bezier(.2, .7, .25, 1),
     opacity 160ms cubic-bezier(.2, .7, .25, 1);
 }
-/* 雾体：四团错位软色块叠出体积；深团更集中、亮团更小，
-   靠局部对比增加厚度，不靠整体加透明度，避免发灰。 */
+/* 雾体：四团错位软色块叠出体积；深团更集中、亮团更小。 */
 .conc-mist-body {
-  inset: -6px -22px -8px -22px;
+  inset: 30px 14px 22px;
   z-index: 1;
   background:
-    radial-gradient(ellipse 42px 20px at 34% 64%,
+    radial-gradient(ellipse 78px 42px at 30% 48%,
       color-mix(in srgb, var(--mist-deep) 32%, transparent), transparent 76%),
-    radial-gradient(ellipse 46px 24px at 66% 58%,
-      color-mix(in srgb, var(--mist-blue) 36%, transparent), transparent 78%),
-    radial-gradient(ellipse 26px 14px at 55% 80%,
-      color-mix(in srgb, var(--mist-light) 44%, transparent), transparent 80%),
-    radial-gradient(ellipse 22px 16px at 24% 52%,
-      color-mix(in srgb, var(--mist-blue) 20%, transparent), transparent 82%);
-  filter: blur(5px);
+    radial-gradient(ellipse 88px 48px at 68% 44%,
+      color-mix(in srgb, var(--mist-blue) 38%, transparent), transparent 78%),
+    radial-gradient(ellipse 56px 32px at 52% 70%,
+      color-mix(in srgb, var(--mist-light) 52%, transparent), transparent 80%),
+    radial-gradient(ellipse 44px 34px at 18% 62%,
+      color-mix(in srgb, var(--mist-blue) 26%, transparent), transparent 82%);
+  filter: blur(6px);
   opacity: var(--mist-body-opacity);
 }
 /* 缕丝：四条极淡的上升香迹，长度与角度各不相同；不是噪点，也不勾边。 */
 .conc-mist-wisp {
-  left: 12px;
-  top: -8px;
+  left: 26px;
+  top: 2px;
   z-index: 2;
-  width: 92px;
-  height: 68px;
+  width: 168px;
+  height: 132px;
   background:
-    radial-gradient(ellipse 7px 27px at 30% 68%,
-      color-mix(in srgb, var(--mist-light) 44%, transparent), transparent 74%),
-    radial-gradient(ellipse 5px 22px at 51% 55%,
-      color-mix(in srgb, var(--mist-blue) 36%, transparent), transparent 76%),
-    radial-gradient(ellipse 4px 18px at 70% 40%,
-      color-mix(in srgb, var(--mist-light) 40%, transparent), transparent 78%),
-    radial-gradient(ellipse 3px 14px at 82% 28%,
-      color-mix(in srgb, var(--mist-blue) 28%, transparent), transparent 80%);
-  filter: blur(3px);
+    radial-gradient(ellipse 12px 46px at 28% 62%,
+      color-mix(in srgb, var(--mist-light) 52%, transparent), transparent 74%),
+    radial-gradient(ellipse 10px 40px at 48% 50%,
+      color-mix(in srgb, var(--mist-blue) 40%, transparent), transparent 76%),
+    radial-gradient(ellipse 9px 34px at 68% 38%,
+      color-mix(in srgb, var(--mist-light) 48%, transparent), transparent 78%),
+    radial-gradient(ellipse 7px 28px at 82% 26%,
+      color-mix(in srgb, var(--mist-blue) 32%, transparent), transparent 80%);
+  filter: blur(2.5px);
   mask-image: linear-gradient(to bottom, transparent 0%, #000 18% 70%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18% 70%, transparent 100%);
-  mix-blend-mode: screen;
   opacity: var(--mist-wisp-opacity);
-  transform: translateY(var(--mist-lift)) rotate(-8deg) scaleX(var(--mist-spread));
+  transform: translateY(var(--mist-lift)) rotate(-8deg);
   transition: transform 160ms cubic-bezier(.2, .7, .25, 1),
     opacity 160ms cubic-bezier(.2, .7, .25, 1);
 }
-/* 锁骨柔光：只提亮喷点周围，不再压暗；高档才明显增加，传达“浓”而不是“脏”。 */
+/* 锁骨柔光：只提亮喷点周围，不压暗；高档才明显增加。 */
 .conc-mist-bloom {
-  left: 30px;
-  top: 34px;
+  left: 72px;
+  top: 30px;
   z-index: 3;
-  width: 56px;
-  height: 30px;
-  background: radial-gradient(ellipse 28px 15px at 50% 45%,
-    color-mix(in srgb, var(--mist-light) 50%, transparent),
-    color-mix(in srgb, var(--mist-blue) 20%, transparent) 58%, transparent 100%);
-  filter: blur(4px);
-  mix-blend-mode: screen;
+  width: 76px;
+  height: 40px;
+  background: radial-gradient(ellipse 42px 24px at 50% 45%,
+    color-mix(in srgb, var(--mist-light) 88%, transparent),
+    color-mix(in srgb, var(--mist-blue) 26%, transparent) 58%, transparent 100%);
+  filter: blur(3px);
   opacity: var(--mist-bloom-opacity);
 }
 .conc-scene[data-intensity="2"] .conc-mist {
-  --mist-scale: .52;
-  --mist-air-opacity: .46;
-  --mist-body-opacity: .44;
-  --mist-wisp-opacity: .24;
-  --mist-bloom-opacity: .28;
+  --mist-scale: .44;
+  --mist-air-opacity: .14;
+  --mist-body-opacity: .10;
+  --mist-wisp-opacity: .08;
+  --mist-bloom-opacity: .16;
+  --mist-texture-opacity: .50;
   --mist-lift: -1px;
-  --mist-spread: .98;
 }
 .conc-scene[data-intensity="3"] .conc-mist {
-  --mist-scale: .68;
-  --mist-air-opacity: .62;
-  --mist-body-opacity: .62;
-  --mist-wisp-opacity: .36;
-  --mist-bloom-opacity: .42;
+  --mist-scale: .66;
+  --mist-air-opacity: .20;
+  --mist-body-opacity: .14;
+  --mist-wisp-opacity: .12;
+  --mist-bloom-opacity: .20;
+  --mist-texture-opacity: .65;
   --mist-lift: -2px;
-  --mist-spread: 1.02;
 }
 .conc-scene[data-intensity="4"] .conc-mist {
-  --mist-scale: .84;
-  --mist-air-opacity: .80;
-  --mist-body-opacity: .80;
-  --mist-wisp-opacity: .50;
-  --mist-bloom-opacity: .60;
+  --mist-scale: .92;
+  --mist-air-opacity: .26;
+  --mist-body-opacity: .18;
+  --mist-wisp-opacity: .16;
+  --mist-bloom-opacity: .24;
+  --mist-texture-opacity: .80;
   --mist-lift: -3px;
-  --mist-spread: 1.06;
 }
 .conc-scene[data-intensity="5"] .conc-mist {
-  --mist-scale: 1;
-  --mist-air-opacity: .96;
-  --mist-body-opacity: .98;
-  --mist-wisp-opacity: .68;
-  --mist-bloom-opacity: .82;
+  --mist-scale: 1.28;
+  --mist-air-opacity: .34;
+  --mist-body-opacity: .24;
+  --mist-wisp-opacity: .20;
+  --mist-bloom-opacity: .28;
+  --mist-texture-opacity: .95;
   --mist-lift: -4px;
-  --mist-spread: 1.10;
 }
 .conc-mist.is-committing { animation: conc-mist-commit 560ms cubic-bezier(.16, 1, .3, 1) 1; }
 .conc-mist.is-committing .conc-mist-wisp {
@@ -215,6 +246,10 @@
 }
 .conc-mist.is-committing .conc-mist-air {
   animation: conc-mist-air-commit 560ms cubic-bezier(.16, 1, .3, 1) 1;
+}
+.conc-mist.is-committing .conc-mist-texture {
+  animation: conc-mist-texture-commit 560ms cubic-bezier(.16, 1, .3, 1) 1;
+  transform-origin: 110px 49px;
 }
 @keyframes conc-mist-commit {
   0% { transform: scale(calc(var(--mist-scale) * .72)); }
@@ -225,7 +260,7 @@
   0% { transform: translateY(8px) rotate(-4deg) scaleY(.7); opacity: 0; }
   45% { opacity: var(--mist-wisp-opacity); }
   100% {
-    transform: translateY(var(--mist-lift)) rotate(-8deg) scaleX(var(--mist-spread)) scaleY(1);
+    transform: translateY(var(--mist-lift)) rotate(-8deg) scaleY(1);
     opacity: var(--mist-wisp-opacity);
   }
 }
@@ -233,28 +268,33 @@
   0% { transform: translateY(6px) scaleX(.78); opacity: 0; }
   55% { opacity: var(--mist-air-opacity); }
   100% {
-    transform: translateY(var(--mist-lift)) scaleX(var(--mist-spread));
+    transform: translateY(var(--mist-lift));
     opacity: var(--mist-air-opacity);
   }
+}
+@keyframes conc-mist-texture-commit {
+  0% { transform: scale(.82); opacity: 0; }
+  55% { opacity: var(--mist-texture-opacity); }
+  100% { transform: scale(1); opacity: var(--mist-texture-opacity); }
 }
 /* 深色底保留蓝色雾体，但压低锁骨柔光，避免人物像在发光。 */
 @media (prefers-color-scheme: dark) {
   .conc-mist {
-    --mist-blue: #9FB9DC;
-    --mist-deep: #7697C4;
-    --mist-light: #D2E2F4;
+    --mist-blue: #D2AF7A;
+    --mist-deep: #A97C45;
+    --mist-light: #FFE9C4;
   }
-  .conc-mist-air { mix-blend-mode: normal; }
   .conc-scene[data-intensity="4"] .conc-mist {
-    --mist-air-opacity: .42;
-    --mist-wisp-opacity: .38;
-    --mist-bloom-opacity: .28;
+    --mist-air-opacity: .58;
+    --mist-body-opacity: .44;
+    --mist-wisp-opacity: .21;
+    --mist-bloom-opacity: .34;
   }
   .conc-scene[data-intensity="5"] .conc-mist {
-    --mist-air-opacity: .52;
-    --mist-body-opacity: .90;
-    --mist-wisp-opacity: .46;
-    --mist-bloom-opacity: .34;
+    --mist-air-opacity: .76;
+    --mist-body-opacity: .62;
+    --mist-wisp-opacity: .29;
+    --mist-bloom-opacity: .42;
   }
 }
 
@@ -263,9 +303,11 @@
   .conc-ripple,
   .conc-pulse,
   .conc-mist,
-  .conc-mist > div { transition: none; }
+  .conc-mist > div,
+  .conc-mist-texture { transition: none; }
   .conc-pulse.is-live,
   .conc-mist.is-committing,
   .conc-mist.is-committing .conc-mist-wisp,
-  .conc-mist.is-committing .conc-mist-air { animation: none; }
+  .conc-mist.is-committing .conc-mist-air,
+  .conc-mist.is-committing .conc-mist-texture { animation: none; }
 }
