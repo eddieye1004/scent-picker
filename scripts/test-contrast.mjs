@@ -140,6 +140,12 @@ const PAIRS = [
   ['--spec-ink on --bg（盘外胶囊字）', 'spec-ink', 'bg', '.wheel-back / .hub-skip'],
   ['--spec-ink on 六族色相（标签压在瓦片上）', 'spec-ink', 'spec-tint-citrus', '.disc-sector.lvl1 .zh 落在柑橘瓦片上'],
   ['--spec-pill-ink on --spec-pill（主按钮）', 'spec-pill-ink', 'spec-pill', '.actions .btn 主操作'],
+  // ---- final-c v2：法式存折 ----
+  ['--passbook-ink on --passbook-paper（账目正文）', 'passbook-ink', 'passbook-paper', '.price-zh / .budget-passbook-value'],
+  ['--passbook-wine on --passbook-paper（选中与签名）', 'passbook-wine', 'passbook-paper', '.price-tab.is-on .price-zh / .budget-stamp-ring'],
+  ['--passbook-taupe on --passbook-paper（账目小字）', 'passbook-taupe', 'passbook-paper', '.price-n / .budget-passbook-head'],
+  ['--passbook-paper on --passbook-ink（皮面按钮反白）', 'passbook-paper', 'passbook-ink', '.actions .btn / .price-tab.is-on .price-coin'],
+  ['--passbook-paper on --passbook-leather（皮面刻度）', 'passbook-paper', 'passbook-leather', '.money-tick'],
 ];
 
 /* ---------- 跑 ---------- */

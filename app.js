@@ -48,7 +48,7 @@ import { createStamps } from './src/stamp.js';
 import {
   createStampSession, stampViewOf, stampMessage, stampTiers, stampKeyOf, STAMP_MSG,
 } from './src/stamp-ui.js';
-import { buildAvoidIndex, avoidPlan, avoidSelection, avoidDirection } from './src/avoid.js';
+import { buildAvoidIndex, avoidPlan, avoidSelection, avoidDirection, excludeExplicitAvoid } from './src/avoid.js';
 /* 季节屏的「方向 × 季节」24 句（定版 2026-11-23）。抽成独立模块而不是塞进下面的
    SEASONS：那 24 句的来源是一份 md，逐字比对是这条改动的验收线，句子集中在
    一个文件里才能一眼对完。查不到组合时 seasonScene() 返回空串，renderSeason
@@ -333,7 +333,7 @@ const STEPS = [
        ② concentration 是这一屏的真正落点（③ 留香由它推断），
           intensity 是屏内 ① 的锚点，不再是独立步骤。 */
     id: 'concentration',
-    short: '浓淡',
+    short: '扩散与浓度',
     title: '想要多浓？',
     /* 任务8 B2（Eddie 2026-11-12 批准）：原文「香精占比」是两处黑话之二。
        改为「浓度类型」——与 short「浓淡」呼应，也与下面单选卡的文案对得上。 */
@@ -399,20 +399,10 @@ function pruneAvoid(plan) {
 }
 
 /* 当前生效的步骤表。
-
-   所有「第 N 步 / 共 M 步」与进度段数都必须走它，不许读 STEPS.length。
-   两套数字一旦分叉，界面会显示「共 6 步」但只有 5 屏，
-   用户翻到第 5 屏就出结果，会以为漏了一屏。
-
-   唯一的条件屏是第 2 步避雷：三条硬规则算不出模糊带（cards 为空）时整屏跳过，
-   此时共 5 步。还没有方向（第 1 屏没点完）或数据没到时不跳 ——
-   屏先占位，等方向定了再算。 */
+   源要求统一六步与六段进度，因此避雷候选为空时仍保留第 2 步：
+   renderAvoid 会画出空卡片墙与可前进底栏，不再把整屏从计数里摘掉。
+   所有「第 N 步 / 共 M 步」与进度段数都只读这里。 */
 function curSteps(answers = state.answers) {
-  const plan = avoidPlanNow(answers);
-  if (plan && plan.cards.length === 0) {
-    if (answers === state.answers) pruneAvoid(plan);
-    return STEPS.filter((s) => s.id !== 'unwanted');
-  }
   return STEPS;
 }
 
@@ -566,6 +556,17 @@ let PRICE_INDEX = null;
 let NOTE_ZH = {};
 function priceIndex() { return PRICE_INDEX; }
 
+/* 预算边界只在这一处写成可读符号，价签、刻度与印章共用：
+   <300 / 300–600 / 600–1200 / >1200。
+   300、600、1200 都归右边一档，生成层 bandOf 使用 [lo, hi)。
+   中间区间不再显示前导大于号，签名与档位文案保持一致。 */
+function budgetRangeText(b) {
+  if (!b) return '';
+  if (b.hi == null) return `>${b.lo}`;
+  if (!b.lo) return `<${b.hi}`;
+  return `${b.lo}–${b.hi}`;
+}
+
 /* 库容（瓶数）的唯一来源。所有**用户可见**的「全库 N 瓶」都必须从这里取，
    不许在文案里写死 —— 文案二轮裁决全局问题 4：1388 这类数字会随上游更新过期，
    写死就等于让屏幕替我们说错话。
@@ -607,32 +608,44 @@ function bandKnownCount(budgetId) {
   return typeof c === 'number' ? c : null;
 }
 
-/* 主按钮文案始终跟着当前选择走：N<3 的档明示「看 N 瓶 + 2 瓶稍超预算的」，
-   其余（含「不限」）仍是「看推荐 →」。N<3 在当前数据下不会出现（四档都
-   150+ 瓶），但判据按 N 写死，档一旦变窄就自动生效，不靠人记得改文案。 */
+/* 主按钮文案始终跟着当前选择走：N<3 的档明示「看 N 瓶 + 2 瓶备选」，
+   不把无法比较价格的候选预先说成「稍超预算」；其余（含「不限」）仍是「看推荐 →」。 */
 function budgetCtaText(budgetId) {
   const n = bandKnownCount(budgetId);
-  if (n != null && n < 3) return `看 ${n} 瓶 + 2 瓶稍超预算的`;
+  if (n != null && n < 3) return `看 ${n} 瓶 + 2 瓶备选`;
   return '看推荐 →';
 }
 
-/* 预算放宽检测：最终结果里有没有超出所选档的瓶。
-   poolForBudget 在档太窄（<12）时退回全库，引擎内部也逐级放宽族池 ——
-   这些都可能让结果含档外瓶。不再悄悄放宽：数出档内/档外，结果页顶部明示。
-   「不限」没有预算约束，恒返回 null（不声明放宽）。 */
+/* 预算放宽检测：最终结果里有没有超出所选档或价格无法比较的瓶。
+   poolForBudget 在档太窄（<12）时退回全库，引擎内部也可能逐级放宽族池。
+   只有 priceBandOf 能明确归入所选档时才计为 inBand；明确属于别档才计为 over；
+   缺价计为 unknown，不能把它说成「超出预算」。「不限」恒返回 null。 */
 function budgetRelaxInfo(results, budgetId) {
   const idx = priceIndex();
   if (!idx || !budgetId || budgetId === (idx.anyId || 'any')) return null;
   let inBand = 0;
   const overIds = [];
+  const unknownIds = [];
   for (const r of results || []) {
     const id = r && r.perfume ? r.perfume.id : null;
     const band = priceBandOf(id, idx);
     if (band && band.id === budgetId) inBand += 1;
-    else overIds.push(id);
+    else if (band) overIds.push(id);
+    else unknownIds.push(id);
   }
-  if (!overIds.length) return null;
-  return { inBand, over: overIds.length, overIds, total: (results || []).length };
+  if (!overIds.length && !unknownIds.length) return null;
+  return {
+    inBand, over: overIds.length, unknown: unknownIds.length,
+    overIds, unknownIds, total: (results || []).length,
+  };
+}
+
+function budgetRelaxText(relax) {
+  if (!relax || relax.inBand === 0) return '这个价位暂无匹配';
+  const parts = [];
+  if (relax.over) parts.push(`${relax.over} 瓶超出预算`);
+  if (relax.unknown) parts.push(`${relax.unknown} 瓶价格未知`);
+  return `这一档只找到 ${relax.inBand} 瓶，另外 ${parts.join('、')}（价签标红）`;
 }
 
 /* ---------- 大方向 → 气质原型（引擎的 character 因子仍按原样工作） ----------
@@ -2253,6 +2266,7 @@ function clearPathAnswers() {
   a.emotion = null;
   a.unwanted = [];
   a.noSmell = [];
+  a.dislikedFamilies = [];
   a.dislikedNotes = [];
   a.dislikedZh = {};
   state.avoidKey = null;
@@ -2273,6 +2287,7 @@ function chooseEntry(kind) {
   const hasEmotion = !!a.emotion;
   const hasPathData = hasFamily || hasEmotion
     || (a.unwanted || []).length > 0 || (a.noSmell || []).length > 0
+    || (a.dislikedFamilies || []).length > 0
     || (a.dislikedNotes || []).length > 0 || Object.keys(a.dislikedZh || {}).length > 0
     || state.avoidKey !== null;
   /* 返回入口后 entry 会回到 null；此时按真实答案识别“同路径重选”，
@@ -2923,13 +2938,14 @@ function renderBudget() {
   const opts = [...bands.map((b) => ({ id: b.id, zh: b.zh, n: bandKnownCount(b.id) })),
     { id: anyId, zh: '不限 / 还不知道', n: null }];
 
-  /* 3-6 钱袋标尺：横向纸币带 + ¥ 水印 + 面额刻度（与 bands 一一对应）。
+  /* 3-6 钱袋标尺：横向纸币带 +  Fleur-de-lis 水印 + 面额刻度（与 bands 一一对应）。
      纯装饰（aria-hidden）：刻度取 bands 的 lo/hi，不引入 622/1388 等全库总数。 */
   wrap.appendChild(el('div', { class: 'money-ruler', 'aria-hidden': 'true' },
-    el('span', { class: 'money-watermark' }, '¥'),
+    el('span', { class: 'money-watermark' }, ''),
     el('div', { class: 'money-scale' },
-      ...bands.map((b) => el('span', { class: 'money-tick' },
-        b.hi != null ? `${b.lo}–${b.hi}` : `${b.lo}+`)))));
+      ...bands.map((b) => el('span', { class: 'money-tick' }, budgetRangeText(b)))
+    )
+  ));
 
   /* ==== 预算存折 + 盖章（B5-3 做存折，B6 修章的位置）====
      Batch 4 的存折只有一行淡标签：没有折页形态、没有账本线，选了 600–1200 元
@@ -2948,27 +2964,21 @@ function renderBudget() {
      只撤掉那枚独立章（CSS 侧同名段注在 104-batch4-budget-result.css）。
 
      ==== 章为什么不遮字（结构保证，不靠内边距去躲）====
-     章是价签内的**绝对定位**子节点（右下角内缩 8px，宽固定 --stamp-w = 68px），
-     它不参与价签的 column flex 排版，也不改卡高（实测点前点后 tab 尺寸逐项相同）。
-     正文（.price-zh / .price-n）最右是什么、章左沿在哪，两个数一减就是净距：
-       390 宽卡片 342：正文最长一行右沿 168.3px，章左沿 366−8−68 = 290px → 121.7px
-       360 宽卡片 312：右沿仍 168.3px，章左沿 336−8−68 = 260px → 91.7px
-       768 宽四列 160.5：正文最右 167.5px，章左沿 208.5−8−68 = 132.5px → 35px
-                                     （章纵向落在瓶数行下方，纵向不相交）
-     最紧的一格是 768 四列，实测 overlapZh / overlapN 仍为 0 ——
-     这一格是把章高压到 22px、bottom 收到 4px 换来的（第一版 24px/8px
-     在四列下压到了瓶数行的下沿 151.2px²，已修）。所有宽度的实测重叠见
-     _probe/b6/evidence/*.json 的 overlapZh / overlapN。
+     章是价签内的**绝对定位**子节点（右下角内缩 8px，宽固定 --stamp-w = 108px），
+     它不参与价签的 column flex 排版；价签底部预留 50px 章带，
+     横屏四列长文案折行后卡高随内容增长，正文与签名仍纵向分离。
+     390 / 320 / 横屏 / 200% 的逐档实测见 .legs/evidence/browser-report.json。
+     实测判据：overlapZh / overlapN 均为 0，金额文本矩形均在卡内。
 
      ==== 状态表（六态，每态都要验）====
      未选      折页写当前值（默认「不限 / 还不知道」），任何价签上都没有章 ——
                没选择就没有确认，不能凭空盖一个"已记下"。
-     首次选择  折页滑动 + 换值；章落到被点的那一档上（220ms 落章）。
+     首次选择  折页滑动 + 换值；签名落到被点的那一档上（260ms 轻落笔）。
      切换      值先换成新档，章搬到新档，旧档恢复无章，同一套落章动作重播。
      返回已选  只呈现终态：折页有值、章在被选中的那一档上，不播动画。
                （回到这一屏不是一次新的选择，重播会把"刚才是你选的"
                演成"刚刚有人又选了"。）
-     重复点击  点已选中的那一档＝一次新的确认动作，章原地重新砸下来；
+     重复点击  点已选中的那一档＝一次新的确认动作，签名原地重新落笔；
                文案不换（值没变），这是"我又确认了一次"。
      快速连点  只认最后一档 —— DOM 上只有一枚章，后一次 appendChild 覆盖前一次落点。
 
@@ -3000,11 +3010,74 @@ function renderBudget() {
     if (opt.id === anyId) return '不限';
     const b = bands.find((x) => x.id === opt.id);
     if (!b) return opt.zh.replace(/\s*元\s*/g, '').replace(/\s+/g, '');
-    if (b.hi == null) return `≥${b.lo}`;
-    if (!b.lo) return `≤${b.hi}`;
-    return `${b.lo}–${b.hi}`;
+    return budgetRangeText(b);
+  };
+  /* 可见标签保持简洁，读屏名称补出 [lo, hi) 的精确边界。
+     名称以可见文案开头，满足“名称包含可见标签”的无障碍要求。 */
+  const budgetAriaLabelOf = (opt) => {
+    if (!opt) return '';
+    if (opt.id === anyId) return `${opt.zh}：价位未知的香水也会参与`;
+    const b = bands.find((x) => x.id === opt.id);
+    if (!b) return opt.zh;
+    if (b.hi == null) return `${opt.zh}：${b.lo} 元及以上`;
+    if (!b.lo) return `${opt.zh}：低于 ${b.hi} 元`;
+    return `${opt.zh}：${b.lo} 元及以上，低于 ${b.hi} 元`;
   };
   const stampText = el('span', { class: 'budget-stamp-text' }, stampWordOf(selected));
+  /* ==== 落款（final-c v5，2026-11-29 02:45）====
+     Eddie 02:41 真机判定：「签名只是一小串红色草书，缩在卡片右下角，
+     字小、难认、像随手批注」。所以这里改的是**尺幅**，不是再加一点动效：
+     手写金额放到 30px，一笔连写的墨迹横跨整条签名区，
+     而签名区本身按卡宽的 70% 给（见 104 层 v5 段注）——
+     「签名宽度 ≥ 卡宽 60%」是布局保证的，不靠某一档文字长短去凑。
+
+     ==== 为什么容器不旋转 ====
+     签名"斜跨"来自笔画本身在 SVG 用户坐标里的斜率（起点左下、收笔右上），
+     不是靠给容器加 rotate。容器一旦旋转，它的包围盒会向上长出去，
+     压到上面的金额与瓶数行 —— 那是"签名穿过文字"，正是要避免的事。
+     现在墨迹盒严格落在选中档的下半条空白带里，旋转只给手写金额那一行，
+     且它的 transform-origin 在右下角，抬高量朝内侧消散。
+
+     ==== 三条笔锋 ====
+     主笔 .budget-signature-ink（2.6px / .86）：左下起手 → 一个自交的回锋圈 →
+     长横甩到右端收笔。**圈是签名与波浪线的分界**：波浪线没有自交，
+     签名的起手一定有一个回环，这是"落笔"能被一眼认出的形状依据。
+     顿笔 .budget-signature-press（4.2px / .48，只压起手那一段，读作下笔重）、
+     牵丝 .budget-signature-echo（1px / .34，右半程的尾笔）。
+     三者共用 currentColor（--passbook-wine 酒红墨色），粗细与浓淡彼此不同，
+     所以既不是一根等粗的线，也不是一个印刷体字。
+     不写人名，不模仿任何真实签名。 */
+  const signatureStrokes = svgEl('svg', {
+    class: 'budget-signature-strokes',
+    viewBox: '0 0 240 24',
+    preserveAspectRatio: 'none',
+    fill: 'none',
+    'aria-hidden': 'true',
+    focusable: 'false',
+  });
+  signatureStrokes.append(
+    /* 主笔：左下起笔 → 陡升 → 一个小自交的圈（落款的"回锋"）→ 长横甩到右端收笔。
+       圈是签名与波浪线的区别：波浪线没有自交，签名的起手有一个回环。 */
+    svgEl('path', {
+      class: 'budget-signature-ink',
+      pathLength: '1',
+      d: 'M6 21 C 16 20 22 12 34 8 C 46 4 55 10 49 15 C 43 20 30 18 41 12 '
+        + 'C 57 4 78 6 96 10 C 118 15 133 20 153 16 C 173 12 185 5 203 9 '
+        + 'C 215 12 227 15 237 6',
+    }),
+    /* 顿笔：只压起手那一段，读作"下笔重" */
+    svgEl('path', {
+      class: 'budget-signature-press',
+      pathLength: '1',
+      d: 'M8 21 C 15 19 21 14 30 9',
+    }),
+    /* 牵丝：右半程的一条更淡的尾笔，压在主线下方 2px，读作回锋 */
+    svgEl('path', {
+      class: 'budget-signature-echo',
+      pathLength: '1',
+      d: 'M62 20 C 92 22 122 17 152 20 C 182 22 212 18 234 14',
+    })
+  );
   /* data-stamp-value 承载**完整值**（不是章上那串缩写）：
      「章与当前值一致」这条验收要能直接从 DOM 读，不靠看图比字。 */
   const stamp = el('span', {
@@ -3012,7 +3085,15 @@ function renderBudget() {
     'aria-hidden': 'true',
     'data-stamp-value': selected.zh,
     'data-stamp-seq': '0',
-  }, el('span', { class: 'budget-stamp-ring' }, stampText));
+  }, signatureStrokes, el('span', { class: 'budget-stamp-ring' }, stampText));
+  /* ==== 为什么不再按文字矩形去"贴"横笔（final-c v5）====
+     v4 的 fitSignatureEcho 把牵丝挪到手写金额的**字形下沿 + 0.08px**，
+     那是因为当时签名只有一条 12px 高的横笔，必须紧贴数字才不像漂浮的下划线。
+     v5 的落款是"手写金额 + 三条笔锋"的合成体，笔锋要在金额下方继续走一段
+     并穿过它（这才是连笔的读法）。再按字形去顶,会把牵丝推回字的腰上，
+     等于把签名压成一条下划线 —— 所以这段贴合逻辑整块退场，
+     位置改由 CSS 的落款带（--signature-band）一次定死，逐档不抖。
+     逐档几何证据由 .legs/scripts/budget-probe.mjs 实测，不靠运行时微调。 */
   /* 折页里**没有章**：章属于价签，见上。折页只留栏目名 + 正文值。 */
   const passbook = el('div', { class: 'budget-passbook', 'aria-hidden': 'true' },
     el('span', { class: 'budget-passbook-head' }, '预算'),
@@ -3062,7 +3143,7 @@ function renderBudget() {
     void stamp.offsetWidth;
     stamp.classList.add('is-stamping');
     stamp.addEventListener('animationend', function done(ev) {
-      if (ev.animationName !== 'budgetStampDrop') return;
+      if (ev.animationName !== 'budgetSignatureSettle') return;
       stamp.removeEventListener('animationend', done);
       if (stamp.getAttribute('data-stamp-seq') !== seq) return;
       stamp.classList.remove('is-stamping');
@@ -3080,7 +3161,21 @@ function renderBudget() {
   /* 文案二轮裁决全局问题 4：数字只在有数据时说，不写死兜底值。 */
   const unknown = idx && idx.stats && idx.stats.unpriced != null ? idx.stats.unpriced : null;
 
-  for (const o of opts) {
+  const pickBudget = (o, tab) => {
+    state.answers.budget = o.id;
+    state.budgetPicked = true;
+    replayPassbook(o);
+    stampOn(o, tab);
+    [...row.children].forEach((c) => {
+      const mine = c.getAttribute('data-budget') === o.id;
+      c.classList.toggle('is-on', mine);
+      c.setAttribute('aria-checked', String(mine));
+      c.setAttribute('tabindex', mine ? '0' : '-1');
+    });
+    paintCta();
+  };
+
+  for (const [index, o] of opts.entries()) {
     const on = (state.answers.budget || 'any') === o.id;
     const low = o.n != null && o.n < 3;
     const tab = el('button', {
@@ -3088,24 +3183,27 @@ function renderBudget() {
       type: 'button',
       role: 'radio',
       'aria-checked': String(on),
+      'aria-label': budgetAriaLabelOf(o),
       'data-budget': o.id,
-      onclick: () => {
-        state.answers.budget = o.id;
-        state.budgetPicked = true;
-        replayPassbook(o);
-        stampOn(o, tab);
-        [...row.children].forEach((c) => {
-          const mine = c.getAttribute('data-budget') === o.id;
-          c.classList.toggle('is-on', mine);
-          c.setAttribute('aria-checked', String(mine));
-        });
-        paintCta();
+      tabindex: on ? '0' : '-1',
+      onclick: () => pickBudget(o, tab),
+      onkeydown: (ev) => {
+        let to = null;
+        if (ev.key === 'ArrowRight' || ev.key === 'ArrowDown') to = (index + 1) % opts.length;
+        else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowUp') to = (index - 1 + opts.length) % opts.length;
+        else if (ev.key === 'Home') to = 0;
+        else if (ev.key === 'End') to = opts.length - 1;
+        if (to == null) return;
+        ev.preventDefault();
+        const target = row.children[to];
+        target.focus();
+        pickBudget(opts[to], target);
       },
     },
       /* 剪口：一枚小三角，选中时翻起。用 span 而不是伪元素，
          因为要能被读屏忽略（aria-hidden）。 */
       el('span', { class: 'price-notch', 'aria-hidden': 'true' }),
-      el('span', { class: 'price-coin', 'aria-hidden': 'true' }, '¥'),
+      el('span', { class: 'price-coin', 'aria-hidden': 'true' }, ['I', 'II', 'III', 'IV', '—'][index]),
       el('span', { class: 'price-zh' }, o.zh),
       o.n != null ? el('span', { class: 'price-n' }, low ? `只有 ${o.n} 瓶` : `已知价 ${o.n} 瓶`) : null);
     /* 未选态不盖章（判据用 state.budgetPicked 而不是"值是否等于 any"：
@@ -3129,7 +3227,7 @@ function renderBudget() {
   /* 3-6 纸条小字：已核实 budget 只在 poolForBudget 圈池、不进 scoringAnswers
      （src/scoring.js 无 budget），『不参与打分』属实。用独立类 .price-disclaimer，
      不占 .price-note，守住『预算屏只留一行 .price-note』的既有断言。 */
-  ledgerNotes.appendChild(el('p', { class: 'price-disclaimer' }, '价格只筛范围，不参与打分'));
+  ledgerNotes.appendChild(el('p', { class: 'price-disclaimer' }, '淘宝标价仅用于粗分预算，可能变动，不等同专柜价；不参与打分'));
   wrap.appendChild(ledgerNotes);
 
   wrap.appendChild(navBar('budget'));
@@ -3202,10 +3300,11 @@ function renderAvoid() {
       onclick: () => {
         state.answers.unwanted = [];
         state.answers.noSmell = [];
+        state.answers.dislikedFamilies = [];
         syncPhrasesToNotes();
         next();
       },
-    }, '都能接受，跳过这步')
+    }, '都能接受，跳过本步')
   ));
   wrap.appendChild(el('div', { class: 'stage-lead' },
     el('div', { class: 'q-kicker' }, head.kicker),
@@ -3213,7 +3312,7 @@ function renderAvoid() {
     el('p', { class: 'q-help' }, head.help)
   ));
   wrap.appendChild(el('p', { class: 'avoid-tip' },
-    '没闻过就点「没闻过」；点卡＝不要'));
+    '不喜欢某香材：点卡＝不要；不喜欢整类：点「整类不要」。没闻过不判断；未标注的香材不宣称不含。'));
 
   const plan = avoidPlanNow();
   /* 数据没到齐（或方向还没定）：先占位。
@@ -3235,6 +3334,11 @@ function renderAvoid() {
     return wrap;
   }
   pruneAvoid(plan);
+  const familyZhOf = (id) => {
+    const fam = (TAX?.families || []).find((f) => f.id === id);
+    return fam ? (fam.zh || fam.id) : id;
+  };
+  const familyAvoided = (id) => (state.answers.dislikedFamilies || []).includes(id);
 
   /* ---- 「已选方向」锚点（qoder/avoid-capsule，纯展示）----
      过渡元素，不是过渡页：这一屏的题是按用户刚在圆盘上选的方向现算的，
@@ -3287,11 +3391,19 @@ function renderAvoid() {
     if (!row) return;
     const card = row.querySelector('.avoid-card');
     const nope = row.querySelector('.avoid-nope');
+    const whole = row.querySelector('.avoid-family');
     card.classList.toggle('is-on', on);
     card.classList.toggle('is-unknown', off);
+    card.classList.toggle('is-family-on', familyAvoided(LIFE_NOTES.find((x) => x.id === id)?.family));
     card.setAttribute('aria-pressed', String(on));
     nope.classList.toggle('is-on', off);
     nope.setAttribute('aria-pressed', String(off));
+    if (whole) {
+      const fam = LIFE_NOTES.find((x) => x.id === id)?.family;
+      const famOn = familyAvoided(fam);
+      whole.classList.toggle('is-on', famOn);
+      whole.setAttribute('aria-pressed', String(famOn));
+    }
     /* 没闻过的卡不再盖「这个不要」章 —— 两枚章叠在同一张卡上是自相矛盾的陈述。 */
     card.setAttribute('data-state', on ? 'on' : off ? 'unknown' : 'idle');
   };
@@ -3301,6 +3413,8 @@ function renderAvoid() {
     const parts = [];
     if (s.unwanted.length) parts.push(`已标 ${s.unwanted.length} 个「这个不要」`);
     if (s.noSmell.length) parts.push(`${s.noSmell.length} 个「没闻过」`);
+    const avoidedFamilies = (state.answers.dislikedFamilies || []).slice();
+    if (avoidedFamilies.length) parts.push(`${avoidedFamilies.length} 个「整类不要」`);
     count.textContent = parts.length
       ? parts.join('，')
       : '一个都没点＝这几个都接受';
@@ -3317,7 +3431,7 @@ function renderAvoid() {
     const names = s.unwanted
       .map((id) => LIFE_NOTES.find((x) => x.id === id))
       .filter(Boolean);
-    if (!names.length) {
+    if (!names.length && !avoidedFamilies.length) {
       excluded.classList.add('is-idle');
       excluded.textContent = '已排除：无';
     } else {
@@ -3344,23 +3458,42 @@ function renderAvoid() {
           },
         }, d.zh));
       });
+      avoidedFamilies.forEach((id, i) => {
+        if (names.length || i) excluded.appendChild(document.createTextNode('、'));
+        excluded.appendChild(el('button', {
+          class: 'avoid-undo',
+          type: 'button',
+          'data-undo-family': id,
+          'aria-label': `取消排除整类「${familyZhOf(id)}」`,
+          onclick: () => {
+            const cur = state.answers.dislikedFamilies || [];
+            const at = cur.indexOf(id);
+            if (at >= 0) cur.splice(at, 1);
+            plan.cards.filter((x) => x.family === id).forEach((x) => paintCard(x.id));
+            paintMeta();
+            const first = LIFE_NOTES.find((x) => x.family === id);
+            const back = first ? wall.querySelector(`[data-row="${first.id}"] .avoid-family`) : null;
+            if (back && typeof back.focus === 'function') back.focus();
+          },
+        }, `整类·${familyZhOf(id)}`));
+      });
     }
 
     const lastId = s.unwanted[s.unwanted.length - 1] || s.noSmell[s.noSmell.length - 1];
     const last = lastId ? LIFE_NOTES.find((x) => x.id === lastId) : null;
     const lastOff = !!(lastId && s.noSmell.includes(lastId));
-    gloss.classList.toggle('is-idle', !last);
+    gloss.classList.toggle('is-idle', !last && !avoidedFamilies.length);
     gloss.textContent = last
       ? (lastOff
         ? `${last.zh} —— 没闻过，这条不算数`
         : `${last.zh} —— ${last.hint}`)
-      : '点卡＝不要；没闻过点「没闻过」；都不点＝接受';
+      : (avoidedFamilies.length
+        ? `已排除整类：${avoidedFamilies.map(familyZhOf).join('、')}`
+        : '点卡＝不要；没闻过点「没闻过」；都不点＝接受');
   };
 
-  /* 同一条纪律（原「想要」屏的 togglePhrase 也是这一条，那屏已删）：
-     同一条短语不能既「想要」又「不要」，点这边就从对面移除。
-     `answers.wanted` 屏删后恒为 `[]`，所以这个互斥分支实际上永不命中 ——
-     留着是因为「将来恢复那一屏」时它必须还在，删掉等于静默丢掉这条不变式。 */
+  /* 明确避雷只写 unwanted / dislikedNotes，不摘除 wanted / likedNotes：
+     源要求偏好与避雷冲突时保留偏好，候选池只排除明确命中项。 */
   const toggle = (id) => {
     const sel = state.answers.unwanted || (state.answers.unwanted = []);
     const i = sel.indexOf(id);
@@ -3368,9 +3501,6 @@ function renderAvoid() {
       sel.splice(i, 1);
     } else {
       sel.push(id);
-      const o = state.answers.wanted || [];
-      const oi = o.indexOf(id);
-      if (oi >= 0) o.splice(oi, 1);
       /* 「不要」压过「没闻过」：同一张卡上更强的那个陈述说了算。
          不清的话会留下"标了不要、同时又标了没闻过"的矛盾态。 */
       const ns = state.answers.noSmell || (state.answers.noSmell = []);
@@ -3378,6 +3508,13 @@ function renderAvoid() {
       if (ni >= 0) ns.splice(ni, 1);
     }
     syncPhrasesToNotes();
+  };
+
+  const toggleFamily = (id) => {
+    const list = state.answers.dislikedFamilies || (state.answers.dislikedFamilies = []);
+    const at = list.indexOf(id);
+    if (at >= 0) list.splice(at, 1);
+    else list.push(id);
   };
 
   /* 「没闻过」：只写 noSmell，不碰 unwanted / dislikedNotes。
@@ -3400,6 +3537,7 @@ function renderAvoid() {
   for (const c of plan.cards) {
     const on = selNow().unwanted.includes(c.id);
     const off = selNow().noSmell.includes(c.id);
+    const famOn = familyAvoided(c.family);
     const row = el('div', {
       class: 'avoid-row',
       'data-row': c.id,
@@ -3407,7 +3545,7 @@ function renderAvoid() {
       'aria-label': c.zh,
     });
     const card = el('button', {
-      class: 'avoid-card' + (on ? ' is-on' : '') + (off ? ' is-unknown' : ''),
+      class: 'avoid-card' + (on ? ' is-on' : '') + (off ? ' is-unknown' : '') + (famOn ? ' is-family-on' : ''),
       type: 'button',
       'data-phrase': c.id,
       'data-state': on ? 'on' : off ? 'unknown' : 'idle',
@@ -3440,7 +3578,19 @@ function renderAvoid() {
         paintMeta();
       },
     }, '没闻过');
-    row.append(card, nope);
+    const whole = el('button', {
+      class: 'avoid-family' + (famOn ? ' is-on' : ''),
+      type: 'button',
+      'data-family': c.family,
+      'aria-pressed': String(famOn),
+      'aria-label': `不喜欢整类：${familyZhOf(c.family)}`,
+      onclick: () => {
+        toggleFamily(c.family);
+        plan.cards.filter((x) => x.family === c.family).forEach((x) => paintCard(x.id));
+        paintMeta();
+      },
+    }, '整类不要');
+    row.append(card, nope, whole);
     wall.appendChild(row);
   }
 
@@ -3489,7 +3639,8 @@ function renderOccasion() {
   /* 屏内只留标题。题号由页顶进度尺（.progress-meta）报，
      help 不再上屏（见 STEPS.occasion 的注释），底栏提示由 navBar 给。 */
   wrap.appendChild(el('div', { class: 'stage-lead occ-lead' },
-    el('h2', { class: 'q-title' }, head.title)
+    el('h2', { class: 'q-title' }, head.title),
+    el('p', { class: 'selection-mode' }, '单选 · 选一个最常用的场合')
   ));
 
   const items = TAX && TAX.occasionMap ? TAX.occasionMap : [];
@@ -3500,6 +3651,13 @@ function renderOccasion() {
      **这份顺序就是时间轴的顺序，不由 CSS 决定** —— 位置是内容，不能靠样式排。 */
   const TIME = { commute: 'day', daily: 'day', outdoor: 'day', date: 'evening', formal: 'evening' };
   const TIME_ORDER = { day: 0, evening: 1 };
+  const OCCASION_SCENE = {
+    commute: '白天办公室，一臂距离',
+    daily: '在家、逛街，自己舒服优先',
+    outdoor: '走路、运动，清爽不闷',
+    date: '晚上，靠近才闻到',
+    formal: '会议、晚宴，体面不轻浮',
+  };
   const ordered = items
     .map((o, i) => ({ o, i, t: TIME_ORDER[TIME[o.id]] ?? 0.5 }))
     .sort((a, b) => (a.t - b.t) || (a.i - b.i));
@@ -3565,6 +3723,7 @@ function renderOccasion() {
         /* 时段也是背景层的一个输入（SEASON/intensity 之外），
            但只调浓度不改方向 —— 见 src/ambient.js 第 2 条。 */
         applyAmbient();
+        refreshNav('occasion');
       },
       onkeydown: (ev) => {
         let d = 0;
@@ -3576,6 +3735,7 @@ function renderOccasion() {
         state.answers.occasion = ordered[to].o.id;
         paint(ordered[to].o.id);
         applyAmbient();
+        refreshNav('occasion');
         rail.children[to].focus();
       },
     },
@@ -3589,7 +3749,7 @@ function renderOccasion() {
       ),
       el('span', { class: 'occ-text' },
         el('span', { class: 'occ-zh' }, it.zh),
-        el('span', { class: 'occ-desc' }, it.desc)
+        el('span', { class: 'occ-desc' }, OCCASION_SCENE[it.id] || it.desc)
       )
     ));
   });
@@ -3612,19 +3772,19 @@ function renderOccasion() {
    ============================================================ */
 const SEASONS = [
   {
-    id: 'spring', zh: '春', desc: '花开、微湿。轻盈花香与绿感最合适',
+    id: 'spring', zh: '春', desc: '花开、微湿。轻盈花香与绿感最合适', scene: '花开微湿，宜轻盈',
     icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="3"/><path d="M16 13c-5-1-6-5-4-7 3-2 6 1 4 7Zm0 0c1-5 5-6 7-4 2 3-1 6-7 4Zm0 0c5 1 6 5 4 7-3 2-6-1-4-7Zm0 0c-1 5-5 6-7 4-2-3 1-6 7-4Z"/></svg>',
   },
   {
-    id: 'summer', zh: '夏', desc: '热、出汗多。要清透，浓香会闷',
+    id: 'summer', zh: '夏', desc: '热、出汗多。要清透，浓香会闷', scene: '热、出汗，宜清透',
     icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v4m0 18v4M3 16h4m18 0h4M6.8 6.8l2.8 2.8m12.8 12.8 2.8 2.8m0-18.4-2.8 2.8M9.6 22.4l-2.8 2.8"/></svg>',
   },
   {
-    id: 'autumn', zh: '秋', desc: '干爽。木质与微甜都能上场',
+    id: 'autumn', zh: '秋', desc: '干爽。木质与微甜都能上场', scene: '干爽，宜木质微甜',
     icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M26 5C14 5 7 10 7 18c0 4 3 7 7 7 8 0 12-9 12-20Z"/><path d="M5 28c4-8 9-13 16-18M12 19l1-6m4 3 5 1"/></svg>',
   },
   {
-    id: 'winter', zh: '冬', desc: '冷。需要能压住冷风的厚度',
+    id: 'winter', zh: '冬', desc: '冷。需要能压住冷风的厚度', scene: '冷风，宜有厚度',
     icon: '<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3v26M4.7 9.5l22.6 13M4.7 22.5l22.6-13M12 6l4 4 4-4M12 26l4-4 4 4M6 14l5-1-1-5m16 10-5 1 1 5M6 18l5 1-1 5m16-10-5-1 1-5"/></svg>',
   },
 ];
@@ -3661,6 +3821,7 @@ function renderSeason() {
   wrap.appendChild(el('div', { class: 'stage-lead' },
     el('div', { class: 'q-kicker' }, head.kicker),
     el('h2', { class: 'q-title' }, head.title),
+    el('p', { class: 'selection-mode' }, '单选 · 选一个主季节；四季通用＝不限定'),
     el('p', { class: 'q-help' }, head.help)
   ));
 
@@ -3844,6 +4005,7 @@ function renderSeason() {
     paintSelection(state.answers.season);
     renderPosition();
     applyAmbient();
+    refreshNav('season');
   };
 
   /* 每类粒子固定三档尺寸、两档速度；参数表集中在这里，四季通用场景
@@ -3922,7 +4084,8 @@ function renderSeason() {
       },
     },
       el('span', { class: 'season-symbol', 'aria-hidden': 'true', html: season.icon }),
-      el('span', { class: 'season-name' }, season.zh)
+      el('span', { class: 'season-name' }, season.zh),
+      el('span', { class: 'season-desc' }, season.scene || season.desc)
     );
     cells.push(cell);
     grid.appendChild(cell);
@@ -4299,7 +4462,7 @@ function renderConcentration() {
   paintTypeEffect();
   paintRead();
   wrap.appendChild(scene);
-  wrap.appendChild(el('div', { class: 'conc-slider-wrap' }, slider, ticks));
+  wrap.appendChild(el('div', { class: 'conc-slider-wrap', 'data-conc-order': '1' }, slider, ticks));
   wrap.appendChild(read);
   wrap.appendChild(concLine);
 
@@ -4315,10 +4478,14 @@ function renderConcentration() {
     paintScene(Number(slider.value));
     paintTypeEffect();
     firePulse();
+    refreshNav('concentration');
   });
+  grid.setAttribute('data-conc-order', '2');
   wrap.appendChild(grid);
 
-  wrap.appendChild(navBar('concentration'));
+  const actions = navBar('concentration');
+  actions.setAttribute('data-conc-order', '3');
+  wrap.appendChild(actions);
   return wrap;
 }
 
@@ -4413,15 +4580,41 @@ function navBar(stepId) {
      浓淡（concentration）已改回普通前进分支，不在这里留 finish 出口，
      否则那个 id 一旦被重排就会静默变成第二个末屏。 */
   if (stepId === 'budget') {
-    bar.appendChild(el('span', { class: 'hint' }, '选「不限」也可直接看推荐'));
+    bar.appendChild(el('span', { class: 'hint' }, '不限可直接推荐'));
     bar.appendChild(el('button', {
       class: 'btn js-budget-cta', type: 'button', onclick: (ev) => finish(ev.currentTarget),
     }, budgetCtaText(state.answers.budget || 'any')));
     return bar;
   }
-  if (stepId === 'concentration' || stepId === 'season' || stepId === 'occasion') {
-    bar.appendChild(el('span', { class: 'hint' }, '不选也能继续'));
-    bar.appendChild(el('button', { class: 'btn', type: 'button', onclick: next }, '下一步 →'));
+  if (stepId === 'concentration') {
+    const picked = !!state.answers.concentration;
+    bar.setAttribute('data-conc-order', '3');
+    bar.appendChild(el('span', { class: 'hint' }, picked
+      ? '已选浓度类型；扩散答案会一起保留'
+      : '跳过本步＝不选浓度类型；扩散答案保留'));
+    bar.appendChild(el('button', {
+      class: 'btn', type: 'button', onclick: next,
+    }, picked ? '下一步 →' : '跳过本步 →'));
+    return bar;
+  }
+  if (stepId === 'season') {
+    const picked = !!state.answers.season;
+    bar.appendChild(el('span', { class: 'hint' }, picked
+      ? '已选季节；可返回修改或下一步'
+      : '跳过本步＝不选季节；不注入默认偏好'));
+    bar.appendChild(el('button', {
+      class: 'btn', type: 'button', onclick: next,
+    }, picked ? '下一步 →' : '跳过本步 →'));
+    return bar;
+  }
+  if (stepId === 'occasion') {
+    const picked = !!state.answers.occasion;
+    bar.appendChild(el('span', { class: 'hint' }, picked
+      ? '已选场合；可返回修改或下一步'
+      : '跳过本步＝不选场合；不注入默认偏好'));
+    bar.appendChild(el('button', {
+      class: 'btn', type: 'button', onclick: next,
+    }, picked ? '下一步 →' : '跳过本步 →'));
     return bar;
   }
 
@@ -4496,15 +4689,19 @@ async function finish(btn) {
        三条降级见 poolForBudget() 的注释 —— 档太窄或凑不满时退回全库，
        绝不给一个空结果。 */
     const pool = poolForBudget(d.perfumes, state.answers.budget);
+    /* 明确避雷在映射层硬过滤：偏好声明原样保留，只有 notesAll / families
+       明确命中的候选被排除。兜底重算也不能把这些候选重新放回来。 */
+    const safePool = excludeExplicitAvoid(pool, state.answers, TAX);
+    const safeAll = excludeExplicitAvoid(d.perfumes, state.answers, TAX);
     /* 避雷屏没上屏的低频模糊元素在这里软降权（0.94），不硬排除。 */
     const avoidSoftNotes = avoidSoftNow();
-    const boostIds = gapBoostIds(pool, PHOTOS, AFF_LINKS);
+    const boostIds = gapBoostIds(safePool, PHOTOS, AFF_LINKS);
     const scoreInput = scoringAnswers(state.answers);
-    let res = recommend(scoreInput, pool, TAX, { topN: 3, avoidSoftNotes, boostIds });
+    let res = recommend(scoreInput, safePool, TAX, { topN: 3, avoidSoftNotes, boostIds });
     if (!res.results || res.results.length < 3) {
-      /* ② 级的兜底：圈过的池凑不满 3 瓶时用全库重算。
-         宁可给一瓶价位外的，也不给"只找到 1 瓶"。 */
-      res = recommend(scoreInput, d.perfumes, TAX, { topN: 3, avoidSoftNotes, boostIds });
+      /* ② 级的兜底：圈过且明确避雷后的池凑不满 3 瓶时，用全库安全池重算。
+         预算放宽仍由结果页明示；明确避雷不放宽。 */
+      res = recommend(scoreInput, safeAll, TAX, { topN: 3, avoidSoftNotes, boostIds });
       res.poolFellBack = true;
     }
     /* P0-1：保留原始评分，仅修正三栏分配。
@@ -4650,7 +4847,7 @@ function renderSpecimenBar() {
     { id: 'occasion', glyph: '◷', label: '时刻', done: !!a.occasion },
     { id: 'season', glyph: '✿', label: '季节', done: !!a.season },
     { id: 'concentration', glyph: '◉', label: '扩散', done: !!a.concentration },
-    { id: 'budget', glyph: '¥', label: '价签', done: a.budget !== 'any' },
+    { id: 'budget', glyph: '◈', label: '价签', done: a.budget !== 'any' },
   ];
   const reasons = (state.result && state.result.results && state.result.results[0]
     && state.result.results[0].reasons) || [];
@@ -4699,10 +4896,11 @@ function renderMasthead() {
   /* 腿8-B：完整封面（hero+副标+香印）只第 1 屏；第 2–6 屏用短题头。
      页头本身由 CSS sticky 固定（返回/进度/题号/问题 ≤160px）。 */
   if (!isWish && !isResult && state.step > 0) {
-    const cur = curSteps()[state.step];
+    const list = curSteps();
+    const cur = list[state.step];
     return el('header', { class: 'masthead is-short' },
       el('button', { class: 'masthead-back', type: 'button', onclick: prev }, '← 返回'),
-      el('h1', {}, '第 ' + (state.step + 1) + ' 步 · ' + (cur ? (cur.short || '') : '')));
+      el('h1', {}, `第 ${state.step + 1} 步 / 共 ${list.length} 步 · ${cur ? (cur.short || '') : ''}`));
   }
   /* 边距仪器区（规格 5 的"留白深度"）。
      叶标题不变，页眉右侧那枚 .amb-tick 是**这一程走到哪儿的刻度**
@@ -7163,9 +7361,7 @@ function renderResult() {
       role: 'alert',
       'data-budget-relax': String(relax.inBand),
     },
-      el('span', { class: 'budget-relax-text' }, relax.inBand === 0
-        ? '这个价位暂无匹配'
-        : `这一档只找到 ${relax.inBand} 瓶，另外 ${relax.over} 瓶超出预算（价签标红）`),
+      el('span', { class: 'budget-relax-text' }, budgetRelaxText(relax)),
       el('button', {
         class: 'btn ghost js-budget-change', type: 'button', onclick: goBudget,
       }, relax.inBand === 0 ? '改预算' : '换一档')
@@ -7693,16 +7889,18 @@ async function reshuffle(btn) {
     for (const r of (state.result || { results: [] }).results) {
       if (r && r.perfume && !view.soldOut.includes(r.perfume.id)) view.soldOut.push(r.perfume.id);
     }
-    const pool = poolForBudget(d.perfumes, state.answers.budget);
+    const pool = excludeExplicitAvoid(poolForBudget(d.perfumes, state.answers.budget), state.answers, TAX);
+    const safeAll = excludeExplicitAvoid(d.perfumes, state.answers, TAX);
     const want = 3 + view.soldOut.length;
     /* 与 finish() 同一份软降权名单 —— 换一批不能把避雷屏的软降权弄丢。 */
     const avoidSoftNotes = avoidSoftNow();
     const boostIds = gapBoostIds(pool, PHOTOS, AFF_LINKS);
-    let res = recommend(state.answers, pool, TAX, { topN: want, avoidSoftNotes, boostIds });
-    /* 先按已出过的滤，滤完不足 3 瓶就退回全库再滤一次 */
+    const scoreInput = scoringAnswers(state.answers);
+    let res = recommend(scoreInput, pool, TAX, { topN: want, avoidSoftNotes, boostIds });
+    /* 先按已出过的滤，滤完不足 3 瓶就退回全库安全池再滤一次 */
     let picked = (res.results || []).filter((r) => !view.soldOut.includes(r.perfume.id)).slice(0, 3);
     if (picked.length < 3) {
-      res = recommend(state.answers, d.perfumes, TAX, { topN: want, avoidSoftNotes, boostIds });
+      res = recommend(scoreInput, safeAll, TAX, { topN: want, avoidSoftNotes, boostIds });
       picked = (res.results || []).filter((r) => !view.soldOut.includes(r.perfume.id)).slice(0, 3);
     }
     /* 真的换不出新的了（库就这么大）：如实说，不假装换过。
@@ -7711,7 +7909,7 @@ async function reshuffle(btn) {
       /* 同批候选已展示完：如实告知后从头再来，不假装换到了新的一组。 */
       view.exhausted = true;
       view.soldOut = [];
-      res = recommend(state.answers, pool, TAX, { topN: 3, avoidSoftNotes, boostIds });
+      res = recommend(scoreInput, pool, TAX, { topN: 3, avoidSoftNotes, boostIds });
       picked = res.results || [];
       view.round = 0;
     } else {
@@ -8378,7 +8576,9 @@ export const __avoid = {
     unwanted: (state.answers.unwanted || []).slice(),
     noSmell: (state.answers.noSmell || []).slice(),
     dislikedNotes: (state.answers.dislikedNotes || []).slice(),
+    dislikedFamilies: (state.answers.dislikedFamilies || []).slice(),
   }),
+  exclude: excludeExplicitAvoid,
   /* 让测试把香水库/分类表塞进来，不必真 fetch（与 __art.set 同一手法）。 */
   setData: (d) => { DATA = d; avoidIndex = null; },
   setTax: (t) => { TAX = t; avoidIndex = null; },
@@ -8395,6 +8595,8 @@ export const __budget = {
   knownCount: bandKnownCount,
   ctaText: budgetCtaText,
   relaxInfo: budgetRelaxInfo,
+  relaxText: budgetRelaxText,
+  rangeText: budgetRangeText,
 };
 
 /* 圆盘 → 底噪轴的换算层（v7 第 1 步）。

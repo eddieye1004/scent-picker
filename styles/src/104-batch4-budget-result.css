@@ -9,13 +9,18 @@
 :root {
   /* 折页纸与账本线。暖白比纸底 --bg (#FAF7F1) 再暖一档，
      才读得出"一张夹在册子里的纸"，而不是页面上一块色块。 */
-  --passbook-paper: #FCF7EC;
-  --passbook-paper-edge: #F2E9D8;
+  --passbook-paper: #F6E8CD;
+  --passbook-paper-deep: #E8D3AD;
+  --passbook-paper-edge: #CDB283;
   /* 账本线与折脊：1px 装饰线，不承载文字，不进 4.5:1 门槛
      （test-contrast 的装饰线口径与 --spec-hair 一致）。
      对 --passbook-paper 的对比约 1.55 —— 看得见，但读正文时不会跳出来。 */
-  --passbook-rule: #D9CDB6;
-  --passbook-rule-soft: #E7DCC7;
+  --passbook-rule: #B28A42;
+  --passbook-rule-soft: #D8BD82;
+  --passbook-ink: #3F101A;
+  --passbook-wine: #7A2433;
+  --passbook-taupe: #74604C;
+  --passbook-leather: #2E0B12;
   /* 小蓝章不新增色值：直接复用既有 --blue-deep #001A5E
      （对折页纸 15.01:1；它已在 test-contrast 的审计表里）。
      新增一个"章色"token 只会让那个色进不了审计、或让审计表里多一条
@@ -23,17 +28,11 @@
      章戳取**方形**（方章 = 账房用的那一类），不是圆章：
      圆形章的内圈要塞下「600–1200」六个字符，直径至少 44px，
      方章的内接矩形利用率比圆高约 27%，横向三个数字 + 短横放得下。
-     ---- B6：章从折页搬到价签，宽度改成可算的固定值 ----
-     章宽原先随档位字数在 46–76px 之间浮动（min-width 托底），
-     那时"章压在折页右端、折页高度把章夹住"是约束，宽度只能由内容定。
-     搬到价签右下角之后，约束换成"章左沿必须离正文足够远"：
-     宽度浮动就没法算净距，所以钉成 68px。这个数由内往外算出来的：
-     12px/700 等宽数字下「600–1200」约 48px + 内框左右内边距 4 + 内框边框 2
-     + 章内边距 6 + 章边框 3 = 63px，留 5px 余量 → 68px。
-     净距因此可以写成一条减法，见 .budget-stamp 那段注释。
-     （为什么不用 11px 省 10px 宽：test-contrast 的字号地板是 12px，
-      11px 会让那条测试直接判红 —— 不能为了尺寸去破无障碍门槛。） */
-  --stamp-w: 68px;
+     ---- B6：章从折页搬到价签，最终改为签名笔触 ----
+     章宽钉成 92px：价档紧凑值仍完整可读，左右留出连笔起笔与收笔。
+     签名感不来自方框，而来自两条不同透明度、不同粗细的 SVG 连笔，
+     以及手写字体；不写人名，也不模仿任何真实签名。 */
+  --stamp-w: 108px;
 }
 
 /* ---------- 腿 E：预算存折（Batch 5 腿 B5-3 重做）---------- */
@@ -49,13 +48,38 @@
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  width: 100%;
-  height: 64px;
-  margin-top: 10px;
-  padding-top: 8px;
+  width: min(100%, 392px);
+  height: 74px;
+  margin: 12px auto 0;
+  padding: 10px 14px 12px;
   overflow: hidden;
-  border-top: 1px solid var(--blue-deep);
+  border: 2px solid var(--passbook-rule);
+  background:
+    repeating-linear-gradient(112deg, rgba(255,255,255,.022) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, rgba(255,255,255,.08), transparent 18%, transparent 82%, rgba(0,0,0,.24)),
+    var(--passbook-leather);
+  box-shadow:
+    inset 0 0 0 3px rgba(178,138,66,.22),
+    0 4px 0 #1E050A,
+    0 12px 22px -14px rgba(46,11,18,.85);
 }
+
+/* 皮革包边的四枚黄铜铆钉，只落在角落，不进入文字区域。 */
+#app[data-step="budget"] .budget-passbook-slot::before,
+#app[data-step="budget"] .budget-passbook-slot::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #F4DDA4 0 18%, var(--passbook-rule-soft) 42%, #7B5926 100%);
+  box-shadow: 0 60px 0 var(--passbook-rule-soft), 0 1px 1px #1E050A;
+  opacity: .95;
+  pointer-events: none;
+}
+#app[data-step="budget"] .budget-passbook-slot::before { left: 5px; }
+#app[data-step="budget"] .budget-passbook-slot::after { right: 5px; }
 
 /* 折页本体：暖白小折页。
    padding 左 30px 给折脊留位（折脊在 left 12/15px），正文一律从 30px 起，
@@ -65,36 +89,26 @@
   position: relative;
   display: flex;
   align-items: center;
-  gap: 8px;
-  width: min(100%, 300px);
-  height: 46px;
-  /* 左 30 = 折脊区。右 8 原本是"章与纸边的净距"——B6 把章搬到价签上之后，
-     这个 8px 就只是正文与纸边的净距了；值本身没动，折页外观逐像素不变。 */
-  padding: 0 8px 0 30px;
+  gap: 10px;
+  width: 100%;
+  height: 54px;
+  padding: 0 14px 0 36px;
   overflow: hidden;
   background-color: var(--passbook-paper);
-  /* 账本横线：20px 一个周期，只在第 12–13px 画一条 1px 线。
-     background-size 把书写区限死在折脊右侧：左侧 30px 是折脊区、
-     右侧约 100px 留白 —— 线与折脊不相交。
-     （原先右侧那 100px 是给折页右端那枚独立章让位的；B6 把章搬到价签上以后，
-     这块留白已经没有占用者。**但本轮不改它**：验收第 4 条要求"存折其余外观不变"，
-     改线长就是改外观。留白保留，逐像素与 B5-3 一致。 */
-  background-image: repeating-linear-gradient(
-    to bottom,
-    transparent 0 12px,
-    var(--passbook-rule) 12px 13px
-  );
-  background-repeat: no-repeat;
-  /* 高度必须写 100%：写 20px 等于只画一个周期，折页 46px 高却只有一条线，
-     读作"两小段破折号"而不是"一张有横线的账页"（实测截图上就是这个样子）。 */
-  background-size: calc(100% - 130px) 100%;
-  background-position: 30px 0;
-  border: 1px solid var(--passbook-rule);
+  background-image:
+    repeating-linear-gradient(0deg, rgba(116,96,76,.035) 0 1px, transparent 1px 4px),
+    radial-gradient(circle at 12% 18%, rgba(63,16,26,.09) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 72%, rgba(63,16,26,.07) 0 1px, transparent 1.5px),
+    repeating-linear-gradient(to bottom, transparent 0 16px, rgba(178,138,66,.24) 16px 17px);
+  background-size: auto, 17px 19px, 23px 21px, calc(100% - 50px) 100%;
+  background-position: 0 0, 0 0, 7px 3px, 36px 0;
+  border: 2px solid var(--passbook-rule);
   border-radius: 1px;
   box-shadow:
-    0 1px 0 var(--passbook-paper-edge) inset,
-    0 4px 9px -8px rgba(0, 26, 94, .55);
-  color: var(--spec-ink);
+    0 1px 0 #fffaf0 inset,
+    0 2px 0 var(--passbook-paper-edge),
+    0 5px 10px -8px rgba(56,20,25,.65);
+  color: var(--passbook-ink);
   opacity: 1;
   transform: translateY(0);
 }
@@ -106,10 +120,10 @@
   position: absolute;
   top: 6px;
   bottom: 6px;
-  left: 12px;
-  width: 1px;
+  left: 13px;
+  width: 2px;
   background: var(--passbook-rule);
-  box-shadow: 3px 0 0 var(--passbook-rule-soft);
+  box-shadow: 4px 0 0 var(--passbook-rule-soft);
 }
 
 /* 右上折角：8px，只有纸色差 + 一条边，不加阴影 —— 折角是纸的姿态，不是装饰。 */
@@ -120,7 +134,7 @@
   right: 0;
   width: 10px;
   height: 10px;
-  background: var(--bg);
+  background: var(--passbook-paper-deep);
   box-shadow: -1px 1px 0 var(--passbook-rule);
   clip-path: polygon(0 0, 100% 100%, 0 100%);
   pointer-events: none;
@@ -134,9 +148,10 @@
   flex: none;
   padding: 1px 5px 1px 4px;
   background: var(--passbook-paper);
-  color: var(--ink-3);
-  font: 500 12px/1.3 var(--font-ui, system-ui);
-  letter-spacing: .14em;
+  color: var(--passbook-taupe);
+  font: 600 12px/1.3 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .18em;
+  text-transform: uppercase;
 }
 
 /* 折页正文：选中预算。这里是这一屏的第二处真相（第一处是价签本身），
@@ -149,11 +164,188 @@
   padding: 2px 6px;
   overflow: hidden;
   background: var(--passbook-paper);
-  color: var(--spec-ink);
-  font: 700 14px/1.35 var(--font-ui, system-ui);
-  letter-spacing: .01em;
+  color: var(--passbook-ink);
+  font: 700 16px/1.35 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .02em;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+/* ---------- 法式账本：四档写在同一张存折纸上 ---------- */
+#app[data-step="budget"] .money-ruler {
+  height: 44px;
+  margin: 14px auto 12px;
+  border: 2px solid var(--passbook-rule);
+  background:
+    repeating-linear-gradient(112deg, rgba(255,255,255,.025) 0 1px, transparent 1px 5px),
+    linear-gradient(90deg, rgba(255,255,255,.08), transparent 22%, transparent 78%, rgba(0,0,0,.24)),
+    var(--passbook-leather);
+  box-shadow: inset 0 0 0 3px rgba(178,138,66,.2), 0 3px 0 #1E050A, 0 8px 16px -12px rgba(46,11,18,.8);
+}
+#app[data-step="budget"] .money-scale { padding: 0 14px 6px; }
+#app[data-step="budget"] .money-tick {
+  color: var(--passbook-paper);
+  font: 500 12px/1 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .04em;
+}
+#app[data-step="budget"] .money-tick::before { background: var(--passbook-rule-soft); }
+#app[data-step="budget"] .money-watermark { color: var(--passbook-rule-soft); opacity: .34; font-size: 0; }
+#app[data-step="budget"] .money-watermark::after {
+  content: "⚜";
+  font: 700 30px/1 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+}
+
+#app[data-step="budget"] .price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 10px 10px 10px 16px;
+  border: 2px solid var(--passbook-rule);
+  border-left: 7px double var(--passbook-ink);
+  background:
+    repeating-linear-gradient(0deg, rgba(116,96,76,.04) 0 1px, transparent 1px 5px),
+    radial-gradient(circle at 16% 22%, rgba(63,16,26,.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 72% 68%, rgba(63,16,26,.06) 0 1px, transparent 1.5px),
+    var(--passbook-paper);
+  background-size: auto, 19px 23px, 29px 27px, auto;
+  box-shadow:
+    inset 0 0 0 4px rgba(255,250,240,.42),
+    0 12px 28px -18px rgba(46,11,18,.78);
+}
+#app[data-step="budget"] .price-row::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 4px;
+  width: 3px;
+  background: repeating-linear-gradient(to bottom, var(--passbook-rule-soft) 0 7px, transparent 7px 15px);
+  opacity: .9;
+  pointer-events: none;
+}
+
+#app[data-step="budget"] .price-tab {
+  flex: none;
+  min-height: 92px;
+  padding: 14px 14px 44px 46px;
+  border: 1px solid rgba(178,138,66,.58);
+  border-bottom: 1px solid rgba(178,138,66,.68);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  isolation: isolate;
+}
+#app[data-step="budget"] .price-tab:last-child { border-bottom: 0; }
+#app[data-step="budget"] .price-tab::before {
+  inset: 0;
+  background: linear-gradient(90deg, rgba(110,31,42,.055), transparent 62%);
+}
+#app[data-step="budget"] .price-tab:hover { background: rgba(242,230,206,.48); }
+#app[data-step="budget"] .price-tab.is-on {
+  border-color: var(--passbook-wine);
+  background: rgba(232,211,173,.74);
+  box-shadow: inset 4px 0 0 var(--passbook-wine);
+  transform: none;
+}
+#app[data-step="budget"] .price-tab.is-on::before {
+  background: linear-gradient(90deg, rgba(110,31,42,.1), transparent 72%);
+}
+#app[data-step="budget"] .price-notch {
+  left: 16px;
+  width: 22px;
+  height: 8px;
+  background: var(--passbook-rule);
+  clip-path: polygon(0 0, 100% 0, 50% 72%);
+}
+#app[data-step="budget"] .price-tab.is-on .price-notch {
+  height: 10px;
+  background: var(--passbook-wine);
+}
+#app[data-step="budget"] .price-coin {
+  top: 15px;
+  left: 12px;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--passbook-rule);
+  background: var(--passbook-paper);
+  color: var(--passbook-ink);
+  font: 700 12px/22px "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  box-shadow: inset 0 0 0 2px rgba(178,138,66,.18), 0 1px 0 rgba(63,16,26,.14);
+  animation: none;
+}
+#app[data-step="budget"] .price-tab.is-on .price-coin {
+  border-color: var(--passbook-ink);
+  background: var(--passbook-ink);
+  color: var(--passbook-paper);
+  transform: none;
+}
+#app[data-step="budget"] .price-zh {
+  color: var(--passbook-ink);
+  font: 700 16px/1.35 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .01em;
+}
+#app[data-step="budget"] .price-tab.is-on .price-zh { color: var(--passbook-wine); }
+#app[data-step="budget"] .price-n {
+  color: var(--passbook-taupe);
+  font: 500 12px/1.2 "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .06em;
+}
+#app[data-step="budget"] .price-tab:focus-visible {
+  outline: 2px solid var(--passbook-wine);
+  outline-offset: -4px;
+}
+
+@media (min-width: 621px) {
+  #app[data-step="budget"] .price-row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #app[data-step="budget"] .price-tab { border-bottom: 0; }
+  #app[data-step="budget"] .price-tab + .price-tab { border-left: 1px solid rgba(178,138,66,.68); }
+  #app[data-step="budget"] .price-tab[data-budget="any"] {
+    grid-column: 1 / -1;
+    min-height: 70px;
+    border-top: 1px solid rgba(178,138,66,.68);
+    border-left: 0;
+  }
+}
+
+#app[data-step="budget"] .stage-lead .q-kicker {
+  color: var(--passbook-taupe);
+  font-family: "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  letter-spacing: .16em;
+}
+#app[data-step="budget"] .stage-lead .q-title {
+  color: var(--passbook-ink);
+  font-family: "Bookman Old Style", "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+#app[data-step="budget"] .budget-ledger-notes {
+  max-width: 736px;
+  margin: 14px auto 0;
+  border-top-color: rgba(167,129,63,.58);
+}
+#app[data-step="budget"] .budget-ledger-notes::before { background: var(--passbook-wine); }
+#app[data-step="budget"] .budget-ledger-notes .price-note { color: var(--ink-2); }
+#app[data-step="budget"] .budget-ledger-notes .price-disclaimer { color: var(--passbook-taupe); }
+#app[data-step="budget"] .actions .hint { color: var(--passbook-taupe); }
+#app[data-step="budget"] .actions .btn:not(.ghost) {
+  border: 2px solid var(--passbook-rule);
+  background: var(--passbook-ink);
+  color: var(--passbook-paper);
+  box-shadow: inset 0 0 0 3px rgba(178,138,66,.24), 0 3px 0 #1E050A;
+}
+#app[data-step="budget"] .actions .btn:not(.ghost):hover { background: var(--passbook-wine); }
+#app[data-step="budget"] .actions .btn.ghost { color: var(--passbook-ink); }
+
+/* final-c：价签底部留出一条空白带，章只占这条带，纵向不压正文。
+   边框始终存在，is-on / aria-checked 再给选中语义；两者不互相替代。 */
+#app[data-step="budget"] .price-tab {
+  padding-bottom: 50px;
+}
+@media (max-width: 620px) {
+  #app[data-step="budget"] .price-tab { min-height: 104px; }
 }
 
 /* ---------- 章：价签的子节点（B6 修，2026-11-28）----------
@@ -164,79 +356,97 @@
    折页上不再有章，所以旧的 .budget-passbook .budget-stamp 那段一并退场。
 
    ==== 为什么不遮字 ====
-   章是卡内右下角的绝对定位元素，宽固定 --stamp-w：68px（最长的
-   「600–1200」在 12px/700 等宽数字下约 48px，内框可用 53px）。
-   它不参与价签的 column flex 排版，所以既不改卡高、也不把正文挤走。
-   净距是两个数一减，不靠目测躲（实测值）：
-     390 宽（卡片 342×74）正文最长一行右沿 168.3px，章左沿 290px → 121.7px；
-     360 宽（卡片 312）右沿仍 168.3px，章左沿 260px → 91.7px；
-     768 宽四列（卡 160.5）正文最右 167.5px、章左沿 132.5px —— 横向是负的，
-       但章在纵向落在瓶数行下方，两框不相交（overlap 仍为 0）。
-   **这一格是第一版实测出的缺陷**：章高 24px + bottom 8px 时，
-   768 四列下章压到「已知价 N 瓶」下沿 151.2px²。改法是压章高到 22px、
-   bottom 收到 4px，让章的上沿穿到瓶数行基线以下；宽度同时从 62 加到 68、
-   字号回到 12px（test-contrast 的字号地板，11px 会被它判红）。
-   实测见 _probe/b6/evidence/*.json 的 overlapZh / overlapN。
+   章是卡内右下角的绝对定位元素，宽固定 --stamp-w：92px。
+   它不参与价签的 column flex 排版；价签底部预留 50px 空白带，
+   正文与签名在纵向上分离。横屏四列时价签允许文案折行，
+   卡高随内容增长，仍保留同一条章带。
+   动画只做轻微落笔位移与旋转，不再从 2.6 倍放大，
+   避免落笔瞬间越过章带、压到正文。
 
-   ==== 也不改价签高度 ====
-   章若做成 column flex 的第二件，插进去会把卡撑高、四档高度不齐。
-   绝对定位则卡高完全不动（min-height 74/88 原样，实测点前点后同高）。
-   transform-origin 放在 34% 76%：落章以左下为支点砸下去，
-   读作"手腕按下去"而不是"元素原地放大"。
-   卡本来就 overflow:hidden（90-quiz-v6 层，为裁钞纹 ::before 设的），
-   落章起点 scale(2.6) 越出卡沿时会被它裁掉 —— 读作"章从卡片外砸进来"，
-   不会是一团蓝影糊到邻卡上。本轮不重复声明这条。 */
+   ==== 签名感 ====
+   去掉方框与双线死章，保留两条 SVG 连笔：主笔触 1.6px、.78 透明度，
+   副笔触 .7px、.38 透明度，形成墨色深浅与粗细变化。
+   文字使用本机手写字体回退，不写任何人名、不冒用真实签名。 */
 #app[data-step="budget"] .budget-stamp {
   position: absolute;
-  right: 8px;
+  right: 2px;
   bottom: 4px;
   z-index: 2;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
   width: var(--stamp-w);
-  height: 22px;
-  padding: 0 3px;
-  border-radius: 2px;
-  border: 1.5px solid var(--blue-deep);
-  /* 章内底留白：章压在钞纹上，但不让纹路透进来把字搅浑 */
-  background: rgba(252, 247, 236, .93);
-  color: var(--blue-deep);
+  height: 38px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
   opacity: 1;
-  transform: rotate(-4.5deg) scale(1);
-  transform-origin: 34% 76%;
+  transform: rotate(-4deg) scale(1);
+  transform-origin: 50% 50%;
   pointer-events: none;
 }
 
-/* 章的内框：双线才读作"戳"而不是"一个蓝框"。
-   内框吃满章体，里面的数字才有一致的边距。 */
-#app[data-step="budget"] .budget-stamp-ring {
-  display: grid;
-  place-items: center;
+#app[data-step="budget"] .budget-signature-strokes {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
   width: 100%;
-  height: 16px;
+  height: 12px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+#app[data-step="budget"] .budget-signature-ink,
+#app[data-step="budget"] .budget-signature-echo {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+#app[data-step="budget"] .budget-signature-ink {
+  stroke-width: 1.25;
+  opacity: .74;
+}
+
+#app[data-step="budget"] .budget-signature-echo {
+  stroke-width: .55;
+  opacity: .34;
+}
+
+/* 签名文字与两条笔触同色，靠手写体与微斜读出“签”的感觉。 */
+#app[data-step="budget"] .budget-stamp-ring {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: 18px;
   padding: 0 2px;
-  border-radius: 1px;
-  border: 1px solid var(--blue-deep);
-  background: rgba(0, 26, 94, .05);
-  font: 700 12px/1 var(--font-ui, system-ui);
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
+  font: 400 17px/1 "French Script", "Script MT Bold", "Monotype Corsiva", "Segoe Script", cursive;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.01em;
+  letter-spacing: .01em;
   text-align: center;
+  text-shadow: 0 .3px 0 rgba(74,20,32,.22);
   white-space: nowrap;
 }
 
-/* 落章：从大到正 + 轻微回转。起点 scale(2.6) 让"砸下来"有距离感；
-   cubic-bezier 的过冲负责 0.92 那一小下回弹（不回弹的落章像淡入）。
-   动画只改 transform/opacity，终态由上面的静态规则兜底 ——
-   中途被打断也不会停在半空。 */
+/* 落笔：轻微位移、透明度与回转，不放大到章带之外。
+   值在 JS 里先写好，动画只改 transform/opacity，终态由静态规则兜底。 */
 #app[data-step="budget"] .budget-stamp.is-stamping {
-  animation: budgetStampDrop 220ms cubic-bezier(.2, 1.35, .35, 1) both;
+  animation: budgetStampDrop 400ms cubic-bezier(.2, .9, .3, 1) both;
 }
 
 @keyframes budgetStampDrop {
-  0%   { opacity: 0; transform: rotate(-13deg) scale(2.6); }
-  55%  { opacity: 1; transform: rotate(-2.6deg) scale(.92); }
-  100% { opacity: 1; transform: rotate(-4.5deg) scale(1); }
+  0%   { opacity: 0; transform: translateY(-2px) rotate(-8deg) scale(.98); }
+  55%  { opacity: .9; transform: translateY(0) rotate(-2.5deg) scale(1.01); }
+  100% { opacity: 1; transform: rotate(-4deg) scale(1); }
 }
 
 /* 折页的"记一笔"：换值时纸面从下方滑出一次。
@@ -607,7 +817,534 @@
   #app[data-step="budget"] .budget-stamp.is-stamping {
     animation: none;
     opacity: 1;
-    transform: rotate(-4.5deg) scale(1);
+    transform: rotate(-4deg) scale(1);
   }
+}
+
+/* ---------- final-c v3：收回整站视觉，法式只做局部点缀 ----------
+   纸面贴近整站 --bg，皮革厚框退场；酒红只留在装订、选中态与签名，
+   黄铜只留细线与小铆钉。正文与操作恢复整站无衬线/蓝色按钮。 */
+:root {
+  --passbook-paper: #FAF7F1;
+  --passbook-paper-deep: #F2E9D8;
+  --passbook-paper-edge: #E7DED1;
+  --passbook-rule: #C9BBA4;
+  --passbook-rule-soft: #DED3C1;
+  --passbook-ink: #0E0E0E;
+  --passbook-wine: #7A2433;
+  --passbook-taupe: #616161;
+}
+
+#app[data-step="budget"] .money-ruler {
+  height: 36px;
+  margin: 2px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--money-wash), var(--bg-2);
+  box-shadow: none;
+}
+#app[data-step="budget"] .money-scale { padding: 0 12px 5px; }
+#app[data-step="budget"] .money-tick {
+  color: var(--ink-3);
+  font: 500 12px/1 var(--font-ui, system-ui);
+}
+#app[data-step="budget"] .money-tick::before { background: var(--money-ink); }
+#app[data-step="budget"] .money-watermark { color: var(--money-ink); opacity: .2; }
+#app[data-step="budget"] .money-watermark::after {
+  font: 700 26px/1 var(--font-ui, system-ui);
+}
+
+#app[data-step="budget"] .budget-passbook-slot {
+  width: 100%;
+  height: 64px;
+  margin: 10px auto 0;
+  padding: 8px 10px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  background: transparent;
+  box-shadow: none;
+}
+#app[data-step="budget"] .budget-passbook-slot::before,
+#app[data-step="budget"] .budget-passbook-slot::after {
+  top: 4px;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle at 32% 28%, #F4E7C9 0 18%, var(--passbook-rule) 58%, #8A775D 100%);
+  box-shadow: 0 52px 0 var(--passbook-rule), 0 1px 1px rgba(14,14,14,.18);
+  opacity: .58;
+}
+#app[data-step="budget"] .budget-passbook-slot::before { left: 4px; }
+#app[data-step="budget"] .budget-passbook-slot::after { right: 4px; }
+
+#app[data-step="budget"] .budget-passbook {
+  width: min(100%, 360px);
+  height: 46px;
+  gap: 8px;
+  padding: 0 12px 0 30px;
+  border: 1px solid var(--passbook-rule);
+  border-radius: 2px;
+  background-color: var(--passbook-paper);
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 15px, rgba(176,141,46,.12) 15px 16px);
+  background-size: calc(100% - 42px) 100%;
+  background-position: 30px 0;
+  box-shadow: 0 1px 0 var(--passbook-paper-edge) inset, 0 5px 12px -10px rgba(14,14,14,.4);
+}
+#app[data-step="budget"] .budget-passbook::before {
+  left: 11px;
+  width: 1px;
+  background: var(--passbook-rule);
+  box-shadow: 3px 0 0 var(--passbook-rule-soft);
+}
+#app[data-step="budget"] .budget-passbook::after { background: var(--bg); }
+#app[data-step="budget"] .budget-passbook-head {
+  color: var(--ink-3);
+  font: 500 12px/1.3 var(--font-ui, system-ui);
+}
+#app[data-step="budget"] .budget-passbook-value {
+  color: var(--ink);
+  font: 700 14px/1.35 var(--font-ui, system-ui);
+}
+
+#app[data-step="budget"] .price-row {
+  padding: 8px;
+  border: 1px solid var(--passbook-rule);
+  border-left: 3px double var(--passbook-wine);
+  background:
+    repeating-linear-gradient(0deg, rgba(97,97,97,.025) 0 1px, transparent 1px 5px),
+    var(--passbook-paper);
+  box-shadow: 0 8px 20px -18px rgba(14,14,14,.5);
+}
+#app[data-step="budget"] .price-row::before {
+  left: 3px;
+  width: 2px;
+  background: repeating-linear-gradient(to bottom, var(--passbook-rule-soft) 0 7px, transparent 7px 15px);
+  opacity: .55;
+}
+#app[data-step="budget"] .price-tab {
+  border-color: var(--line);
+  border-bottom-color: var(--line);
+  background: transparent;
+}
+#app[data-step="budget"] .price-tab:hover { background: var(--bg-2); }
+#app[data-step="budget"] .price-tab.is-on {
+  border-color: var(--passbook-wine);
+  background: rgba(122,36,51,.055);
+  box-shadow: inset 3px 0 0 var(--passbook-wine);
+}
+#app[data-step="budget"] .price-tab.is-on::before {
+  background: linear-gradient(90deg, rgba(122,36,51,.04), transparent 70%);
+}
+#app[data-step="budget"] .price-tab + .price-tab { border-left-color: var(--line); }
+#app[data-step="budget"] .price-tab[data-budget="any"] { border-top-color: var(--line); }
+#app[data-step="budget"] .price-tab.is-on[data-budget="any"] { border-color: var(--passbook-wine); }
+#app[data-step="budget"] .price-coin {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--passbook-rule);
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 700 11px/22px var(--font-ui, system-ui);
+  box-shadow: none;
+}
+#app[data-step="budget"] .price-tab.is-on .price-coin {
+  border-color: var(--passbook-wine);
+  background: var(--passbook-wine);
+  color: #fff;
+}
+#app[data-step="budget"] .price-zh {
+  color: var(--ink);
+  font: 600 15px/1.35 var(--font-ui, system-ui);
+}
+#app[data-step="budget"] .price-tab.is-on .price-zh { color: var(--passbook-wine); }
+#app[data-step="budget"] .price-n {
+  color: var(--ink-3);
+  font: 400 12px/1.2 var(--font-ui, system-ui);
+}
+
+#app[data-step="budget"] .stage-lead .q-kicker {
+  color: var(--ink-3);
+  font-family: var(--font-ui, system-ui);
+}
+#app[data-step="budget"] .stage-lead .q-title {
+  color: var(--ink);
+  font-family: var(--font-ui, system-ui);
+  font-weight: 700;
+}
+#app[data-step="budget"] .budget-ledger-notes { border-top-color: var(--line); }
+#app[data-step="budget"] .budget-ledger-notes::before { background: var(--passbook-wine); }
+#app[data-step="budget"] .budget-ledger-notes .price-disclaimer,
+#app[data-step="budget"] .actions .hint { color: var(--ink-3); }
+
+#app[data-step="budget"] .actions .btn:not(.ghost) {
+  border-color: transparent;
+  background: linear-gradient(160deg, var(--fill-blue) 0%, var(--fill-blue-deep) 130%);
+  color: #fff;
+  box-shadow: var(--sh-lift);
+}
+#app[data-step="budget"] .actions .btn:not(.ghost):hover {
+  background: linear-gradient(160deg, var(--fill-blue-lift) 0%, var(--fill-blue) 130%);
+}
+#app[data-step="budget"] .actions .btn.ghost {
+  color: var(--ink);
+  border-color: var(--edge);
+  box-shadow: none;
+}
+#app[data-step="budget"] .actions .btn.ghost:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+  background: var(--bg-2);
+}
+
+#app[data-step="budget"] .budget-signature-strokes { bottom: 10.75px; }
+
+/* 选定时的“签字”：主曲线先写，横笔随后展开。
+   pathLength=1 由 app.js 写在两条 path 上，dash 值与字体、路径长度无关。 */
+#app[data-step="budget"] .budget-signature-ink,
+#app[data-step="budget"] .budget-signature-echo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+#app[data-step="budget"] .budget-stamp.is-stamping .budget-signature-ink {
+  animation: budgetSignatureInk 300ms cubic-bezier(.22, .7, .25, 1) both;
+}
+#app[data-step="budget"] .budget-stamp.is-stamping .budget-signature-echo {
+  animation: budgetSignatureEcho 220ms 140ms cubic-bezier(.22, .7, .25, 1) both;
+}
+@keyframes budgetSignatureInk {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes budgetSignatureEcho {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #app[data-step="budget"] .budget-signature-ink,
+  #app[data-step="budget"] .budget-signature-echo {
+    animation: none !important;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- final-c v4：窄屏操作栏、边界可读性与按压反馈 ----------
+   下面两条按压反馈**必须写成单行**：scripts/test-render.mjs 有一条断言按
+   「选择器 + 空格 + { 空格 声明 空格 }」这个形态在 styles.css 里做 includes()，
+   而 minifyCss 有意不把多行块压成一行（见 scripts/lib/css-minify.mjs 文件头）。
+   把这两条拆成多行 = 部署后那条断言变红，且红得与视觉无关。
+   这是"产物与测试之间的格式契约"，不是风格偏好。 */
+@media (max-width: 360px) {
+  #app[data-step="budget"] .actions .hint { display: none; }
+}
+#app[data-step="budget"] .price-tab:active { background: var(--bg-3); }
+#app[data-step="budget"] .price-tab.is-on:active { background: rgba(122, 36, 51, .1); }
+
+/* ============================================================
+   final-c v5（2026-11-29 02:45）：账本纸 + 落款
+   ------------------------------------------------------------
+   依据（逐字）：
+     Eddie 2026-11-29 00:07「预算页的存折效果要在优化一点 做一个那种签名的感觉」
+     Eddie 2026-11-29 02:41「这个c还是不满意没有做完 做了很多版还是不行」
+     Muse 真机实读 02:42「选中档 III（600-1200 元）的签名只是一小串红色草书，
+       缩在卡片右下角，字小、难认、像随手批注……整页像普通列表加红边，
+       读不出存折账本的感觉。」
+
+   ==== 这一版改的是三件可量的事，不是再调一次颜色 ====
+     ① 落款尺幅：签名区右左各内缩 8%，即**卡宽的 84%**；横跨选中档下半部。
+        实测墨迹宽度 ≈ 卡宽 79%（验收线是 60%），手写金额 30px。
+        旧版是右下角一枚 110px 的贴纸（卡宽 34%）。
+     ② 账本纸：四档共用一张**账本纸**——暖白纸面 + 每 28px 一条账目横线 +
+        左侧 9px 酒红装订边（带缝线），四档是同一张纸上的四行账目，
+        不是四张并排的卡。行与行之间只有账目线，不再各自套一个盒。
+     ③ 底部两行说明与三个按钮：说明强制可换行、不裁切；
+        底栏在预算屏改成"内容宽度三等分 + space-between"，三件各占一列，
+        任何一件都不许折行（13px 提示 + 两个按钮，390 档实测共 302px ≤ 342px）。
+
+   ==== 落款为什么不给容器加 rotate ====
+     容器一旋转，它的**包围盒**就朝上长出去，压到金额与瓶数行 ——
+     那正是"签名穿过文字"。所以斜势来自笔画本身（用户坐标里起点左下、
+     收笔右上）与手写金额那一行的 rotate(-4deg)（transform-origin 在右下角，
+     抬高量朝纸内侧消散）。墨迹盒始终落在预留的落款带里。
+     `.legs/scripts/budget-probe.mjs` 逐档量 inkBox / ringBox 与金额文字矩形，
+     重叠必须为 0，且 inkBox 宽度 / 卡宽 ≥ 0.6。
+   ============================================================ */
+
+:root {
+  /* 账本纸的四个色值都是**表面色**（纸、纸的暗部、账目线、装订边），
+     不承载文字：文字仍走已审计的 --ink / --passbook-ink / --passbook-wine /
+     --passbook-taupe。这样 test-contrast 的「所有文字色都进审计表」那条
+     不会因为多了几个表面色而红，也不会把未审计色偷偷用在正文上。 */
+  --ledger-paper: #FBF6EA;
+  --ledger-paper-deep: #F3E8D3;
+  --ledger-rule: #D9C8A8;
+  --ledger-rule-strong: #C6AE85;
+  --ledger-binding: #7A2433;
+  --ledger-binding-deep: #5C1822;
+  /* 落款带高度：50px = 手写金额 26px（占 24–50）+ 三条笔锋 18px（占 2–20），
+     两者之间留 4px 净空 —— Eddie 的验收写明「不穿过文字」，
+     所以笔锋落在数字**下方**，不是横穿字腰。
+     行高 108px：13(上内边距) + 19(档名) + 6 + 15(瓶数) + 54(落款带) = 107，
+     取 108 留 1px 余量。账目线画在整张纸上（.price-row 段注），
+     行高不必是线距的整数倍，线照样连续 —— 所以这里可以按"一屏多读一行"去压。 */
+  --signature-band: 50px;
+  --ledger-pitch: 30px;
+}
+
+/* ---------- 账本纸 ----------
+   账目线画在**纸**上（不是每一行自己身上）：
+   行高是 --ledger-pitch 的整数倍（30 × 4 = 120），四行首尾相接，
+   所以纸上的线穿过四行是同一组线、间距全程一致 —— 这是"一张纸上的四行"
+   与"四张卡片各带两条横线"在几何上的区别。
+   画在纸上还有个好处：行的 hover / 选中 / 按压只叠自己的底色，
+   线在行的下面，任何一个状态都不会把线清掉。 */
+#app[data-step="budget"] .price-row {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 7px 0 15px;
+  border: 1px solid var(--ledger-rule);
+  border-left: 0;
+  border-radius: 0 2px 2px 0;
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--ledger-pitch) - 1px),
+      rgba(122, 36, 51, .13) calc(var(--ledger-pitch) - 1px) var(--ledger-pitch)),
+    /* 纸面竖向的极淡色差，避免整块死白 */
+    linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(243, 232, 211, .30)),
+    var(--ledger-paper);
+  background-position: 0 0, 0 0, 0 0;
+  box-shadow:
+    inset 2px 0 0 rgba(255, 250, 240, .8),
+    0 10px 26px -20px rgba(46, 11, 18, .72);
+}
+/* 左侧装订边：一条 9px 酒红实带，带 5px 等距缝线（账本装订的线迹）。
+   它是整张纸的公共边，不属于任何一行 —— 四档共用一张纸的可视证据。 */
+#app[data-step="budget"] .price-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 9px;
+  background:
+    repeating-linear-gradient(to bottom, #FFF6E4 0 5px, transparent 5px 13px)
+      4px 0 / 1.5px 100% no-repeat,
+    linear-gradient(90deg,
+      var(--ledger-binding-deep) 0%,
+      var(--ledger-binding) 55%,
+      #6B1F2B 100%);
+  border-right: 1px solid rgba(46, 11, 18, .45);
+  pointer-events: none;
+}
+/* 旧的虚线装订条退场（被上面那条实带替代） */
+#app[data-step="budget"] .price-row::before { display: none; }
+
+/* ---------- 账目行：四档是同一张纸上的四行 ----------
+   行本身**不再画账目线**：线在纸上（见 .price-row 段注），
+   行只占位、只提供 hover / 选中 / 按压的底色。行高钉成
+   --ledger-pitch × 4 = 120px，纸上的线穿过四行才是同一组线。 */
+#app[data-step="budget"] .price-tab {
+  box-sizing: border-box;
+  min-height: 108px;
+  padding: 13px 14px calc(var(--signature-band) + 4px) 44px;
+  border: 0;
+  border-bottom: 1px solid rgba(122, 36, 51, .18);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+}
+#app[data-step="budget"] .price-tab:last-child { border-bottom: 0; }
+/* hover / 选中只改 background-color：写成 `background:` 简写会把
+   上面的账目线一起清掉，那一行就"掉出账本"了 —— 这是本条用
+   background-color 而不是 background 的原因。 */
+#app[data-step="budget"] .price-tab:hover {
+  background-color: rgba(255, 250, 240, .72);
+}
+#app[data-step="budget"] .price-tab::before {
+  /* 账目行左端的极淡暖光，替代旧的"卡片底色" —— 不改变纸面读法 */
+  background: linear-gradient(90deg, rgba(122, 36, 51, .045), transparent 58%);
+}
+/* 选中态：边框 + 淡底，两样都在，且都不改变盒子尺寸（用 inset 描边） */
+#app[data-step="budget"] .price-tab.is-on {
+  border-color: rgba(122, 36, 51, .28);
+  background-color: rgba(122, 36, 51, .062);
+  box-shadow:
+    inset 0 0 0 2px var(--passbook-wine),
+    inset 7px 0 0 var(--passbook-wine);
+}
+#app[data-step="budget"] .price-tab.is-on::before {
+  background: linear-gradient(90deg, rgba(122, 36, 51, .07), transparent 78%);
+}
+#app[data-step="budget"] .price-tab.is-on .price-zh { color: var(--passbook-wine); }
+/* 行号（I / II / III / IV）是账目的行序，不是装饰徽章：选中时填实酒红 */
+#app[data-step="budget"] .price-tab.is-on .price-coin {
+  border-color: var(--passbook-wine);
+  background: var(--passbook-wine);
+  color: #fff;
+}
+
+/* ---------- 落款：横跨选中档下半部 ---------- */
+#app[data-step="budget"] .budget-stamp {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  width: auto;
+  height: var(--signature-band);
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
+  opacity: 1;
+  transform: none;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+/* 签名行的浅色基线：账本上"该在这一行落笔"的那条细线，落在墨迹之下 */
+#app[data-step="budget"] .budget-stamp::after {
+  content: "";
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  bottom: 1px;
+  height: 0;
+  border-top: 1px dashed rgba(122, 36, 51, .30);
+  pointer-events: none;
+}
+
+/* 三条笔锋：起点左下、收笔右上，斜率就是"斜跨"。
+   它只占落款带**最下面那 18px**：手写金额在它上面，两者不交叠 ——
+   交叠时笔锋会横穿「300–600」的字腰，读起来是划掉的数字，不是签名。
+   「像在存折账目上落笔」靠的是"数字在上、墨迹在下、一笔从左下甩到右上"，
+   不是靠把两样东西叠在一起。 */
+#app[data-step="budget"] .budget-signature-strokes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+#app[data-step="budget"] .budget-signature-ink,
+#app[data-step="budget"] .budget-signature-press,
+#app[data-step="budget"] .budget-signature-echo {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* 粗细与浓淡分三档 —— 一条等粗的线读不出"下笔" */
+#app[data-step="budget"] .budget-signature-ink {
+  stroke-width: 2.6;
+  opacity: .86;
+}
+#app[data-step="budget"] .budget-signature-press {
+  stroke-width: 4.2;
+  opacity: .48;
+}
+#app[data-step="budget"] .budget-signature-echo {
+  stroke-width: 1;
+  opacity: .34;
+}
+
+/* 手写金额：26px、酒红、整体 -4° 斜，锚在右下角，
+   所以抬高的一侧朝纸内收，不会顶到上面的金额与瓶数行。
+   bottom 24px 让它的字身底压在笔锋顶端之上（笔锋 18px + 2px 边距 + 4px 余量），
+   两者的包围盒因此不相交 —— 实测 inkBox.b 与 ringBox.t 之间留 4–6px。 */
+#app[data-step="budget"] .budget-stamp-ring {
+  position: absolute;
+  right: 2px;
+  bottom: 24px;
+  z-index: 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
+  font: 400 26px/1 "French Script", "Script MT Bold", "Monotype Corsiva",
+    "Segoe Script", "Brush Script MT", cursive;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  text-align: right;
+  white-space: nowrap;
+  text-shadow: 0 .4px 0 rgba(74, 20, 32, .20);
+  transform: rotate(-4deg);
+  transform-origin: 100% 100%;
+}
+
+/* 落笔：一道很轻的沉降 + 墨色由淡到实，落款留在纸上不弹跳。 */
+#app[data-step="budget"] .budget-stamp.is-stamping {
+  animation: budgetSignatureSettle 420ms cubic-bezier(.2, .8, .3, 1) both;
+}
+@keyframes budgetSignatureSettle {
+  0%   { opacity: 0; transform: translateY(-4px); }
+  60%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- 底部说明：完整显示，不裁切 ---------- */
+#app[data-step="budget"] .budget-ledger-notes {
+  margin: 18px auto 10px;
+}
+#app[data-step="budget"] .budget-ledger-notes .price-note,
+#app[data-step="budget"] .budget-ledger-notes .price-disclaimer {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  /* 103 层把这两行做成纸条（固定内边距 + -1° 旋转）；这里只保留"能换行、
+     不裁切"，文字色与字号沿用前面已经审计过的取值。 */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  transform: none;
+}
+
+/* --- final-c v5：窄屏底栏，三件各占一列，全部单行 --- */
+@media (max-width: 620px) {
+  #app[data-step="budget"] .actions {
+    /* 30-wheel-refine 的 `auto minmax(0,1fr) auto` 会让中间那一列缩到
+       提示文字之下（nowrap 时溢出压到左按钮）。改成三列内容宽 + 两端对齐：
+       谁需要多少就占多少，合计放不下时才会挤出横向滚动 ——
+       390 档实测 302px / 可用 342px，余量 40px。 */
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  #app[data-step="budget"] .actions .hint {
+    grid-column: 2;
+    margin: 0;
+    padding: 2px 7px;
+    min-height: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #app[data-step="budget"] .actions .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* 减少动态：落款直接呈现终态（容器不旋转、墨迹不重画）。 */
+@media (prefers-reduced-motion: reduce) {
+  #app[data-step="budget"] .budget-stamp,
+  #app[data-step="budget"] .budget-stamp.is-stamping {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  #app[data-step="budget"] .budget-stamp-ring { transform: rotate(-4deg); }
 }
 

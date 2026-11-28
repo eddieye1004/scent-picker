@@ -1,0 +1,3189 @@
+{
+  "checks": [
+    {
+      "name": "换大类清除旧小类",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "第 2 步标题与六段进度完整",
+      "pass": true,
+      "detail": "{\"text\":\"第 2 步 / 共 6 步 · 避雷\",\"clientWidth\":178,\"scrollWidth\":178,\"width\":178.4250030517578,\"height\":22.5,\"fontSize\":\"18px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "避雷页区分某香材与整类",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "避雷页未标注不宣称不含",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "整类不要可点并回显",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "某香材不要可点并回显",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "场合页标明单选且五项都有生活场景释义",
+      "pass": true,
+      "detail": "{\"mode\":\"单选 · 选一个最常用的场合\",\"desc\":[\"白天办公室，一臂距离\",\"在家、逛街，自己舒服优先\",\"走路、运动，清爽不闷\",\"晚上，靠近才闻到\",\"会议、晚宴，体面不轻浮\"],\"skip\":\"← 上一题跳过本步＝不选场合；不注入默认偏好跳过本步 →\"}"
+    },
+    {
+      "name": "季节页标明单选且四项都有生活场景释义",
+      "pass": true,
+      "detail": "{\"mode\":\"单选 · 选一个主季节；四季通用＝不限定\",\"desc\":[\"花开微湿，宜轻盈\",\"热、出汗，宜清透\",\"干爽，宜木质微甜\",\"冷风，宜有厚度\"],\"skip\":\"← 上一题跳过本步＝不选季节；不注入默认偏好跳过本步 →\"}"
+    },
+    {
+      "name": "390px 第 5 步完整标题与六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 5 步 / 共 6 步 · 扩散与浓度\",\"clientWidth\":231,\"scrollWidth\":231,\"width\":231.4875030517578,\"height\":22.5,\"fontSize\":\"18px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "第 5 步滑杆→浓度类型→底部操作",
+      "pass": true,
+      "detail": "3,7,8"
+    },
+    {
+      "name": "未选类型时明确跳过本步＝不选浓度类型",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "只选扩散未选类型点跳过后扩散答案保留",
+      "pass": true,
+      "detail": "{\"value\":\"4\",\"type\":null}"
+    },
+    {
+      "name": "返回季节页保留已选 spring",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "返回后季节选中态与最后有效作答一致",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "返回后扩散仍为第 4 档",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "选浓度类型后底栏切下一步",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "预算四档文案与边界一致",
+      "pass": true,
+      "detail": "{\"labels\":[\"300 元以下\",\"300–600 元\",\"600–1200 元\",\"1200 元以上\",\"不限 / 还不知道\"],\"ariaLabels\":[\"300 元以下：低于 300 元\",\"300–600 元：300 元及以上，低于 600 元\",\"600–1200 元：600 元及以上，低于 1200 元\",\"1200 元以上：1200 元及以上\",\"不限 / 还不知道：价位未知的香水也会参与\"],\"coins\":[\"I\",\"II\",\"III\",\"IV\",\"—\"],\"watermark\":\"\\\"⚜\\\"\",\"note\":\"价位未知的 766 瓶只在「不限」里出现\",\"disclaimer\":\"淘宝标价仅用于粗分预算，可能变动，不等同专柜价；不参与打分\",\"hint\":\"不限可直接推荐\",\"initialStamp\":0}"
+    },
+    {
+      "name": "预算档位无障碍名称补出精确边界",
+      "pass": true,
+      "detail": "[\"300 元以下：低于 300 元\",\"300–600 元：300 元及以上，低于 600 元\",\"600–1200 元：600 元及以上，低于 1200 元\",\"1200 元以上：1200 元及以上\",\"不限 / 还不知道：价位未知的香水也会参与\"]"
+    },
+    {
+      "name": "价格口径说明来源、变动与专柜价差异",
+      "pass": true,
+      "detail": "\"淘宝标价仅用于粗分预算，可能变动，不等同专柜价；不参与打分\""
+    },
+    {
+      "name": "预算操作提示使用短文案",
+      "pass": true,
+      "detail": "\"不限可直接推荐\""
+    },
+    {
+      "name": "预算档号不用人民币符号",
+      "pass": true,
+      "detail": "{\"coins\":[\"I\",\"II\",\"III\",\"IV\",\"—\"],\"watermark\":\"\\\"⚜\\\"\"}"
+    },
+    {
+      "name": "价位未知只在不限候选里说明",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "未选预算不凭空盖章",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "预算价档有即时按压反馈",
+      "pass": true,
+      "detail": "{\"hoverBg\":\"rgb(242, 237, 228)\",\"activeBg\":\"rgb(231, 224, 212)\"}"
+    },
+    {
+      "name": "选定后主笔先写、横笔再展开并落在终态",
+      "pass": true,
+      "detail": "{\"start\":[1,1],\"during\":[0.285559,1],\"end\":[0,0],\"media\":false,\"stampClass\":\"budget-stamp is-stamping\",\"inkAnimation\":\"budgetSignatureInk\",\"echoAnimation\":\"budgetSignatureEcho\",\"echoDelay\":140}"
+    },
+    {
+      "name": "恰好 300／600／1200 归入相邻右侧档且边界不模糊",
+      "pass": true,
+      "detail": "[[300,\"b300-600\"],[600,\"b600-1200\"],[1200,\"over1200\"]]"
+    },
+    {
+      "name": "缺价与超预算分开计数，不限不声明放宽",
+      "pass": true,
+      "detail": "{\"edges\":[[300,\"b300-600\"],[600,\"b600-1200\"],[1200,\"over1200\"]],\"relax\":{\"inBand\":1,\"over\":1,\"unknown\":1,\"overIds\":[\"afnan-9-am\"],\"unknownIds\":[\"frederic-malle-portrait-of-a-lady\"],\"total\":3},\"relaxText\":\"这一档只找到 1 瓶，另外 1 瓶超出预算、1 瓶价格未知（价签标红）\",\"anyRelax\":null}"
+    },
+    {
+      "name": "390px 第 1 档章只在当前档且可比较",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px 第 2 档章只在当前档且可比较",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px 第 3 档章只在当前档且可比较",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px 第 4 档章只在当前档且可比较",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px 第 5 档章只在当前档且可比较",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "390px 逐档印章均绑定当前档",
+      "pass": true,
+      "detail": "[[\"under300\",\"under300\"],[\"b300-600\",\"b300-600\"],[\"b600-1200\",\"b600-1200\"],[\"over1200\",\"over1200\"],[\"any\",\"any\"]]"
+    },
+    {
+      "name": "390px 中间档签名不带前导大于号",
+      "pass": true,
+      "detail": "[\"300–600\",\"600–1200\"]"
+    },
+    {
+      "name": "390px 签名主笔贴住实际字形",
+      "pass": true,
+      "detail": "[-4.63134765625,-5.419586181640625,-5.686431884765625,-4.89813232421875,-4.714141845703125]"
+    },
+    {
+      "name": "390px 全部装饰横笔贴住实际字形",
+      "pass": true,
+      "detail": "[0.079986572265625,0.079986572265625,0.0799560546875,0.08001708984375,0.079925537109375]"
+    },
+    {
+      "name": "390px 印章不挡字、不吞点击",
+      "pass": true,
+      "detail": "[{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"under300\",\"hitDetail\":\"button.price-tab.is-on\"},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b300-600\",\"hitDetail\":\"button.price-tab.is-on\"},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\"},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"over1200\",\"hitDetail\":\"button.price-tab.is-on\"},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"any\",\"hitDetail\":\"button.price-tab.is-on\"}]"
+    },
+    {
+      "name": "390px 金额完整且章在档内",
+      "pass": true,
+      "detail": "[{\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"clipped\":false,\"stampTextClipped\":false,\"inside\":true}]"
+    },
+    {
+      "name": "390px 预算边框与选中语义同时存在",
+      "pass": true,
+      "detail": "[[\"0.8px\",\"solid\",\"rgb(122, 36, 51)\",\"rgb(222, 214, 200)\",true],[\"0.8px\",\"solid\",\"rgb(122, 36, 51)\",\"rgb(222, 214, 200)\",true],[\"0.8px\",\"solid\",\"rgb(122, 36, 51)\",\"rgb(222, 214, 200)\",true],[\"0.8px\",\"solid\",\"rgb(122, 36, 51)\",\"rgb(222, 214, 200)\",true],[\"0.8px\",\"solid\",\"rgb(122, 36, 51)\",\"rgb(222, 214, 200)\",true]]"
+    },
+    {
+      "name": "390px 印章为无框连笔签名且文字完整",
+      "pass": true,
+      "detail": "[{\"paths\":2,\"font\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"text\":\"<300\",\"strokeTextOverlap\":307.22648471593857},{\"paths\":2,\"font\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"text\":\"300–600\",\"strokeTextOverlap\":604.0189002361149},{\"paths\":2,\"font\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"text\":\"600–1200\",\"strokeTextOverlap\":720.5501216892153},{\"paths\":2,\"font\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"text\":\">1200\",\"strokeTextOverlap\":399.68269474059343},{\"paths\":2,\"font\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"text\":\"不限\",\"strokeTextOverlap\":335.17393149621785}]"
+    },
+    {
+      "name": "390px 四档排在同一张法式账本纸上",
+      "pass": true,
+      "detail": "[[\"grid\",\"323.2px\"],[\"grid\",\"323.2px\"],[\"grid\",\"323.2px\"],[\"grid\",\"323.2px\"],[\"grid\",\"323.2px\"]]"
+    },
+    {
+      "name": "390px 真实指针点章位置仍命中价档",
+      "pass": true,
+      "detail": "{\"clicked\":true,\"count\":1}"
+    },
+    {
+      "name": "快速连点只保留最后一档章",
+      "pass": true,
+      "detail": "{\"tabCount\":5,\"labels\":[\"300 元以下\",\"300–600 元\",\"600–1200 元\",\"1200 元以上\"],\"stampCount\":1,\"stampParent\":\"b300-600\",\"selected\":\"b300-600\",\"stampValue\":\"300–600 元\",\"stampText\":\"300–600\",\"pointerEvents\":\"none\",\"overlapZh\":0,\"overlapN\":0,\"hasCount\":true,\"stampInside\":true,\"tabRect\":{\"left\":34.400001525878906,\"top\":263.38751220703125,\"right\":357.60001373291016,\"bottom\":369.63751220703125,\"width\":323.20001220703125,\"height\":106.25},\"stampRect\":{\"left\":245.60618591308594,\"top\":323.116943359375,\"right\":355.99383544921875,\"bottom\":368.55805587768555,\"width\":110.38764953613281,\"height\":45.44111251831055},\"zh\":{\"text\":\"300–600 元\",\"rect\":{\"left\":81.20000457763672,\"top\":278.1875,\"right\":342.80001068115234,\"bottom\":298.4375,\"width\":261.6000061035156,\"height\":20.25},\"textRects\":[{\"left\":81.20000457763672,\"top\":278.1875,\"right\":165.625,\"bottom\":297.38751220703125,\"width\":84.42499542236328,\"height\":19.20001220703125}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"15px\",\"visibility\":\"visible\",\"display\":\"block\"},\"n\":{\"text\":\"已知价 145 瓶\",\"rect\":{\"left\":81.20000457763672,\"top\":304.4375,\"right\":342.80001068115234,\"bottom\":318.8375005722046,\"width\":261.6000061035156,\"height\":14.40000057220459},\"textRects\":[{\"left\":81.20000457763672,\"top\":303.63751220703125,\"right\":163.90000915527344,\"bottom\":318.8374938964844,\"width\":82.70000457763672,\"height\":15.199981689453125}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"12px\",\"visibility\":\"visible\",\"display\":\"block\"},\"hit\":\"b300-600\",\"hitDetail\":\"button.price-tab.is-on\",\"amountClipped\":false,\"stampTextClipped\":false,\"borderWidth\":\"0.8px\",\"borderStyle\":\"solid\",\"borderColor\":\"rgb(122, 36, 51)\",\"unselectedBorderColor\":\"rgb(222, 214, 200)\",\"selectedBackground\":\"rgba(122, 36, 51, 0.055)\",\"selectedClass\":true,\"selectedAria\":\"true\",\"signaturePaths\":2,\"signatureFont\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"signatureStrokeTextOverlap\":604.0189002361149,\"signatureStrokeTextGap\":-5.419586181640625,\"signatureEchoTextGap\":0.079986572265625,\"signatureInkZone\":[{\"left\":261.7380676269531,\"top\":340.9248046875,\"right\":339.34449005126953,\"bottom\":354.10161113739014,\"width\":77.6064224243164,\"height\":13.176806449890137},{\"left\":269.5933837890625,\"top\":346.42437744140625,\"right\":337.2428512573242,\"bottom\":355.62198543548584,\"width\":67.64946746826172,\"height\":9.19760799407959}],\"ledgerDisplay\":\"grid\",\"ledgerColumns\":\"323.2px\",\"innerWidth\":390,\"innerHeight\":844,\"zoom\":\"1\",\"visualScale\":1,\"scrollY\":265.6000061035156}"
+    },
+    {
+      "name": "键盘操作与点击同结果",
+      "pass": true,
+      "detail": "{\"tabCount\":5,\"labels\":[\"300 元以下\",\"300–600 元\",\"600–1200 元\",\"1200 元以上\"],\"stampCount\":1,\"stampParent\":\"b600-1200\",\"selected\":\"b600-1200\",\"stampValue\":\"600–1200 元\",\"stampText\":\"600–1200\",\"pointerEvents\":\"none\",\"overlapZh\":0,\"overlapN\":0,\"hasCount\":true,\"stampInside\":true,\"tabRect\":{\"left\":34.400001525878906,\"top\":369.63751220703125,\"right\":357.60001373291016,\"bottom\":475.88751220703125,\"width\":323.20001220703125,\"height\":106.25},\"stampRect\":{\"left\":245.60618591308594,\"top\":429.366943359375,\"right\":355.99383544921875,\"bottom\":474.80805587768555,\"width\":110.38764953613281,\"height\":45.44111251831055},\"zh\":{\"text\":\"600–1200 元\",\"rect\":{\"left\":81.20000457763672,\"top\":384.4375,\"right\":342.80001068115234,\"bottom\":404.6875,\"width\":261.6000061035156,\"height\":20.25},\"textRects\":[{\"left\":81.20000457763672,\"top\":384.4375,\"right\":175.02500915527344,\"bottom\":403.63751220703125,\"width\":93.82500457763672,\"height\":19.20001220703125}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"15px\",\"visibility\":\"visible\",\"display\":\"block\"},\"n\":{\"text\":\"已知价 160 瓶\",\"rect\":{\"left\":81.20000457763672,\"top\":410.6875,\"right\":342.80001068115234,\"bottom\":425.0875005722046,\"width\":261.6000061035156,\"height\":14.40000057220459},\"textRects\":[{\"left\":81.20000457763672,\"top\":409.88751220703125,\"right\":163.90000915527344,\"bottom\":425.0874938964844,\"width\":82.70000457763672,\"height\":15.199981689453125}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"12px\",\"visibility\":\"visible\",\"display\":\"block\"},\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\",\"amountClipped\":false,\"stampTextClipped\":false,\"borderWidth\":\"0.8px\",\"borderStyle\":\"solid\",\"borderColor\":\"rgb(122, 36, 51)\",\"unselectedBorderColor\":\"rgb(222, 214, 200)\",\"selectedBackground\":\"rgba(122, 36, 51, 0.055)\",\"selectedClass\":true,\"selectedAria\":\"true\",\"signaturePaths\":2,\"signatureFont\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"signatureStrokeTextOverlap\":720.5501216892153,\"signatureStrokeTextGap\":-5.686431884765625,\"signatureEchoTextGap\":0.079986572265625,\"signatureInkZone\":[{\"left\":261.7380676269531,\"top\":447.1748046875,\"right\":339.34449005126953,\"bottom\":460.35161113739014,\"width\":77.6064224243164,\"height\":13.176806449890137},{\"left\":269.6120300292969,\"top\":452.94122314453125,\"right\":337.2614974975586,\"bottom\":462.13883113861084,\"width\":67.64946746826172,\"height\":9.19760799407959}],\"ledgerDisplay\":\"grid\",\"ledgerColumns\":\"323.2px\",\"innerWidth\":390,\"innerHeight\":844,\"zoom\":\"1\",\"visualScale\":1,\"scrollY\":265.6000061035156}"
+    },
+    {
+      "name": "返回预算页章仍在当前档",
+      "pass": true,
+      "detail": "{\"tabCount\":5,\"labels\":[\"300 元以下\",\"300–600 元\",\"600–1200 元\",\"1200 元以上\"],\"stampCount\":1,\"stampParent\":\"b600-1200\",\"selected\":\"b600-1200\",\"stampValue\":\"600–1200 元\",\"stampText\":\"600–1200\",\"pointerEvents\":\"none\",\"overlapZh\":0,\"overlapN\":0,\"hasCount\":true,\"stampInside\":true,\"tabRect\":{\"left\":34.400001525878906,\"top\":635.2374877929688,\"right\":357.60001373291016,\"bottom\":741.4874877929688,\"width\":323.20001220703125,\"height\":106.25},\"stampRect\":{\"left\":245.60618591308594,\"top\":694.9669799804688,\"right\":355.99383544921875,\"bottom\":740.4080924987793,\"width\":110.38764953613281,\"height\":45.44111251831055},\"zh\":{\"text\":\"600–1200 元\",\"rect\":{\"left\":81.20000457763672,\"top\":650.0375366210938,\"right\":342.80001068115234,\"bottom\":670.2875366210938,\"width\":261.6000061035156,\"height\":20.25},\"textRects\":[{\"left\":81.20000457763672,\"top\":650.0375366210938,\"right\":175.02500915527344,\"bottom\":669.2374877929688,\"width\":93.82500457763672,\"height\":19.199951171875}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"15px\",\"visibility\":\"visible\",\"display\":\"block\"},\"n\":{\"text\":\"已知价 160 瓶\",\"rect\":{\"left\":81.20000457763672,\"top\":676.2875366210938,\"right\":342.80001068115234,\"bottom\":690.6875371932983,\"width\":261.6000061035156,\"height\":14.40000057220459},\"textRects\":[{\"left\":81.20000457763672,\"top\":675.4874877929688,\"right\":163.90000915527344,\"bottom\":690.6875,\"width\":82.70000457763672,\"height\":15.20001220703125}],\"clientWidth\":262,\"scrollWidth\":262,\"fontSize\":\"12px\",\"visibility\":\"visible\",\"display\":\"block\"},\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\",\"amountClipped\":false,\"stampTextClipped\":false,\"borderWidth\":\"0.8px\",\"borderStyle\":\"solid\",\"borderColor\":\"rgb(122, 36, 51)\",\"unselectedBorderColor\":\"rgb(222, 214, 200)\",\"selectedBackground\":\"rgba(122, 36, 51, 0.055)\",\"selectedClass\":true,\"selectedAria\":\"true\",\"signaturePaths\":2,\"signatureFont\":\"\\\"French Script\\\", \\\"Script MT Bold\\\", \\\"Monotype Corsiva\\\", \\\"Segoe Script\\\", cursive\",\"signatureStrokeTextOverlap\":720.5462546870112,\"signatureStrokeTextGap\":-5.6864013671875,\"signatureEchoTextGap\":-5.903564453125,\"signatureInkZone\":[{\"left\":261.7380676269531,\"top\":712.7748413085938,\"right\":339.34449005126953,\"bottom\":725.9516477584839,\"width\":77.6064224243164,\"height\":13.176806449890137},{\"left\":269.1936340332031,\"top\":712.5576782226562,\"right\":336.84310150146484,\"bottom\":721.7552862167358,\"width\":67.64946746826172,\"height\":9.19760799407959}],\"ledgerDisplay\":\"grid\",\"ledgerColumns\":\"323.2px\",\"innerWidth\":390,\"innerHeight\":844,\"zoom\":\"1\",\"visualScale\":1,\"scrollY\":0}"
+    },
+    {
+      "name": "结果页仍保留柑橘偏好",
+      "pass": true,
+      "detail": "你的三瓶候选每一瓶的理由都能反推回你刚才的选择，没有一句是编的重选入口香亮·满推荐结果完成 · 共 6 步●香型✕避雷◷时刻✿季节◉扩散◈价签我的香水档案查看（5）最近 5 次只存本机，不上传重开一局从头重新答一遍会清空全部答案06标本陈列基于你的回答柑橘调 · 上班/上课 · 浓郁度 4/5下面三瓶分属不同家族，方便你对比着闻，而不是三瓶一个味道最贴合Maison Francis KurkdjianAqua Universalis你选的古龙水型，柠檬、佛手柑就在这瓶里留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品更好入手DiorMiss Dior Rose N'Ro"
+    },
+    {
+      "name": "偏好与整类避雷冲突时明确命中项被排除",
+      "pass": true,
+      "detail": "[{\"name\":\"Aqua Universalis\"},{\"name\":\"Miss Dior Rose N'Roses\"},{\"name\":\"Luna\"}]"
+    },
+    {
+      "name": "偏好与某香材避雷冲突时保留偏好且排除明确命中",
+      "pass": true,
+      "detail": "[{\"name\":\"Aqua Universalis\",\"notes\":[\"Lemon\",\"Bergamot\",\"Floral notes\",\"Musk\"]},{\"name\":\"Miss Dior Rose N'Roses\",\"notes\":[\"Rose\",\"Mandarin\",\"Musk\"]},{\"name\":\"Luna\",\"notes\":[\"Lemon\",\"Apple\",\"Bergamot\",\"Freesia\",\"Peony\",\"Rose\",\"Strawberry\",\"Orange Blossom\",\"Marshmallow\",\"Coconut\",\"Chantilly\",\"Sugar\",\"Vanilla\",\"Raspberry\",\"Musk\",\"Amber\",\"Plum\"]}]"
+    },
+    {
+      "name": "场合季节已答时结果与最后有效作答一致",
+      "pass": true,
+      "detail": "{\"family\":\"citrus\",\"subfamily\":\"cologne\",\"direction\":\"bright\",\"emotion\":null,\"budget\":\"b600-1200\",\"occasion\":\"commute\",\"intensity\":4,\"wanted\":[],\"unwanted\":[\"after-rain\"],\"noSmell\":[],\"likedNotes\":[],\"dislikedNotes\":[\"vetiver\",\"patchouli\",\"oakmoss\"],\"likedZh\":{},\"dislikedZh\":{\"vetiver\":\"雨后的土地\",\"patchouli\":\"雨后的土地\",\"oakmoss\":\"雨后的土地\"},\"characterPreset\":null,\"characterTags\":[],\"characterNeg\":[],\"temperature\":null,\"sweetness\":null,\"anchorBrand\":null,\"anchorPerfume\":null,\"anchorNotes\":[],\"season\":\"spring\",\"concentration\":\"eau-de-parfum\",\"longevity\":4,\"longevityManual\":false,\"dislikedFamilies\":[\"woody\"]}"
+    },
+    {
+      "name": "320px family 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"从零开始，找到第一瓶香水\",\"clientWidth\":272,\"scrollWidth\":272,\"width\":272,\"height\":157.3125,\"fontSize\":\"46px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px unwanted 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 2 步 / 共 6 步 · 避雷\",\"clientWidth\":178,\"scrollWidth\":178,\"width\":178.4250030517578,\"height\":22.5,\"fontSize\":\"18px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px occasion 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 3 步 / 共 6 步 · 场合\",\"clientWidth\":198,\"scrollWidth\":198,\"width\":198.41250610351562,\"height\":25,\"fontSize\":\"20px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px 第 3 步场合可见",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "320px season 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 4 步 / 共 6 步 · 季节\",\"clientWidth\":159,\"scrollWidth\":159,\"width\":159.1875,\"height\":20,\"fontSize\":\"16px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px concentration 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 5 步 / 共 6 步 · 扩散与浓度\",\"clientWidth\":206,\"scrollWidth\":206,\"width\":205.7624969482422,\"height\":20,\"fontSize\":\"16px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px budget 标题不截断且六段进度",
+      "pass": true,
+      "detail": "{\"text\":\"第 6 步 / 共 6 步 · 预算\",\"clientWidth\":159,\"scrollWidth\":159,\"width\":158.77500915527344,\"height\":20,\"fontSize\":\"16px\",\"whiteSpace\":\"normal\",\"textOverflow\":\"clip\"}"
+    },
+    {
+      "name": "320px 预算操作栏不被提示语撑高",
+      "pass": true,
+      "detail": "{\"height\":74.80000305175781,\"hintDisplay\":\"none\",\"hintText\":\"不限可直接推荐\"}"
+    },
+    {
+      "name": "320px 逐档点选始终只有当前档章",
+      "pass": true,
+      "detail": "[[\"under300\",\"under300\"],[\"b300-600\",\"b300-600\"],[\"b600-1200\",\"b600-1200\"],[\"over1200\",\"over1200\"],[\"any\",\"any\"]]"
+    },
+    {
+      "name": "320px 印章不挡字、不吞点击、金额完整",
+      "pass": true,
+      "detail": "[{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"under300\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b300-600\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"over1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"any\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true}]"
+    },
+    {
+      "name": "320px 真实指针点章位置仍命中价档",
+      "pass": true,
+      "detail": "{\"clicked\":true,\"count\":1}"
+    },
+    {
+      "name": "横屏逐档点选始终只有当前档章",
+      "pass": true,
+      "detail": "[[\"under300\",\"under300\"],[\"b300-600\",\"b300-600\"],[\"b600-1200\",\"b600-1200\"],[\"over1200\",\"over1200\"],[\"any\",\"any\"]]"
+    },
+    {
+      "name": "横屏印章不挡字、不吞点击、金额完整",
+      "pass": true,
+      "detail": "[{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"under300\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b300-600\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"over1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"any\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true}]"
+    },
+    {
+      "name": "横屏真实指针点章位置仍命中价档",
+      "pass": true,
+      "detail": "{\"clicked\":true,\"count\":1}"
+    },
+    {
+      "name": "200% 放大逐档点选始终只有当前档章",
+      "pass": true,
+      "detail": "[[\"under300\",\"under300\"],[\"b300-600\",\"b300-600\"],[\"b600-1200\",\"b600-1200\"],[\"over1200\",\"over1200\"],[\"any\",\"any\"]]"
+    },
+    {
+      "name": "200% 放大印章不挡字、不吞点击、金额完整",
+      "pass": true,
+      "detail": "[{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"under300\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b300-600\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"b600-1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"over1200\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true},{\"overlapZh\":0,\"overlapN\":0,\"hit\":\"any\",\"hitDetail\":\"button.price-tab.is-on\",\"clipped\":false,\"stampTextClipped\":false,\"inside\":true}]"
+    },
+    {
+      "name": "200% 放大真实指针点章位置仍命中价档",
+      "pass": true,
+      "detail": "{\"clicked\":true,\"count\":1}"
+    },
+    {
+      "name": "六步全跳仍出三瓶",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "场合季节未答不注入默认偏好",
+      "pass": true,
+      "detail": "{\"occasion\":null,\"season\":null,\"text\":\"你的三瓶候选每一瓶的理由都能反推回你刚才的选择，没有一句是编的重选入口香亮·满推荐结果完成 · 共 6 步●香型我的香水档案查看（5）最近 5 次只存本机，不上传重开一局从头重新答一遍会清空全部答案06标本陈列基于你的回答柑橘调 · 浓郁度 3/5下面三瓶分属不同家族，方便你对比着闻，而不是三瓶一个味道最贴合Maison Francis KurkdjianAqua Universalis你选的古龙水型，柠檬、佛手柑就在这瓶里留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品更好入手ArmafMiss Armaf Magnifiq你选的古龙水型，佛手柑、麝香就在这瓶里留香留香未标注价格参考价 300–600 元直达商品换个方向LattafaAna Abiyedh你选的柑橘调，这瓶以它为主留香留香 5–8 小时按浓度推断价格参考价 300 元以下直达商品候选 01最接近你答的初步匹配600–1200 元Aqua UniversalisMaison Francis Kurkdjian·淡香水 EDT·Sunlit Citrus 源家族三调前调柠檬Lemon、佛手柑Bergamot　最先闻到的 15 分钟中调花香Floral notes　半小时后的主体后调麝香Musk　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，柠檬、佛手柑就在这瓶里你选的香型：柑\"}"
+    },
+    {
+      "name": "预算未选（不限）不声明预算放宽",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "无页面脚本错误",
+      "pass": true,
+      "detail": "[]"
+    }
+  ],
+  "screenshots": {
+    "occasion": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/01-occasion-390x844.png",
+    "season": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/02-season-390x844.png",
+    "progress": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/03-progress-concentration-390x844.png",
+    "budgetFour": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/04-budget-four-tiers-390x844.png",
+    "stampCurrent": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/05-budget-stamp-current-390x844.png",
+    "budget320": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/06-budget-320.png",
+    "budgetLandscape": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/07-budget-landscape.png",
+    "budget200": "C:/Users/16256/work/scent-picker-final-c/.legs/evidence/08-budget-zoom200.png"
+  },
+  "geometry": {
+    "p390": [
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "under300",
+        "selected": "under300",
+        "stampValue": "300 元以下",
+        "stampText": "<300",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 369.13751220703125,
+          "right": 357.60001373291016,
+          "bottom": 475.38751220703125,
+          "width": 323.20001220703125,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 245.60618591308594,
+          "top": 428.866943359375,
+          "right": 355.99383544921875,
+          "bottom": 474.30805587768555,
+          "width": 110.38764953613281,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "300 元以下",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.9375,
+            "right": 342.80001068115234,
+            "bottom": 404.1875,
+            "width": 261.6000061035156,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.9375,
+              "right": 159.47500610351562,
+              "bottom": 403.13751220703125,
+              "width": 78.2750015258789,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 152 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 410.1875,
+            "right": 342.80001068115234,
+            "bottom": 424.5875005722046,
+            "width": 261.6000061035156,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.38751220703125,
+              "right": 163.90000915527344,
+              "bottom": 424.5874938964844,
+              "width": 82.70000457763672,
+              "height": 15.199981689453125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "under300",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 307.22648471593857,
+        "signatureStrokeTextGap": -4.63134765625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 261.7380676269531,
+            "top": 446.6748046875,
+            "right": 339.34449005126953,
+            "bottom": 459.85161113739014,
+            "width": 77.6064224243164,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 269.53826904296875,
+            "top": 451.3861389160156,
+            "right": 337.18775939941406,
+            "bottom": 460.5837469100952,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "323.2px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 53.599998474121094
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b300-600",
+        "selected": "b300-600",
+        "stampValue": "300–600 元",
+        "stampText": "300–600",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.9875183105469,
+          "right": 357.60001373291016,
+          "bottom": 475.2375183105469,
+          "width": 323.20001220703125,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 245.60618591308594,
+          "top": 428.7169494628906,
+          "right": 355.99383544921875,
+          "bottom": 474.1580619812012,
+          "width": 110.38764953613281,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "300–600 元",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.7875061035156,
+            "right": 342.80001068115234,
+            "bottom": 404.0375061035156,
+            "width": 261.6000061035156,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.7875061035156,
+              "right": 165.625,
+              "bottom": 402.9875183105469,
+              "width": 84.42499542236328,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 145 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 410.0375061035156,
+            "right": 342.80001068115234,
+            "bottom": 424.4375066757202,
+            "width": 261.6000061035156,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.2375183105469,
+              "right": 163.90000915527344,
+              "bottom": 424.4375,
+              "width": 82.70000457763672,
+              "height": 15.199981689453125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b300-600",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 604.0189002361149,
+        "signatureStrokeTextGap": -5.419586181640625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 261.7380676269531,
+            "top": 446.5248107910156,
+            "right": 339.34449005126953,
+            "bottom": 459.70161724090576,
+            "width": 77.6064224243164,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 269.5933837890625,
+            "top": 452.0243835449219,
+            "right": 337.2428512573242,
+            "bottom": 461.22199153900146,
+            "width": 67.64946746826172,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "323.2px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 160
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b600-1200",
+        "selected": "b600-1200",
+        "stampValue": "600–1200 元",
+        "stampText": "600–1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.8374938964844,
+          "right": 357.60001373291016,
+          "bottom": 475.0874938964844,
+          "width": 323.20001220703125,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 245.60618591308594,
+          "top": 428.56695556640625,
+          "right": 355.99383544921875,
+          "bottom": 474.0080680847168,
+          "width": 110.38764953613281,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "600–1200 元",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.63751220703125,
+            "right": 342.80001068115234,
+            "bottom": 403.88751220703125,
+            "width": 261.6000061035156,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.63751220703125,
+              "right": 175.02500915527344,
+              "bottom": 402.8374938964844,
+              "width": 93.82500457763672,
+              "height": 19.199981689453125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 160 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 409.88751220703125,
+            "right": 342.80001068115234,
+            "bottom": 424.28751277923584,
+            "width": 261.6000061035156,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.0874938964844,
+              "right": 163.90000915527344,
+              "bottom": 424.2875061035156,
+              "width": 82.70000457763672,
+              "height": 15.20001220703125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b600-1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 720.5501216892153,
+        "signatureStrokeTextGap": -5.686431884765625,
+        "signatureEchoTextGap": 0.0799560546875,
+        "signatureInkZone": [
+          {
+            "left": 261.7380676269531,
+            "top": 446.37481689453125,
+            "right": 339.34449005126953,
+            "bottom": 459.5516233444214,
+            "width": 77.6064224243164,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 269.6120300292969,
+            "top": 452.1412048339844,
+            "right": 337.2614974975586,
+            "bottom": 461.33881282806396,
+            "width": 67.64946746826172,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "323.2px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 266.3999938964844
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "over1200",
+        "selected": "over1200",
+        "stampValue": "1200 元以上",
+        "stampText": ">1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.6875,
+          "right": 357.60001373291016,
+          "bottom": 474.9375,
+          "width": 323.20001220703125,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 245.60618591308594,
+          "top": 428.4169616699219,
+          "right": 355.99383544921875,
+          "bottom": 473.8580741882324,
+          "width": 110.38764953613281,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "1200 元以上",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.4875183105469,
+            "right": 342.80001068115234,
+            "bottom": 403.7375183105469,
+            "width": 261.6000061035156,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.4875183105469,
+              "right": 168.875,
+              "bottom": 402.6875,
+              "width": 87.67499542236328,
+              "height": 19.199981689453125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 165 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 409.7375183105469,
+            "right": 342.80001068115234,
+            "bottom": 424.13751888275146,
+            "width": 261.6000061035156,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 408.9375,
+              "right": 163.90000915527344,
+              "bottom": 424.13751220703125,
+              "width": 82.70000457763672,
+              "height": 15.20001220703125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "over1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 399.68269474059343,
+        "signatureStrokeTextGap": -4.89813232421875,
+        "signatureEchoTextGap": 0.08001708984375,
+        "signatureInkZone": [
+          {
+            "left": 261.7380676269531,
+            "top": 446.2248229980469,
+            "right": 339.34449005126953,
+            "bottom": 459.401629447937,
+            "width": 77.6064224243164,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 269.5569152832031,
+            "top": 451.2029724121094,
+            "right": 337.20640563964844,
+            "bottom": 460.40058040618896,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "323.2px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 372.79998779296875
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "any",
+        "selected": "any",
+        "stampValue": "不限 / 还不知道",
+        "stampText": "不限",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": false,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 370.13751220703125,
+          "right": 357.60001373291016,
+          "bottom": 474.13751220703125,
+          "width": 323.20001220703125,
+          "height": 104
+        },
+        "stampRect": {
+          "left": 245.60618591308594,
+          "top": 428.4169616699219,
+          "right": 355.99383544921875,
+          "bottom": 473.8580741882324,
+          "width": 110.38764953613281,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "不限 / 还不知道",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 384.9375,
+            "right": 342.80001068115234,
+            "bottom": 405.1875,
+            "width": 261.6000061035156,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 384.9375,
+              "right": 188.58750915527344,
+              "bottom": 404.13751220703125,
+              "width": 107.38750457763672,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 262,
+          "scrollWidth": 262,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": null,
+        "hit": "any",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 335.17393149621785,
+        "signatureStrokeTextGap": -4.714141845703125,
+        "signatureEchoTextGap": 0.079925537109375,
+        "signatureInkZone": [
+          {
+            "left": 261.7380676269531,
+            "top": 446.2248229980469,
+            "right": 339.34449005126953,
+            "bottom": 459.401629447937,
+            "width": 77.6064224243164,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 269.5440368652344,
+            "top": 451.0188903808594,
+            "right": 337.1935272216797,
+            "bottom": 460.21649837493896,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "323.2px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 477.6000061035156
+      }
+    ],
+    "p320": [
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "under300",
+        "selected": "under300",
+        "stampValue": "300 元以下",
+        "stampText": "<300",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 369.13751220703125,
+          "right": 287.2000045776367,
+          "bottom": 475.38751220703125,
+          "width": 252.8000030517578,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 175.20616149902344,
+          "top": 428.866943359375,
+          "right": 285.5938186645508,
+          "bottom": 474.30805587768555,
+          "width": 110.38765716552734,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "300 元以下",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.9375,
+            "right": 272.4000015258789,
+            "bottom": 404.1875,
+            "width": 191.1999969482422,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.9375,
+              "right": 159.47500610351562,
+              "bottom": 403.13751220703125,
+              "width": 78.2750015258789,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 152 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 410.1875,
+            "right": 272.4000015258789,
+            "bottom": 424.5875005722046,
+            "width": 191.1999969482422,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.38751220703125,
+              "right": 163.90000915527344,
+              "bottom": 424.5874938964844,
+              "width": 82.70000457763672,
+              "height": 15.199981689453125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "under300",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 307.2266260534525,
+        "signatureStrokeTextGap": -4.63134765625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 191.3380584716797,
+            "top": 446.6748046875,
+            "right": 268.94449615478516,
+            "bottom": 459.85161113739014,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 199.1382598876953,
+            "top": 451.3861389160156,
+            "right": 266.7877502441406,
+            "bottom": 460.5837469100952,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "252.8px",
+        "innerWidth": 320,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 53.599998474121094
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b300-600",
+        "selected": "b300-600",
+        "stampValue": "300–600 元",
+        "stampText": "300–600",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.9875183105469,
+          "right": 287.2000045776367,
+          "bottom": 475.2375183105469,
+          "width": 252.8000030517578,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 175.20616149902344,
+          "top": 428.7169494628906,
+          "right": 285.5938186645508,
+          "bottom": 474.1580619812012,
+          "width": 110.38765716552734,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "300–600 元",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.7875061035156,
+            "right": 272.4000015258789,
+            "bottom": 404.0375061035156,
+            "width": 191.1999969482422,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.7875061035156,
+              "right": 165.625,
+              "bottom": 402.9875183105469,
+              "width": 84.42499542236328,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 145 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 410.0375061035156,
+            "right": 272.4000015258789,
+            "bottom": 424.4375066757202,
+            "width": 191.1999969482422,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.2375183105469,
+              "right": 163.90000915527344,
+              "bottom": 424.4375,
+              "width": 82.70000457763672,
+              "height": 15.199981689453125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b300-600",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 604.0192310214043,
+        "signatureStrokeTextGap": -5.419586181640625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 191.3380584716797,
+            "top": 446.5248107910156,
+            "right": 268.94449615478516,
+            "bottom": 459.70161724090576,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 199.19337463378906,
+            "top": 452.0243835449219,
+            "right": 266.8428497314453,
+            "bottom": 461.22199153900146,
+            "width": 67.64947509765625,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "252.8px",
+        "innerWidth": 320,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 160
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b600-1200",
+        "selected": "b600-1200",
+        "stampValue": "600–1200 元",
+        "stampText": "600–1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.8374938964844,
+          "right": 287.2000045776367,
+          "bottom": 475.0874938964844,
+          "width": 252.8000030517578,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 175.20616149902344,
+          "top": 428.56695556640625,
+          "right": 285.5938186645508,
+          "bottom": 474.0080680847168,
+          "width": 110.38765716552734,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "600–1200 元",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.63751220703125,
+            "right": 272.4000015258789,
+            "bottom": 403.88751220703125,
+            "width": 191.1999969482422,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.63751220703125,
+              "right": 175.02500915527344,
+              "bottom": 402.8374938964844,
+              "width": 93.82500457763672,
+              "height": 19.199981689453125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 160 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 409.88751220703125,
+            "right": 272.4000015258789,
+            "bottom": 424.28751277923584,
+            "width": 191.1999969482422,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 409.0874938964844,
+              "right": 163.90000915527344,
+              "bottom": 424.2875061035156,
+              "width": 82.70000457763672,
+              "height": 15.20001220703125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b600-1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 720.5502952253446,
+        "signatureStrokeTextGap": -5.686431884765625,
+        "signatureEchoTextGap": 0.0799560546875,
+        "signatureInkZone": [
+          {
+            "left": 191.3380584716797,
+            "top": 446.37481689453125,
+            "right": 268.94449615478516,
+            "bottom": 459.5516233444214,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 199.2120361328125,
+            "top": 452.1412048339844,
+            "right": 266.8615036010742,
+            "bottom": 461.33881282806396,
+            "width": 67.64946746826172,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "252.8px",
+        "innerWidth": 320,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 266.3999938964844
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "over1200",
+        "selected": "over1200",
+        "stampValue": "1200 元以上",
+        "stampText": ">1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 368.6875,
+          "right": 287.2000045776367,
+          "bottom": 474.9375,
+          "width": 252.8000030517578,
+          "height": 106.25
+        },
+        "stampRect": {
+          "left": 175.20616149902344,
+          "top": 428.4169616699219,
+          "right": 285.5938186645508,
+          "bottom": 473.8580741882324,
+          "width": 110.38765716552734,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "1200 元以上",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 383.4875183105469,
+            "right": 272.4000015258789,
+            "bottom": 403.7375183105469,
+            "width": 191.1999969482422,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 383.4875183105469,
+              "right": 168.875,
+              "bottom": 402.6875,
+              "width": 87.67499542236328,
+              "height": 19.199981689453125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 165 瓶",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 409.7375183105469,
+            "right": 272.4000015258789,
+            "bottom": 424.13751888275146,
+            "width": 191.1999969482422,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 408.9375,
+              "right": 163.90000915527344,
+              "bottom": 424.13751220703125,
+              "width": 82.70000457763672,
+              "height": 15.20001220703125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "over1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 399.6828442197293,
+        "signatureStrokeTextGap": -4.89813232421875,
+        "signatureEchoTextGap": 0.08001708984375,
+        "signatureInkZone": [
+          {
+            "left": 191.3380584716797,
+            "top": 446.2248229980469,
+            "right": 268.94449615478516,
+            "bottom": 459.401629447937,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 199.1569061279297,
+            "top": 451.2029724121094,
+            "right": 266.806396484375,
+            "bottom": 460.40058040618896,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "252.8px",
+        "innerWidth": 320,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 372.79998779296875
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "any",
+        "selected": "any",
+        "stampValue": "不限 / 还不知道",
+        "stampText": "不限",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": false,
+        "stampInside": true,
+        "tabRect": {
+          "left": 34.400001525878906,
+          "top": 370.13751220703125,
+          "right": 287.2000045776367,
+          "bottom": 474.13751220703125,
+          "width": 252.8000030517578,
+          "height": 104
+        },
+        "stampRect": {
+          "left": 175.20616149902344,
+          "top": 428.4169616699219,
+          "right": 285.5938186645508,
+          "bottom": 473.8580741882324,
+          "width": 110.38765716552734,
+          "height": 45.44111251831055
+        },
+        "zh": {
+          "text": "不限 / 还不知道",
+          "rect": {
+            "left": 81.20000457763672,
+            "top": 384.9375,
+            "right": 272.4000015258789,
+            "bottom": 405.1875,
+            "width": 191.1999969482422,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 81.20000457763672,
+              "top": 384.9375,
+              "right": 188.58750915527344,
+              "bottom": 404.13751220703125,
+              "width": 107.38750457763672,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 191,
+          "scrollWidth": 191,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": null,
+        "hit": "any",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 335.1740034283139,
+        "signatureStrokeTextGap": -4.714141845703125,
+        "signatureEchoTextGap": 0.079925537109375,
+        "signatureInkZone": [
+          {
+            "left": 191.3380584716797,
+            "top": 446.2248229980469,
+            "right": 268.94449615478516,
+            "bottom": 459.401629447937,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 199.14404296875,
+            "top": 451.0188903808594,
+            "right": 266.7935333251953,
+            "bottom": 460.21649837493896,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "252.8px",
+        "innerWidth": 320,
+        "innerHeight": 844,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 477.6000061035156
+      }
+    ],
+    "landscape": [
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "under300",
+        "selected": "under300",
+        "stampValue": "300 元以下",
+        "stampText": "<300",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 88.80000305175781,
+          "top": 142.33750915527344,
+          "right": 252,
+          "bottom": 247.78751373291016,
+          "width": 163.1999969482422,
+          "height": 105.45000457763672
+        },
+        "stampRect": {
+          "left": 140.0061798095703,
+          "top": 202.0669403076172,
+          "right": 250.39385223388672,
+          "bottom": 247.5080680847168,
+          "width": 110.3876724243164,
+          "height": 45.44112777709961
+        },
+        "zh": {
+          "text": "300 元以下",
+          "rect": {
+            "left": 135.60000610351562,
+            "top": 157.1374969482422,
+            "right": 237.20000457763672,
+            "bottom": 177.3874969482422,
+            "width": 101.5999984741211,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 135.60000610351562,
+              "top": 157.1374969482422,
+              "right": 213.875,
+              "bottom": 176.33750915527344,
+              "width": 78.27499389648438,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 152 瓶",
+          "rect": {
+            "left": 135.60000610351562,
+            "top": 183.3874969482422,
+            "right": 237.20000457763672,
+            "bottom": 197.78749752044678,
+            "width": 101.5999984741211,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 135.60000610351562,
+              "top": 182.58750915527344,
+              "right": 218.3000030517578,
+              "bottom": 197.78750610351562,
+              "width": 82.69999694824219,
+              "height": 15.199996948242188
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "under300",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 307.2266260534525,
+        "signatureStrokeTextGap": -4.63134765625,
+        "signatureEchoTextGap": 0.08001708984375,
+        "signatureInkZone": [
+          {
+            "left": 156.13804626464844,
+            "top": 219.8748016357422,
+            "right": 233.7444839477539,
+            "bottom": 233.05160808563232,
+            "width": 77.60643768310547,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 163.93826293945312,
+            "top": 224.58616638183594,
+            "right": 231.58775329589844,
+            "bottom": 233.7837495803833,
+            "width": 67.64949035644531,
+            "height": 9.197583198547363
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "163.2px 163.2px 163.2px 163.2px",
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 242.39999389648438
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b300-600",
+        "selected": "b300-600",
+        "stampValue": "300–600 元",
+        "stampText": "300–600",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 252,
+          "top": 142.33750915527344,
+          "right": 415.1999969482422,
+          "bottom": 247.78751373291016,
+          "width": 163.1999969482422,
+          "height": 105.45000457763672
+        },
+        "stampRect": {
+          "left": 303.2061767578125,
+          "top": 202.0669403076172,
+          "right": 413.5938491821289,
+          "bottom": 247.5080680847168,
+          "width": 110.3876724243164,
+          "height": 45.44112777709961
+        },
+        "zh": {
+          "text": "300–600 元",
+          "rect": {
+            "left": 298.8000183105469,
+            "top": 157.1374969482422,
+            "right": 400.40001678466797,
+            "bottom": 177.3874969482422,
+            "width": 101.5999984741211,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 298.8000183105469,
+              "top": 157.1374969482422,
+              "right": 383.2250061035156,
+              "bottom": 176.33750915527344,
+              "width": 84.42498779296875,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 145 瓶",
+          "rect": {
+            "left": 298.8000183105469,
+            "top": 183.3874969482422,
+            "right": 400.40001678466797,
+            "bottom": 197.78749752044678,
+            "width": 101.5999984741211,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 298.8000183105469,
+              "top": 182.58750915527344,
+              "right": 381.5,
+              "bottom": 197.78750610351562,
+              "width": 82.69998168945312,
+              "height": 15.199996948242188
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b300-600",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 604.0189002361149,
+        "signatureStrokeTextGap": -5.419586181640625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 319.3380432128906,
+            "top": 219.8748016357422,
+            "right": 396.9444885253906,
+            "bottom": 233.05160808563232,
+            "width": 77.6064453125,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 327.193359375,
+            "top": 225.37437438964844,
+            "right": 394.8428497314453,
+            "bottom": 234.57198238372803,
+            "width": 67.64949035644531,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "163.2px 163.2px 163.2px 163.2px",
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 242.39999389648438
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b600-1200",
+        "selected": "b600-1200",
+        "stampValue": "600–1200 元",
+        "stampText": "600–1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 415.20001220703125,
+          "top": 142.33750915527344,
+          "right": 578.4000091552734,
+          "bottom": 247.78751373291016,
+          "width": 163.1999969482422,
+          "height": 105.45000457763672
+        },
+        "stampRect": {
+          "left": 466.4061584472656,
+          "top": 202.0669403076172,
+          "right": 576.7938537597656,
+          "bottom": 247.5080680847168,
+          "width": 110.3876953125,
+          "height": 45.44112777709961
+        },
+        "zh": {
+          "text": "600–1200 元",
+          "rect": {
+            "left": 462,
+            "top": 157.1374969482422,
+            "right": 563.5999984741211,
+            "bottom": 177.3874969482422,
+            "width": 101.5999984741211,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 462,
+              "top": 157.1374969482422,
+              "right": 555.8250122070312,
+              "bottom": 176.33750915527344,
+              "width": 93.82501220703125,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 160 瓶",
+          "rect": {
+            "left": 462,
+            "top": 183.3874969482422,
+            "right": 563.5999984741211,
+            "bottom": 197.78749752044678,
+            "width": 101.5999984741211,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 462,
+              "top": 182.58750915527344,
+              "right": 544.7000122070312,
+              "bottom": 197.78750610351562,
+              "width": 82.70001220703125,
+              "height": 15.199996948242188
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b600-1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 720.5459076166153,
+        "signatureStrokeTextGap": -5.6864013671875,
+        "signatureEchoTextGap": 0.08001708984375,
+        "signatureInkZone": [
+          {
+            "left": 482.5380554199219,
+            "top": 219.8748016357422,
+            "right": 560.1445007324219,
+            "bottom": 233.05160808563232,
+            "width": 77.6064453125,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 490.4120178222656,
+            "top": 225.64122009277344,
+            "right": 558.0615310668945,
+            "bottom": 234.8388032913208,
+            "width": 67.6495132446289,
+            "height": 9.197583198547363
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "163.2px 163.2px 163.2px 163.2px",
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 242.39999389648438
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "over1200",
+        "selected": "over1200",
+        "stampValue": "1200 元以上",
+        "stampText": ">1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 578.4000244140625,
+          "top": 142.33750915527344,
+          "right": 741.6000213623047,
+          "bottom": 247.78751373291016,
+          "width": 163.1999969482422,
+          "height": 105.45000457763672
+        },
+        "stampRect": {
+          "left": 629.6061401367188,
+          "top": 202.0669403076172,
+          "right": 739.9938354492188,
+          "bottom": 247.5080680847168,
+          "width": 110.3876953125,
+          "height": 45.44112777709961
+        },
+        "zh": {
+          "text": "1200 元以上",
+          "rect": {
+            "left": 625.2000122070312,
+            "top": 157.1374969482422,
+            "right": 726.8000106811523,
+            "bottom": 177.3874969482422,
+            "width": 101.5999984741211,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 625.2000122070312,
+              "top": 157.1374969482422,
+              "right": 712.875,
+              "bottom": 176.33750915527344,
+              "width": 87.67498779296875,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 165 瓶",
+          "rect": {
+            "left": 625.2000122070312,
+            "top": 183.3874969482422,
+            "right": 726.8000106811523,
+            "bottom": 197.78749752044678,
+            "width": 101.5999984741211,
+            "height": 14.40000057220459
+          },
+          "textRects": [
+            {
+              "left": 625.2000122070312,
+              "top": 182.58750915527344,
+              "right": 707.9000244140625,
+              "bottom": 197.78750610351562,
+              "width": 82.70001220703125,
+              "height": 15.199996948242188
+            }
+          ],
+          "clientWidth": 102,
+          "scrollWidth": 102,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "over1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 399.68393984250724,
+        "signatureStrokeTextGap": -4.8981475830078125,
+        "signatureEchoTextGap": 0.0800018310546875,
+        "signatureInkZone": [
+          {
+            "left": 645.738037109375,
+            "top": 219.8748016357422,
+            "right": 723.344482421875,
+            "bottom": 233.05160808563232,
+            "width": 77.6064453125,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 653.5569458007812,
+            "top": 224.8529510498047,
+            "right": 721.206413269043,
+            "bottom": 234.05053424835205,
+            "width": 67.64946746826172,
+            "height": 9.197583198547363
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "163.2px 163.2px 163.2px 163.2px",
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 242.39999389648438
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "any",
+        "selected": "any",
+        "stampValue": "不限 / 还不知道",
+        "stampText": "不限",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": false,
+        "stampInside": true,
+        "tabRect": {
+          "left": 88.80000305175781,
+          "top": 152.58750915527344,
+          "right": 741.5999908447266,
+          "bottom": 237.63751220703125,
+          "width": 652.7999877929688,
+          "height": 85.05000305175781
+        },
+        "stampRect": {
+          "left": 629.6061401367188,
+          "top": 191.91693115234375,
+          "right": 739.9938354492188,
+          "bottom": 237.35805892944336,
+          "width": 110.3876953125,
+          "height": 45.44112777709961
+        },
+        "zh": {
+          "text": "不限 / 还不知道",
+          "rect": {
+            "left": 134.8000030517578,
+            "top": 167.3874969482422,
+            "right": 726.8000030517578,
+            "bottom": 187.6374969482422,
+            "width": 592,
+            "height": 20.25
+          },
+          "textRects": [
+            {
+              "left": 134.8000030517578,
+              "top": 167.3874969482422,
+              "right": 242.1875,
+              "bottom": 186.58750915527344,
+              "width": 107.38749694824219,
+              "height": 19.20001220703125
+            }
+          ],
+          "clientWidth": 592,
+          "scrollWidth": 592,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": null,
+        "hit": "any",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 335.17638901621103,
+        "signatureStrokeTextGap": -4.7141876220703125,
+        "signatureEchoTextGap": 0.0800323486328125,
+        "signatureInkZone": [
+          {
+            "left": 645.738037109375,
+            "top": 209.7248077392578,
+            "right": 723.344482421875,
+            "bottom": 222.90161418914795,
+            "width": 77.6064453125,
+            "height": 13.176806449890137
+          },
+          {
+            "left": 653.5440673828125,
+            "top": 214.51902770996094,
+            "right": 721.1935348510742,
+            "bottom": 223.71663570404053,
+            "width": 67.64946746826172,
+            "height": 9.19760799407959
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "163.2px 163.2px 163.2px 163.2px",
+        "innerWidth": 844,
+        "innerHeight": 390,
+        "zoom": "1",
+        "visualScale": 1,
+        "scrollY": 337.6000061035156
+      }
+    ],
+    "zoom200": [
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "under300",
+        "selected": "under300",
+        "stampValue": "300 元以下",
+        "stampText": "<300",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 69.5999984741211,
+          "top": 245.9499969482422,
+          "right": 324.7999954223633,
+          "bottom": 527.7500152587891,
+          "width": 255.1999969482422,
+          "height": 281.8000183105469
+        },
+        "stampRect": {
+          "left": 100.81233978271484,
+          "top": 434.7088928222656,
+          "right": 321.58768463134766,
+          "bottom": 525.5911178588867,
+          "width": 220.7753448486328,
+          "height": 90.8822250366211
+        },
+        "zh": {
+          "text": "300 元以下",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 275.5500183105469,
+            "right": 295.1999969482422,
+            "bottom": 356.5500183105469,
+            "width": 132,
+            "height": 81
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 276.3500061035156,
+              "right": 289.45001220703125,
+              "bottom": 314.75,
+              "width": 126.25001525878906,
+              "height": 38.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 316.8500061035156,
+              "right": 193.5,
+              "bottom": 355.25,
+              "width": 30.300003051757812,
+              "height": 38.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 152 瓶",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 368.5500183105469,
+            "right": 295.1999969482422,
+            "bottom": 426.15002059936523,
+            "width": 132,
+            "height": 57.60000228881836
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 367.75,
+              "right": 294.6125183105469,
+              "bottom": 398.1499938964844,
+              "width": 131.4125213623047,
+              "height": 30.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 396.5500183105469,
+              "right": 188.65000915527344,
+              "bottom": 426.95001220703125,
+              "width": 25.45001220703125,
+              "height": 30.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "under300",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 1229.8225900898688,
+        "signatureStrokeTextGap": -9.261810302734375,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 133.0760955810547,
+            "top": 470.3246154785156,
+            "right": 288.2889404296875,
+            "bottom": 496.6782283782959,
+            "width": 155.2128448486328,
+            "height": 26.353612899780273
+          },
+          {
+            "left": 148.6708526611328,
+            "top": 479.6664123535156,
+            "right": 283.9698028564453,
+            "bottom": 498.0616283416748,
+            "width": 135.2989501953125,
+            "height": 18.39521598815918
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "127.6px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "2",
+        "visualScale": 1,
+        "scrollY": 753.5999755859375
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b300-600",
+        "selected": "b300-600",
+        "stampValue": "300–600 元",
+        "stampText": "300–600",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 69.5999984741211,
+          "top": 246.15000915527344,
+          "right": 324.7999954223633,
+          "bottom": 527.9500274658203,
+          "width": 255.1999969482422,
+          "height": 281.8000183105469
+        },
+        "stampRect": {
+          "left": 100.81233978271484,
+          "top": 434.9089050292969,
+          "right": 321.58768463134766,
+          "bottom": 525.791130065918,
+          "width": 220.7753448486328,
+          "height": 90.8822250366211
+        },
+        "zh": {
+          "text": "300–600 元",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 275.75,
+            "right": 295.1999969482422,
+            "bottom": 356.75,
+            "width": 132,
+            "height": 81
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 276.5500183105469,
+              "right": 292.51251220703125,
+              "bottom": 314.95001220703125,
+              "width": 129.31251525878906,
+              "height": 38.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 317.0500183105469,
+              "right": 193.5,
+              "bottom": 355.45001220703125,
+              "width": 30.300003051757812,
+              "height": 38.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 145 瓶",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 368.75,
+            "right": 295.1999969482422,
+            "bottom": 426.35000228881836,
+            "width": 132,
+            "height": 57.60000228881836
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 367.95001220703125,
+              "right": 294.6125183105469,
+              "bottom": 398.3500061035156,
+              "width": 131.4125213623047,
+              "height": 30.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 396.75,
+              "right": 188.65000915527344,
+              "bottom": 427.1499938964844,
+              "width": 25.45001220703125,
+              "height": 30.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b300-600",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 2417.0095492228866,
+        "signatureStrokeTextGap": -10.839141845703125,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 133.0760955810547,
+            "top": 470.5246276855469,
+            "right": 288.2889404296875,
+            "bottom": 496.87824058532715,
+            "width": 155.2128448486328,
+            "height": 26.353612899780273
+          },
+          {
+            "left": 148.78115844726562,
+            "top": 481.4437561035156,
+            "right": 284.0801086425781,
+            "bottom": 499.8389720916748,
+            "width": 135.2989501953125,
+            "height": 18.39521598815918
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "127.6px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "2",
+        "visualScale": 1,
+        "scrollY": 1035.199951171875
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "b600-1200",
+        "selected": "b600-1200",
+        "stampValue": "600–1200 元",
+        "stampText": "600–1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 69.5999984741211,
+          "top": 245.5500030517578,
+          "right": 324.7999954223633,
+          "bottom": 527.3500213623047,
+          "width": 255.1999969482422,
+          "height": 281.8000183105469
+        },
+        "stampRect": {
+          "left": 100.81233978271484,
+          "top": 434.30889892578125,
+          "right": 321.58768463134766,
+          "bottom": 525.1911239624023,
+          "width": 220.7753448486328,
+          "height": 90.8822250366211
+        },
+        "zh": {
+          "text": "600–1200 元",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 275.1499938964844,
+            "right": 295.1999969482422,
+            "bottom": 356.1499938964844,
+            "width": 132,
+            "height": 81
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 275.95001220703125,
+              "right": 236.1125030517578,
+              "bottom": 314.3500061035156,
+              "width": 72.91250610351562,
+              "height": 38.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 316.45001220703125,
+              "right": 277.95001220703125,
+              "bottom": 354.8500061035156,
+              "width": 114.75001525878906,
+              "height": 38.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 160 瓶",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 368.1499938964844,
+            "right": 295.1999969482422,
+            "bottom": 425.74999618530273,
+            "width": 132,
+            "height": 57.60000228881836
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 367.3500061035156,
+              "right": 294.6125183105469,
+              "bottom": 397.75,
+              "width": 131.4125213623047,
+              "height": 30.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 396.1499938964844,
+              "right": 188.65000915527344,
+              "bottom": 426.5500183105469,
+              "width": 25.45001220703125,
+              "height": 30.4000244140625
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "b600-1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 2883.169830996543,
+        "signatureStrokeTextGap": -11.372802734375,
+        "signatureEchoTextGap": 0.08001708984375,
+        "signatureInkZone": [
+          {
+            "left": 133.0760955810547,
+            "top": 469.92462158203125,
+            "right": 288.2889404296875,
+            "bottom": 496.2782344818115,
+            "width": 155.2128448486328,
+            "height": 26.353612899780273
+          },
+          {
+            "left": 148.81846618652344,
+            "top": 481.37744140625,
+            "right": 284.117431640625,
+            "bottom": 499.7726573944092,
+            "width": 135.29896545410156,
+            "height": 18.39521598815918
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "127.6px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "2",
+        "visualScale": 1,
+        "scrollY": 1317.5999755859375
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "over1200",
+        "selected": "over1200",
+        "stampValue": "1200 元以上",
+        "stampText": ">1200",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": true,
+        "stampInside": true,
+        "tabRect": {
+          "left": 69.5999984741211,
+          "top": 245.75,
+          "right": 324.7999954223633,
+          "bottom": 527.5500183105469,
+          "width": 255.1999969482422,
+          "height": 281.8000183105469
+        },
+        "stampRect": {
+          "left": 100.81233978271484,
+          "top": 434.5088806152344,
+          "right": 321.58768463134766,
+          "bottom": 525.3911056518555,
+          "width": 220.7753448486328,
+          "height": 90.8822250366211
+        },
+        "zh": {
+          "text": "1200 元以上",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 275.3500061035156,
+            "right": 295.1999969482422,
+            "bottom": 356.3500061035156,
+            "width": 132,
+            "height": 81
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 276.1499938964844,
+              "right": 277.95001220703125,
+              "bottom": 314.5500183105469,
+              "width": 114.75001525878906,
+              "height": 38.4000244140625
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 316.6499938964844,
+              "right": 223.8000030517578,
+              "bottom": 355.0500183105469,
+              "width": 60.600006103515625,
+              "height": 38.4000244140625
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": {
+          "text": "已知价 165 瓶",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 368.3500061035156,
+            "right": 295.1999969482422,
+            "bottom": 425.950008392334,
+            "width": 132,
+            "height": 57.60000228881836
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 367.5500183105469,
+              "right": 294.6125183105469,
+              "bottom": 397.95001220703125,
+              "width": 131.4125213623047,
+              "height": 30.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 396.3500061035156,
+              "right": 188.65000915527344,
+              "bottom": 426.75,
+              "width": 25.45001220703125,
+              "height": 30.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "12px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "hit": "over1200",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 1599.6907021291554,
+        "signatureStrokeTextGap": -9.79547119140625,
+        "signatureEchoTextGap": 0.079986572265625,
+        "signatureInkZone": [
+          {
+            "left": 133.0760955810547,
+            "top": 470.1246032714844,
+            "right": 288.2889404296875,
+            "bottom": 496.47821617126465,
+            "width": 155.2128448486328,
+            "height": 26.353612899780273
+          },
+          {
+            "left": 148.7081756591797,
+            "top": 480.00006103515625,
+            "right": 284.0071258544922,
+            "bottom": 498.39527702331543,
+            "width": 135.2989501953125,
+            "height": 18.39521598815918
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "127.6px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "2",
+        "visualScale": 1,
+        "scrollY": 1599.199951171875
+      },
+      {
+        "tabCount": 5,
+        "labels": [
+          "300 元以下",
+          "300–600 元",
+          "600–1200 元",
+          "1200 元以上"
+        ],
+        "stampCount": 1,
+        "stampParent": "any",
+        "selected": "any",
+        "stampValue": "不限 / 还不知道",
+        "stampText": "不限",
+        "pointerEvents": "none",
+        "overlapZh": 0,
+        "overlapN": 0,
+        "hasCount": false,
+        "stampInside": true,
+        "tabRect": {
+          "left": 69.5999984741211,
+          "top": 316.3500061035156,
+          "right": 324.7999954223633,
+          "bottom": 526.9500122070312,
+          "width": 255.1999969482422,
+          "height": 210.60000610351562
+        },
+        "stampRect": {
+          "left": 100.81233978271484,
+          "top": 435.5088806152344,
+          "right": 321.58768463134766,
+          "bottom": 526.3911056518555,
+          "width": 220.7753448486328,
+          "height": 90.8822250366211
+        },
+        "zh": {
+          "text": "不限 / 还不知道",
+          "rect": {
+            "left": 163.1999969482422,
+            "top": 345.95001220703125,
+            "right": 295.1999969482422,
+            "bottom": 426.95001220703125,
+            "width": 132,
+            "height": 81
+          },
+          "textRects": [
+            {
+              "left": 163.1999969482422,
+              "top": 346.75,
+              "right": 287.0625,
+              "bottom": 385.1499938964844,
+              "width": 123.86250305175781,
+              "height": 38.399993896484375
+            },
+            {
+              "left": 163.1999969482422,
+              "top": 387.25,
+              "right": 254.10000610351562,
+              "bottom": 425.6499938964844,
+              "width": 90.90000915527344,
+              "height": 38.399993896484375
+            }
+          ],
+          "clientWidth": 66,
+          "scrollWidth": 66,
+          "fontSize": "15px",
+          "visibility": "visible",
+          "display": "block"
+        },
+        "n": null,
+        "hit": "any",
+        "hitDetail": "button.price-tab.is-on",
+        "amountClipped": false,
+        "stampTextClipped": false,
+        "borderWidth": "0.8px",
+        "borderStyle": "solid",
+        "borderColor": "rgb(122, 36, 51)",
+        "unselectedBorderColor": "rgb(222, 214, 200)",
+        "selectedBackground": "rgba(122, 36, 51, 0.055)",
+        "selectedClass": true,
+        "selectedAria": "true",
+        "signaturePaths": 2,
+        "signatureFont": "\"French Script\", \"Script MT Bold\", \"Monotype Corsiva\", \"Segoe Script\", cursive",
+        "signatureStrokeTextOverlap": 1341.5240178876556,
+        "signatureStrokeTextGap": -9.428375244140625,
+        "signatureEchoTextGap": 0.080047607421875,
+        "signatureInkZone": [
+          {
+            "left": 133.0760955810547,
+            "top": 471.1246032714844,
+            "right": 288.2889404296875,
+            "bottom": 497.47821617126465,
+            "width": 155.2128448486328,
+            "height": 26.353612899780273
+          },
+          {
+            "left": 148.6824951171875,
+            "top": 480.6330261230469,
+            "right": 283.9814453125,
+            "bottom": 499.0281925201416,
+            "width": 135.2989501953125,
+            "height": 18.395166397094727
+          }
+        ],
+        "ledgerDisplay": "grid",
+        "ledgerColumns": "127.6px",
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "zoom": "2",
+        "visualScale": 1,
+        "scrollY": 1810.4000244140625
+      }
+    ]
+  },
+  "notes": {
+    "avoidTip": "不喜欢某香材：点卡＝不要；不喜欢整类：点「整类不要」。没闻过不判断；未标注的香材不宣称不含。",
+    "press390": {
+      "hoverBg": "rgb(242, 237, 228)",
+      "activeBg": "rgb(231, 224, 212)"
+    },
+    "budgetEdges": {
+      "edges": [
+        [
+          300,
+          "b300-600"
+        ],
+        [
+          600,
+          "b600-1200"
+        ],
+        [
+          1200,
+          "over1200"
+        ]
+      ],
+      "relax": {
+        "inBand": 1,
+        "over": 1,
+        "unknown": 1,
+        "overIds": [
+          "afnan-9-am"
+        ],
+        "unknownIds": [
+          "frederic-malle-portrait-of-a-lady"
+        ],
+        "total": 3
+      },
+      "relaxText": "这一档只找到 1 瓶，另外 1 瓶超出预算、1 瓶价格未知（价签标红）",
+      "anyRelax": null
+    },
+    "result": {
+      "cardCount": 3,
+      "cards": [
+        {
+          "name": "Aqua Universalis",
+          "families": {
+            "citrus": 1,
+            "fresh": 0.3,
+            "floral": 0.5
+          },
+          "notesAll": [
+            "Lemon",
+            "Bergamot",
+            "Floral notes",
+            "Musk"
+          ]
+        },
+        {
+          "name": "Miss Dior Rose N'Roses",
+          "families": {
+            "citrus": 1,
+            "fresh": 0.3,
+            "floral": 0.5
+          },
+          "notesAll": [
+            "Rose",
+            "Mandarin",
+            "Musk"
+          ]
+        },
+        {
+          "name": "Luna",
+          "families": {
+            "gourmand": 1,
+            "amber": 0.3,
+            "floral": 0.35,
+            "citrus": 0.15
+          },
+          "notesAll": [
+            "Lemon",
+            "Apple",
+            "Bergamot",
+            "Freesia",
+            "Peony",
+            "Rose",
+            "Strawberry",
+            "Orange Blossom",
+            "Marshmallow",
+            "Coconut",
+            "Chantilly",
+            "Sugar",
+            "Vanilla",
+            "Raspberry",
+            "Musk",
+            "Amber",
+            "Plum"
+          ]
+        }
+      ],
+      "text": "你的三瓶候选每一瓶的理由都能反推回你刚才的选择，没有一句是编的重选入口香亮·满推荐结果完成 · 共 6 步●香型✕避雷◷时刻✿季节◉扩散◈价签我的香水档案查看（5）最近 5 次只存本机，不上传重开一局从头重新答一遍会清空全部答案06标本陈列基于你的回答柑橘调 · 上班/上课 · 浓郁度 4/5下面三瓶分属不同家族，方便你对比着闻，而不是三瓶一个味道最贴合Maison Francis KurkdjianAqua Universalis你选的古龙水型，柠檬、佛手柑就在这瓶里留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品更好入手DiorMiss Dior Rose N'Roses你选的古龙水型，麝香就在这瓶里留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品换个方向Penhaligon'sLuna你选的柑橘调，这瓶以它为主留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品候选 01最匹配匹配度 90%600–1200 元Aqua UniversalisMaison Francis Kurkdjian·淡香水 EDT·Sunlit Citrus 源家族三调前调柠檬Lemon、佛手柑Bergamot　最先闻到的 15 分钟中调花香Floral notes　半小时后的主体后调麝香Musk　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，柠檬、佛手柑就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着花香调你打算春天穿你说春季，这瓶也标了春季持香推断 3/5季节 spring / summer查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗候选 02匹配度 81%600–1200 元Miss Dior Rose N'RosesDior·淡香水 EDT·Sunlit Citrus 源家族三调前调玫瑰Rose　最先闻到的 15 分钟中调柑橘Mandarin　半小时后的主体后调麝香Musk　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，麝香就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着花香调你打算春天穿你说春季，这瓶也标了春季持香推断 3/5季节 spring / summer查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗候选 03匹配度 80%600–1200 元LunaPenhaligon's·淡香水 EDT·Sunlit Citrus 源家族三调前调佛手柑Bergamot、柠檬Lemon、橙Orange　最先闻到的 15 分钟中调玫瑰Rose、茉莉Jasmine、杜松Juniper　半小时后的主体后调冷杉香脂Fir Balsam、麝香Musk、龙涎香Ambergris　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，柠檬、佛手柑就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着清新调你打算春天穿你说春季，这瓶也标了春季持香推断 3/5季节 spring / summer / autumn查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗匹配度 = 这瓶在你的回答上拿到的分 ÷ 本次回答理论上能拿到的最高分（共 8 个维度参与）想发出去？下载成 PNG，或直接截这张卡SCENT PROFILE我的三瓶候选柑橘调 · 600–1200 元 · 上班/上课 · 浓郁度 4/51Aqua UniversalisMaison Francis Kurkdjian柠檬、佛手柑在里面，是「古龙水型」的骨架2Miss Dior Rose N'RosesDior麝香在里面，是「古龙水型」的骨架3LunaPenhaligon's柠檬、佛手柑在里面，是「古龙水型」的骨架从 1388 瓶中按规则打分选出，不调用大模型下载分享卡片 PNG在本机生成，不上传数据署名 Scento — https://www.scento.com/perfume-database · CC BY 4.0 · 快照 2026-11-01 · 数据经清洗、香族映射与字段裁剪，已修改。购买链接含联盟推广；成交可能产生佣金，不影响你的支付价格。已知局限 持香与扩散为按浓度推断，非实测；不做比价；库容随上游开放数据集更新，可能仍选不到你已经知道的那一瓶这个工具是做什么的 · 数据来源与已知局限 →心仪清单0打开 →在结果页点 ♡ 收藏到这里换一批 →改一题重推换一批只换结果，答案保留；改一题只动那一屏",
+      "budgetRelax": "",
+      "answers": {
+        "family": "citrus",
+        "subfamily": "cologne",
+        "direction": "bright",
+        "emotion": null,
+        "budget": "b600-1200",
+        "occasion": "commute",
+        "intensity": 4,
+        "wanted": [],
+        "unwanted": [
+          "after-rain"
+        ],
+        "noSmell": [],
+        "likedNotes": [],
+        "dislikedNotes": [
+          "vetiver",
+          "patchouli",
+          "oakmoss"
+        ],
+        "likedZh": {},
+        "dislikedZh": {
+          "vetiver": "雨后的土地",
+          "patchouli": "雨后的土地",
+          "oakmoss": "雨后的土地"
+        },
+        "characterPreset": null,
+        "characterTags": [],
+        "characterNeg": [],
+        "temperature": null,
+        "sweetness": null,
+        "anchorBrand": null,
+        "anchorPerfume": null,
+        "anchorNotes": [],
+        "season": "spring",
+        "concentration": "eau-de-parfum",
+        "longevity": 4,
+        "longevityManual": false,
+        "dislikedFamilies": [
+          "woody"
+        ]
+      },
+      "picked": {
+        "unwanted": [
+          "after-rain"
+        ],
+        "noSmell": [],
+        "dislikedNotes": [
+          "vetiver",
+          "patchouli",
+          "oakmoss"
+        ],
+        "dislikedFamilies": [
+          "woody"
+        ]
+      }
+    },
+    "actions320": {
+      "height": 74.80000305175781,
+      "hintDisplay": "none",
+      "hintText": "不限可直接推荐"
+    },
+    "ladder320": [
+      {
+        "id": "family",
+        "header": {
+          "text": "从零开始，找到第一瓶香水",
+          "clientWidth": 272,
+          "scrollWidth": 272,
+          "width": 272,
+          "height": 157.3125,
+          "fontSize": "46px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      },
+      {
+        "id": "unwanted",
+        "header": {
+          "text": "第 2 步 / 共 6 步 · 避雷",
+          "clientWidth": 178,
+          "scrollWidth": 178,
+          "width": 178.4250030517578,
+          "height": 22.5,
+          "fontSize": "18px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      },
+      {
+        "id": "occasion",
+        "header": {
+          "text": "第 3 步 / 共 6 步 · 场合",
+          "clientWidth": 198,
+          "scrollWidth": 198,
+          "width": 198.41250610351562,
+          "height": 25,
+          "fontSize": "20px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      },
+      {
+        "id": "season",
+        "header": {
+          "text": "第 4 步 / 共 6 步 · 季节",
+          "clientWidth": 159,
+          "scrollWidth": 159,
+          "width": 159.1875,
+          "height": 20,
+          "fontSize": "16px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      },
+      {
+        "id": "concentration",
+        "header": {
+          "text": "第 5 步 / 共 6 步 · 扩散与浓度",
+          "clientWidth": 206,
+          "scrollWidth": 206,
+          "width": 205.7624969482422,
+          "height": 20,
+          "fontSize": "16px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      },
+      {
+        "id": "budget",
+        "header": {
+          "text": "第 6 步 / 共 6 步 · 预算",
+          "clientWidth": 159,
+          "scrollWidth": 159,
+          "width": 158.77500915527344,
+          "height": 20,
+          "fontSize": "16px",
+          "whiteSpace": "normal",
+          "textOverflow": "clip"
+        },
+        "segments": 6
+      }
+    ],
+    "skipped": {
+      "text": "你的三瓶候选每一瓶的理由都能反推回你刚才的选择，没有一句是编的重选入口香亮·满推荐结果完成 · 共 6 步●香型我的香水档案查看（5）最近 5 次只存本机，不上传重开一局从头重新答一遍会清空全部答案06标本陈列基于你的回答柑橘调 · 浓郁度 3/5下面三瓶分属不同家族，方便你对比着闻，而不是三瓶一个味道最贴合Maison Francis KurkdjianAqua Universalis你选的古龙水型，柠檬、佛手柑就在这瓶里留香留香 3–5 小时按浓度推断价格参考价 600–1200 元直达商品更好入手ArmafMiss Armaf Magnifiq你选的古龙水型，佛手柑、麝香就在这瓶里留香留香未标注价格参考价 300–600 元直达商品换个方向LattafaAna Abiyedh你选的柑橘调，这瓶以它为主留香留香 5–8 小时按浓度推断价格参考价 300 元以下直达商品候选 01最接近你答的初步匹配600–1200 元Aqua UniversalisMaison Francis Kurkdjian·淡香水 EDT·Sunlit Citrus 源家族三调前调柠檬Lemon、佛手柑Bergamot　最先闻到的 15 分钟中调花香Floral notes　半小时后的主体后调麝香Musk　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，柠檬、佛手柑就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着花香调你选的浓淡档它的浓郁度比你要的淡一些，喷上更清爽不闷持香推断 3/5季节 spring / summer查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗候选 02初步匹配300–600 元Miss Armaf MagnifiqArmaf·Sunlit Citrus 源家族三调前调柑橘Mandarin、橙Orange、佛手柑Bergamot　最先闻到的 15 分钟中调玫瑰Rose、茉莉Jasmine、含羞草Mimosa、依兰Ylang-Ylang　半小时后的主体后调麝香Musk、广藿香Patchouli、香草Vanilla、香根草Vetiver、零陵香豆Tonka Bean　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，佛手柑、麝香就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着花香调你选的浓淡档它的浓郁度和你选的那档刚好对上持香未标注季节 spring / summer / autumn查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗候选 03初步匹配300 元以下Ana AbiyedhLattafa·淡香精 EDP·Sunlit Citrus 源家族三调前调佛手柑Bergamot、橙Orange　最先闻到的 15 分钟中调香草Vanilla、梨Pear　半小时后的主体后调麝香Musk、琥珀Amber　留在皮肤上的余味为什么推这瓶你选的小类：古龙水型你选的古龙水型，佛手柑、麝香就在这瓶里你选的香型：柑橘调这瓶的主体就是柑橘调，底下还垫着花香调你选的浓淡档它的浓郁度和你选的那档刚好对上持香推断 4/5季节 spring / summer / autumn查看数据来源 ↗在京东搜这一瓶 ↗去淘宝买这一瓶 ↗这次你只回答了 3 个维度，样本太少，百分比会虚高到 90% 以上 —— 所以这里不给数字，只按原始分排序想发出去？下载成 PNG，或直接截这张卡SCENT PROFILE我的三瓶候选柑橘调 · 浓郁度 3/51Aqua UniversalisMaison Francis Kurkdjian柠檬、佛手柑在里面，是「古龙水型」的骨架2Miss Armaf MagnifiqArmaf佛手柑、麝香在里面，是「古龙水型」的骨架3Ana AbiyedhLattafa佛手柑、麝香在里面，是「古龙水型」的骨架从 1388 瓶中按规则打分选出，不调用大模型下载分享卡片 PNG在本机生成，不上传数据署名 Scento — https://www.scento.com/perfume-database · CC BY 4.0 · 快照 2026-11-01 · 数据经清洗、香族映射与字段裁剪，已修改。购买链接含联盟推广；成交可能产生佣金，不影响你的支付价格。已知局限 持香与扩散为按浓度推断，非实测；不做比价；库容随上游开放数据集更新，可能仍选不到你已经知道的那一瓶这个工具是做什么的 · 数据来源与已知局限 →心仪清单0打开 →在结果页点 ♡ 收藏到这里换一批 →改一题重推换一批只换结果，答案保留；改一题只动那一屏",
+      "cards": 3,
+      "relax": "",
+      "answers": {
+        "family": "citrus",
+        "subfamily": "cologne",
+        "direction": "bright",
+        "emotion": null,
+        "budget": "any",
+        "occasion": null,
+        "intensity": 3,
+        "wanted": [],
+        "unwanted": [],
+        "noSmell": [],
+        "likedNotes": [],
+        "dislikedNotes": [],
+        "likedZh": {},
+        "dislikedZh": {},
+        "characterPreset": null,
+        "characterTags": [],
+        "characterNeg": [],
+        "temperature": null,
+        "sweetness": null,
+        "anchorBrand": null,
+        "anchorPerfume": null,
+        "anchorNotes": [],
+        "season": null,
+        "concentration": null,
+        "longevity": null,
+        "longevityManual": false,
+        "dislikedFamilies": []
+      }
+    }
+  },
+  "summary": {
+    "pass": 70,
+    "fail": 0
+  }
+}
