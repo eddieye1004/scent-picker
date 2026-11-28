@@ -202,6 +202,14 @@ class TNode {
     if (i >= 0) { this.children.splice(i, 1); n.parentNode = null; }
     return n;
   }
+  replaceChild(n, old) {
+    const i = this.children.indexOf(old);
+    if (i < 0) return old;
+    if (typeof n !== 'string') n.parentNode = this;
+    old.parentNode = null;
+    this.children[i] = n;
+    return old;
+  }
   /* replaceWith 与 insertBefore 同理：app.js:1098 `old.replaceWith(art)` 是
      标准 DOM 方法，桩里没有就抛 "old.replaceWith is not a function"。
      它只在 artInner() 的 promise 兑现后触发，所以本地跑常常"过了"，
@@ -317,7 +325,7 @@ globalThis.document = {
   addEventListener: (ev, fn) => { globalThis.document._domReady = fn; },
   querySelector: (sel) => {
     if (sel === '#app') return appRoot;
-    return null;
+    return appRoot.querySelector(sel);
   },
 };
 globalThis.window = { scrollTo() {}, addEventListener() {} };
@@ -380,8 +388,8 @@ const ladder = [];
 
 /** 点「下一步」，等重绘；顺手把落到的屏 id 记进梯子。 */
 async function advance() {
-  const b2 = btnBy(/下一步|看推荐/);
-  if (!b2) throw new Error('当前屏没有前进按钮：' + appRoot.query(0) );
+  const b2 = btnBy(/下一步|跳过本步|看推荐/);
+  if (!b2) throw new Error('当前屏没有前进按钮：' + stepId());
   b2.dispatch('click');
   await new Promise((r) => setTimeout(r, 240));
   ladder.push(stepId());
@@ -1707,6 +1715,45 @@ ok('避雷屏标题是「这些味道里，哪个你一闻就皱眉？」',
     JSON.stringify(appMod.__avoid.picked()));
 }
 
+/* ---------- ①d 明确避雷：某香材 / 整类、别名与未标注边界 ---------- */
+{
+  const tip = appRoot.querySelector('.avoid-tip');
+  ok('避雷页区分「不喜欢某香材」与「不喜欢整类」',
+    !!tip && tip.textContent.includes('不喜欢某香材') && tip.textContent.includes('不喜欢整类')
+    && appRoot.querySelectorAll('.avoid-family').length === appRoot.querySelectorAll('.avoid-card').length,
+    tip ? tip.textContent : '(无提示)');
+  const whole = appRoot.querySelector('.avoid-family');
+  const fam = whole ? whole.getAttribute('data-family') : '';
+  const notesBeforeFamily = appMod.__avoid.picked().dislikedNotes.join(',');
+  if (whole) whole.dispatch('click');
+  const on = appMod.__avoid.picked().dislikedFamilies.includes(fam);
+  if (whole) whole.dispatch('click');
+  ok('整类不要可切换且不写进香材列表',
+    !!fam && on && !appMod.__avoid.picked().dislikedFamilies.includes(fam)
+    && appMod.__avoid.picked().dislikedNotes.join(',') === notesBeforeFamily);
+
+  const taxonomy = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/taxonomy.json'), 'utf8'));
+  const fixtures = [
+    { id: 'rose', notesAll: ['Turkish Rose'], families: { floral: 1 } },
+    { id: 'tuberose', notesAll: ['Tuberose'], families: { floral: 1 } },
+    { id: 'cedar', notesAll: ['Cedarwood'], families: { woody: 1 } },
+    { id: 'unmarked', notesAll: [], families: { woody: .2 } },
+  ];
+  const pref = { family: 'floral', likedNotes: ['rose'], dislikedNotes: ['rose'] };
+  const beforePref = JSON.stringify(pref);
+  const noRose = appMod.__avoid.exclude(fixtures, pref, taxonomy).map((p) => p.id);
+  ok('别名命中明确排除，rose 不误伤 Tuberose，偏好声明保留',
+    noRose.join(',') === 'tuberose,cedar,unmarked' && JSON.stringify(pref) === beforePref,
+    noRose.join(','));
+  const noCedar = appMod.__avoid.exclude(fixtures, { dislikedNotes: ['cedar'] }, taxonomy).map((p) => p.id);
+  ok('同名映射 cedar → Cedarwood 命中', noCedar.join(',') === 'rose,tuberose,unmarked', noCedar.join(','));
+  const noWoody = appMod.__avoid.exclude(fixtures, { dislikedFamilies: ['woody'] }, taxonomy).map((p) => p.id);
+  ok('整类排除只去掉 families 正权重命中项', noWoody.join(',') === 'rose,tuberose', noWoody.join(','));
+  const unmarked = appMod.__avoid.exclude(fixtures, { dislikedNotes: ['rose'] }, taxonomy)
+    .some((p) => p.id === 'unmarked');
+  ok('notesAll 未标注的候选保留，不宣称不含', unmarked);
+}
+
 /* ---------- ①c 「已选方向」锚点（2026-11-24，qoder/avoid-capsule 视觉定版） ----------
    过渡元素而不是过渡页：避雷题按刚选的方向现算，屏顶把那个方向胶囊
    （图标 + 名字）原样带过来。锚点纯展示 —— 守四件事：
@@ -1823,6 +1870,10 @@ ok(`${screenOf('occasion')}是场合（data-step=occasion）`, stepId() === 'occ
     stops.every((x) => x.querySelectorAll('.occ-zh').length === 1
       && x.querySelectorAll('.occ-desc').length === 1
       && x.querySelectorAll('.occ-desc')[0].textContent.length > 0));
+  ok('场合页标明单选，未答时明确跳过本步＝不选场合',
+    /单选/.test(getStepText())
+    && getStepText().includes('跳过本步＝不选场合；不注入默认偏好')
+    && !!btnBy(/跳过本步/));
 
   /* CSS 侧的几何与动效（桩算不了布局，钉在源产物上）：
      行高 64px、五行 320px；轴是 180deg 竖向渐变；
@@ -1875,9 +1926,10 @@ ok(`${screenOf('occasion')}是场合（data-step=occasion）`, stepId() === 'occ
   ok('卡片下不再有重复提示（无译文行、无术语注）',
     appRoot.querySelectorAll('.hour-gloss').length === 0
     && appRoot.querySelectorAll('.term-note').length === 0);
-  ok('「不选也能继续」全屏只出现一次（底栏）',
-    appRoot.textContent.split('不选也能继续').length - 1 === 1,
-    `出现 ${appRoot.textContent.split('不选也能继续').length - 1} 次`);
+  ok('场合已选后底栏切成下一步，不再显示模糊跳过提示',
+    getStepText().includes('已选场合；可返回修改或下一步')
+    && !getStepText().includes('不选也能继续')
+    && !!btnBy(/下一步/));
   ok('sticky 题头已撤（DOM 无 .q-fixed-head）',
     appRoot.querySelectorAll('.q-fixed-head').length === 0,
     `实际 ${appRoot.querySelectorAll('.q-fixed-head').length} 个`);
@@ -1931,9 +1983,15 @@ ok(`${screenOf('season')}是季节（data-step=season）`, stepId() === 'season'
       && x.querySelectorAll('.season-name').length === 1)
     && /\.season-symbol\s*\{[^}]*width:\s*30px;[^}]*height:\s*30px;/s.test(css),
     '缺符号、名称或 30px 符号槽样式');
+  ok('季节页标明单选，四个季节选项都带生活场景短释义',
+    /单选/.test(getStepText())
+    && cells.slice(0, 4).every((x) => {
+      const desc = x.querySelectorAll('.season-desc')[0];
+      return !!desc && desc.textContent.length >= 4;
+    }));
   ok('未选态不显示白雾', !!mist && !mist.classList.contains('is-visible'));
   const seasonText = getStepText();
-  seasonSkipHintPresent = /不选也能继续/.test(seasonText);
+  seasonSkipHintPresent = /跳过本步＝不选季节；不注入默认偏好/.test(seasonText);
   const seasonHead = appMod.__steps.head('season');
   ok('标题与副标只出现一次',
     seasonText.split(seasonHead.title).length === 2
@@ -2137,6 +2195,24 @@ await advance();
 ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId() === 'concentration',
   `实际 ${stepId()}（表长 ${appMod.__steps.cur().length}）`);
 {
+  const masthead = appRoot.querySelector('.masthead h1');
+  ok('窄屏进度标题完整显示第 5 步 / 共 6 步 · 扩散与浓度',
+    !!masthead && masthead.textContent === '第 5 步 / 共 6 步 · 扩散与浓度',
+    masthead ? masthead.textContent : '(无页头)');
+  ok('进度条恰好六段', appRoot.querySelectorAll('.progress i').length === 6,
+    String(appRoot.querySelectorAll('.progress i').length));
+  const order = ['1', '2', '3'].map((n) => {
+    const node = appRoot.querySelector(`[data-conc-order="${n}"]`);
+    return node && node.parentNode ? node.parentNode.children.indexOf(node) : -1;
+  });
+  ok('第 5 步控件顺序是滑杆、浓度类型、底部操作',
+    order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2],
+    order.join(','));
+  ok('未选类型时明确跳过本步＝不选浓度类型，且扩散答案保留',
+    getStepText().includes('跳过本步＝不选浓度类型；扩散答案保留')
+    && !!btnBy(/跳过本步/));
+}
+{
   /* 场景图：整块 aria-hidden，里面没有任何人可点的控件。 */
   const scene = appRoot.querySelector('.conc-scene');
   ok('场景图存在且整块 aria-hidden（波纹只做展示）',
@@ -2324,6 +2400,9 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('浓度类型与留香推断已写入（EDP → 5–8 小时档）',
     after.concentration === 'eau-de-parfum' && Number(after.longevity) === 4,
     `${after.concentration} / ${after.longevity}`);
+  ok('只选扩散未选类型时点跳过本步，扩散答案保留；选类型后底栏切下一步',
+    Number(after.intensity) === 2 && !!btnBy(/下一步/)
+    && getStepText().includes('已选浓度类型；扩散答案会一起保留'));
   ok('切浓度类型后滑杆与读数原地不动（不整屏重绘）',
     slider.value === '2' && read.textContent === '很淡：自己和身边人闻得到',
     `滑杆 ${slider.value} / ${read.textContent}`);
@@ -2453,6 +2532,28 @@ ok('预算屏标题是「你打算花多少钱」', getStepText().includes('你�
 ok('预算屏是四档 + 不限，共 5 枚价签',
   appRoot.querySelectorAll('.price-tab').length === 5,
   `实际 ${appRoot.querySelectorAll('.price-tab').length}`);
+ok('预算四档文案与边界统一',
+  appRoot.querySelectorAll('.price-tab').slice(0, 4).map((x) => x.querySelector('.price-zh').textContent).join('|')
+    === '300 元以下|300–600 元|600–1200 元|1200 元以上'
+  && appMod.__budget.bands().bands.map((b) => [b.lo, b.hi]).join('|') === '0,300|300,600|600,1200|1200,',
+  appRoot.querySelectorAll('.price-tab').slice(0, 4).map((x) => x.querySelector('.price-zh').textContent).join('|'));
+ok('预算档位无障碍名称补出精确边界',
+  appRoot.querySelectorAll('.price-tab').map((x) => x.getAttribute('aria-label')).join('|')
+    === '300 元以下：低于 300 元|300–600 元：300 元及以上，低于 600 元|600–1200 元：600 元及以上，低于 1200 元|1200 元以上：1200 元及以上|不限 / 还不知道：价位未知的香水也会参与',
+  appRoot.querySelectorAll('.price-tab').map((x) => x.getAttribute('aria-label')).join('|'));
+const budgetCss = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
+ok('窄屏隐藏预算提示且价档有按压反馈',
+  budgetCss.includes('#app[data-step="budget"] .actions .hint { display: none; }')
+  && budgetCss.includes('#app[data-step="budget"] .price-tab:active { background: var(--bg-3); }')
+  && budgetCss.includes('#app[data-step="budget"] .price-tab.is-on:active { background: rgba(122, 36, 51, .1); }'));
+ok('预算档号使用罗马数字且不用人民币符号',
+  appRoot.querySelectorAll('.price-coin').map((x) => x.textContent).join('|') === 'I|II|III|IV|—'
+  && !appRoot.querySelector('.money-watermark')?.textContent.includes('¥'),
+  appRoot.querySelectorAll('.price-coin').map((x) => x.textContent).join('|'));
+ok('预算选项同时有常态边框与选中语义',
+  /\.price-tab\s*\{[^}]*border:\s*1px solid var\(--stroke-ui\)/.test(budgetCss)
+  && /\.price-tab\.is-on\s*\{[^}]*border-color:\s*var\(--accent\)/.test(budgetCss)
+  && appRoot.querySelectorAll('.price-tab').every((x) => x.getAttribute('role') === 'radio'));
 ok('价签组是 radiogroup 语义',
   appRoot.querySelectorAll('.price-row')[0]
   && appRoot.querySelectorAll('.price-row')[0].attrs.role === 'radiogroup',
@@ -2529,6 +2630,16 @@ ok('预算屏说明了「价位未知的不参与」', /价位未知/.test(getSt
   ok('章上的字是当前选中档的完整值（600–1200 元）',
     stampsNow.length === 1 && stampsNow[0].getAttribute('data-stamp-value') === tabsNow[1].querySelector('.price-zh').textContent,
     stampsNow.length ? String(stampsNow[0].getAttribute('data-stamp-value')) : '(无章)');
+  ok('中间档签名不带前导大于号',
+    stampsNow.length === 1 && stampsNow[0].querySelector('.budget-stamp-ring')?.textContent === '300–600',
+    stampsNow.length ? String(stampsNow[0].querySelector('.budget-stamp-ring')?.textContent) : '(无章)');
+  ok('签名章由两条不同层级的连笔组成且装饰对读屏隐藏',
+    stampsNow.length === 1
+    && stampsNow[0].querySelectorAll('.budget-signature-ink').length === 1
+    && stampsNow[0].querySelectorAll('.budget-signature-echo').length === 1
+    && [...stampsNow[0].querySelectorAll('.budget-signature-ink,.budget-signature-echo')].every((p) => p.getAttribute('pathLength') === '1')
+    && stampsNow[0].querySelector('.budget-signature-strokes')?.getAttribute('aria-hidden') === 'true',
+    stampsNow.length ? `主笔 ${stampsNow[0].querySelectorAll('.budget-signature-ink').length} / 副笔 ${stampsNow[0].querySelectorAll('.budget-signature-echo').length}` : '(无章)');
 
   /* 换点第 3 枚：章必须搬过去，第 2 枚上不能留章。 */
   const target = tabsNow[3];
@@ -2559,6 +2670,14 @@ ok('预算屏说明了「价位未知的不参与」', /价位未知/.test(getSt
   ok('本段结束后选择复位到进来时的第 2 枚价签（不给下游换输入）',
     tabsNow[1] && tabsNow[1].attrs['aria-checked'] === 'true',
     tabsNow[1] ? String(tabsNow[1].attrs['aria-checked']) : '(取不到价签)');
+  tabsNow[1].dispatch('keydown', { key: 'ArrowRight' });
+  const keyboardStamp = appRoot.querySelectorAll('.budget-stamp')[0];
+  ok('预算键盘右移与点击同结果：章只在当前档',
+    tabsNow[2].attrs['aria-checked'] === 'true'
+    && keyboardStamp && keyboardStamp.parentNode === tabsNow[2]
+    && appRoot.querySelectorAll('.budget-stamp').length === 1,
+    keyboardStamp ? `父档 ${keyboardStamp.parentNode.getAttribute('data-budget')}` : '(无章)');
+  tabsNow[2].dispatch('keydown', { key: 'ArrowLeft' });
 }
 
 /* ---------- ⑧ 末屏「看推荐」+ 已知款入口已撤（v7 第 1 步） ----------
@@ -2741,8 +2860,8 @@ ok('刻度写着方向与档位', /[冷暖清沉亮柔]·[起渐满]/.test(
     stats: { counts: { two: 2 } },
     bandOfId: { two: ['ysl-libre', 'creed-aventus'] },
   });
-  ok('N<3 档主按钮改成「看 2 瓶 + 2 瓶稍超预算的」',
-    b.ctaText('two') === '看 2 瓶 + 2 瓶稍超预算的', b.ctaText('two'));
+  ok('N<3 档主按钮改成「看 2 瓶 + 2 瓶备选」',
+    b.ctaText('two') === '看 2 瓶 + 2 瓶备选', b.ctaText('two'));
   ok('N<3 档价签数是 2（只有 N 瓶的 N）', b.knownCount('two') === 2, String(b.knownCount('two')));
   b.setIndex(prevIdx2);
 
@@ -2767,6 +2886,12 @@ ok('刻度写着方向与档位', /[冷暖清沉亮柔]·[起渐满]/.test(
   ok('「不限」恒不声明放宽（无预算约束）',
     b.relaxInfo([mk(outId)], idx2.anyId || 'any') === null,
     JSON.stringify(b.relaxInfo([mk(outId)], idx2.anyId || 'any')));
+  const unknown = b.relaxInfo([...inIds.map(mk), mk('not-in-price-index')], under.id);
+  ok('缺价只计为价格未知，不确认符合预算也不宣称超出',
+    !!unknown && unknown.inBand === 2 && unknown.over === 0 && unknown.unknown === 1
+    && b.relaxText(unknown).includes('1 瓶价格未知')
+    && !b.relaxText(unknown).includes('1 瓶超出预算'),
+    JSON.stringify(unknown));
 }
 
 const finishBtn = appRoot.querySelectorAll('.btn').find((b) => b.textContent.includes('看推荐'));
@@ -4470,10 +4595,11 @@ console.log(picks[0] ? picks[0].textContent.slice(0, 420) : '(无)');
     noSkipWord.map((x) => x.id).join(',') || '季节屏缺少导航条跳过提示');
   /* 浓度屏与季节屏被排除的唯一依据都是导航条那行提示仍在；
      季节 help 只解释「四季通用」，跳过口径由 navBar 明确承担。 */
-  ok('浓度/季节屏的跳过口径仍由导航条那行承担（源码里有「不选也能继续」）',
-    fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').includes("'不选也能继续'")
+  ok('浓度/季节屏的跳过口径仍由导航条明确承担（不选哪个答案写清）',
+    fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').includes('跳过本步＝不选浓度类型；扩散答案保留')
+    && fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8').includes('跳过本步＝不选季节；不注入默认偏好')
     && seasonSkipHintPresent,
-    'app.js 或季节屏导航条里找不到「不选也能继续」');
+    'app.js 或季节屏导航条里找不到明确跳过文案');
   ok('圆盘的 help 不写「跳过」而写怎么选（它是必答题）',
     !/跳过/.test((S.all.find((x) => x.id === 'family') || {}).help || ''),
     (S.all.find((x) => x.id === 'family') || {}).help);

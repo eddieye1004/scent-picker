@@ -21,7 +21,7 @@
  * 每瓶按 dominant 大类（families 权重 argmax）记账 —— 与结果池
  * strict 判定同一口径，避免"屏上按 A 算、引擎按 B 算"的分叉。
  */
-import { normNote } from './notes.js';
+import { normNote, matchesNote, aliasesOf } from './notes.js';
 import { AVOID_SCENARIOS, OPPOSITE_FAMILY, CONFUSABLE_FAMILY } from './avoid-map.js';
 
 /* 模糊带两侧各自的最低瓶数。取 8：低于它的"高频"在 1388 瓶里
@@ -129,6 +129,52 @@ export function avoidSelection(sel, cardIds) {
   /* 「不要」优先：已进 unwanted 的 id 不再进 noSmell，两列天然互斥。 */
   const noSmell = pick(sel?.noSmell, new Set(unwanted));
   return { unwanted, noSmell };
+}
+
+/**
+ * 明确避雷的候选池过滤。
+ *
+ * 源要求「保留偏好、排除明确命中项」：这里只读 unwanted / dislikedNotes /
+ * dislikedFamilies，不碰 family / subfamily / likedNotes，所以偏好声明原样保留。
+ * 香材命中复用 scoring.js 同一套 matchesNote + aliasesOf：
+ *   - cedar 会命中数据里的 Cedarwood；
+ *   - rose 不会误命中 Tuberose；
+ *   - neroli / orange blossom 的显式别名都能命中。
+ * 只有 notesAll 明确命中才排除；notesAll 缺失或没有命中时保留，
+ * 不把「未标注」翻译成「不含」。整类排除只认 families 里的正权重。
+ */
+export function excludeExplicitAvoid(perfumes, answers, taxonomy) {
+  const list = Array.isArray(perfumes) ? perfumes : [];
+  const disliked = new Set((answers?.dislikedNotes || []).map(normNote));
+  const dislikedFamilies = new Set(
+    (answers?.dislikedFamilies || []).map((id) => String(id || '')).filter(Boolean),
+  );
+  if (!disliked.size && !dislikedFamilies.size) return list;
+
+  const entryOf = new Map();
+  for (const entry of taxonomy?.noteIndex?.entries || []) {
+    entryOf.set(normNote(entry.en), entry);
+    for (const alias of aliasesOf(entry)) entryOf.set(alias, entry);
+  }
+  const entries = [];
+  const seen = new Set();
+  for (const key of disliked) {
+    const entry = entryOf.get(key);
+    if (!entry || seen.has(entry)) continue;
+    seen.add(entry);
+    entries.push(entry);
+  }
+
+  return list.filter((p) => {
+    if (dislikedFamilies.size) {
+      for (const family of dislikedFamilies) {
+        if (Number(p?.families?.[family] || 0) > 0) return false;
+      }
+    }
+    if (!entries.length) return true;
+    const surfaces = Array.isArray(p?.notesAll) ? p.notesAll : [];
+    return !surfaces.some((surface) => entries.some((entry) => matchesNote(entry, surface)));
+  });
 }
 
 /**

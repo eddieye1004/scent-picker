@@ -252,18 +252,32 @@
   border-top-width: 4px;
   padding-top: 8px;
   display: flex;
-  align-items: baseline;
-  gap: 12px;
+  align-items: center;
+  gap: 8px;
 }
 .masthead.is-short .masthead-back {
+  flex: 0 0 auto;
   min-height: 44px;
+  padding: 0 4px;
   border: 0;
   background: transparent;
   color: var(--ink-2);
-  font-size: 14px;
+  font-size: 13px;
   cursor: pointer;
 }
-.masthead.is-short h1 { font-size: 20px; margin: 0; }
+.masthead.is-short h1 {
+  min-width: 0;
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 360px) {
+  .masthead.is-short { gap: 6px; }
+  .masthead.is-short .masthead-back { padding: 0 2px; font-size: 12px; }
+  .masthead.is-short h1 { font-size: 16px; }
+}
 
 /* ---------- B：标本条（进度条下 32px，每答一题累积一枚印记） ---------- */
 .specimen-bar {

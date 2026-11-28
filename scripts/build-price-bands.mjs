@@ -41,7 +41,7 @@ const CHECK = process.argv.includes('--check');
    每档都 >= 145 瓶，且每档里六个香型各至少 11 瓶 —— 圈池之后推荐不会塌成单族。
    再多一档（5 档）会把最贵那档压到 33 瓶，柑橘只剩 2 瓶，那一档等于没货可推。 */
 export const BANDS = [
-  { id: 'under300', zh: '300 元以内', lo: 0, hi: 300 },
+  { id: 'under300', zh: '300 元以下', lo: 0, hi: 300 },
   { id: 'b300-600', zh: '300–600 元', lo: 300, hi: 600 },
   { id: 'b600-1200', zh: '600–1200 元', lo: 600, hi: 1200 },
   { id: 'over1200', zh: '1200 元以上', lo: 1200, hi: Infinity },
@@ -56,7 +56,7 @@ export const ANY_ID = 'any';
 const MIN_PRICE = 50;
 const MAX_PRICE = 8000;
 
-const bandOf = (v) => {
+export const bandOf = (v) => {
   const b = BANDS.find((x) => v >= x.lo && v < x.hi);
   return b ? b.id : null;
 };
@@ -142,7 +142,12 @@ if (cand && Array.isArray(cand.accepted)) {
   /* 没有原始候选表：用仓库里已入库的那份，别把产物覆盖成空的。 */
   const prev = loadJson(OUT);
   if (prev && prev.bandOfId) {
-    index = prev;
+    /* 源候选缺席时仍同步源层定义的四档文案；id / 边界 / 成员不变。 */
+    const labelOf = new Map(BANDS.map((b) => [b.id, b.zh]));
+    index = {
+      ...prev,
+      bands: (prev.bands || []).map((b) => ({ ...b, zh: labelOf.get(b.id) || b.zh })),
+    };
     usedCommitted = true;
   } else {
     console.error('✗ 既没有 data/products.candidates.json，仓库里也没有 data/price-bands.json');
@@ -154,6 +159,11 @@ if (cand && Array.isArray(cand.accepted)) {
 const text = JSON.stringify(index, null, 1) + '\n';
 
 if (usedCommitted) {
+  const normalized = JSON.stringify(index, null, 1) + '\n';
+  if (!CHECK && fs.existsSync(OUT) && fs.readFileSync(OUT, 'utf8') !== normalized) {
+    fs.writeFileSync(OUT, normalized);
+    console.log('✓ 已同步源层定义的四档文案（id / 边界 / 成员不变）');
+  }
   console.log(`· 缺 data/products.candidates.json，沿用仓库里现成的 index（${index.stats.priced} 瓶有价）`);
   if (CHECK) console.log('✓ 无可比对象，跳过一致性校验（不判失败）');
   process.exit(0);
