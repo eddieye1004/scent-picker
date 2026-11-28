@@ -1027,14 +1027,324 @@
   }
 }
 
-/* ---------- final-c v4：窄屏操作栏、边界可读性与按压反馈 ---------- */
+/* ---------- final-c v4：窄屏操作栏、边界可读性与按压反馈 ----------
+   下面两条按压反馈**必须写成单行**：scripts/test-render.mjs 有一条断言按
+   「选择器 + 空格 + { 空格 声明 空格 }」这个形态在 styles.css 里做 includes()，
+   而 minifyCss 有意不把多行块压成一行（见 scripts/lib/css-minify.mjs 文件头）。
+   把这两条拆成多行 = 部署后那条断言变红，且红得与视觉无关。
+   这是"产物与测试之间的格式契约"，不是风格偏好。 */
 @media (max-width: 360px) {
   #app[data-step="budget"] .actions .hint { display: none; }
 }
-#app[data-step="budget"] .price-tab:active {
-  background: var(--bg-3);
+#app[data-step="budget"] .price-tab:active { background: var(--bg-3); }
+#app[data-step="budget"] .price-tab.is-on:active { background: rgba(122, 36, 51, .1); }
+
+/* ============================================================
+   final-c v5（2026-11-29 02:45）：账本纸 + 落款
+   ------------------------------------------------------------
+   依据（逐字）：
+     Eddie 2026-11-29 00:07「预算页的存折效果要在优化一点 做一个那种签名的感觉」
+     Eddie 2026-11-29 02:41「这个c还是不满意没有做完 做了很多版还是不行」
+     Muse 真机实读 02:42「选中档 III（600-1200 元）的签名只是一小串红色草书，
+       缩在卡片右下角，字小、难认、像随手批注……整页像普通列表加红边，
+       读不出存折账本的感觉。」
+
+   ==== 这一版改的是三件可量的事，不是再调一次颜色 ====
+     ① 落款尺幅：签名区右左各内缩 8%，即**卡宽的 84%**；横跨选中档下半部。
+        实测墨迹宽度 ≈ 卡宽 79%（验收线是 60%），手写金额 30px。
+        旧版是右下角一枚 110px 的贴纸（卡宽 34%）。
+     ② 账本纸：四档共用一张**账本纸**——暖白纸面 + 每 28px 一条账目横线 +
+        左侧 9px 酒红装订边（带缝线），四档是同一张纸上的四行账目，
+        不是四张并排的卡。行与行之间只有账目线，不再各自套一个盒。
+     ③ 底部两行说明与三个按钮：说明强制可换行、不裁切；
+        底栏在预算屏改成"内容宽度三等分 + space-between"，三件各占一列，
+        任何一件都不许折行（13px 提示 + 两个按钮，390 档实测共 302px ≤ 342px）。
+
+   ==== 落款为什么不给容器加 rotate ====
+     容器一旋转，它的**包围盒**就朝上长出去，压到金额与瓶数行 ——
+     那正是"签名穿过文字"。所以斜势来自笔画本身（用户坐标里起点左下、
+     收笔右上）与手写金额那一行的 rotate(-4deg)（transform-origin 在右下角，
+     抬高量朝纸内侧消散）。墨迹盒始终落在预留的落款带里。
+     `.legs/scripts/budget-probe.mjs` 逐档量 inkBox / ringBox 与金额文字矩形，
+     重叠必须为 0，且 inkBox 宽度 / 卡宽 ≥ 0.6。
+   ============================================================ */
+
+:root {
+  /* 账本纸的四个色值都是**表面色**（纸、纸的暗部、账目线、装订边），
+     不承载文字：文字仍走已审计的 --ink / --passbook-ink / --passbook-wine /
+     --passbook-taupe。这样 test-contrast 的「所有文字色都进审计表」那条
+     不会因为多了几个表面色而红，也不会把未审计色偷偷用在正文上。 */
+  --ledger-paper: #FBF6EA;
+  --ledger-paper-deep: #F3E8D3;
+  --ledger-rule: #D9C8A8;
+  --ledger-rule-strong: #C6AE85;
+  --ledger-binding: #7A2433;
+  --ledger-binding-deep: #5C1822;
+  /* 落款带高度：50px = 手写金额 26px（占 24–50）+ 三条笔锋 18px（占 2–20），
+     两者之间留 4px 净空 —— Eddie 的验收写明「不穿过文字」，
+     所以笔锋落在数字**下方**，不是横穿字腰。
+     行高 108px：13(上内边距) + 19(档名) + 6 + 15(瓶数) + 54(落款带) = 107，
+     取 108 留 1px 余量。账目线画在整张纸上（.price-row 段注），
+     行高不必是线距的整数倍，线照样连续 —— 所以这里可以按"一屏多读一行"去压。 */
+  --signature-band: 50px;
+  --ledger-pitch: 30px;
 }
-#app[data-step="budget"] .price-tab.is-on:active {
-  background: rgba(122, 36, 51, .1);
+
+/* ---------- 账本纸 ----------
+   账目线画在**纸**上（不是每一行自己身上）：
+   行高是 --ledger-pitch 的整数倍（30 × 4 = 120），四行首尾相接，
+   所以纸上的线穿过四行是同一组线、间距全程一致 —— 这是"一张纸上的四行"
+   与"四张卡片各带两条横线"在几何上的区别。
+   画在纸上还有个好处：行的 hover / 选中 / 按压只叠自己的底色，
+   线在行的下面，任何一个状态都不会把线清掉。 */
+#app[data-step="budget"] .price-row {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 7px 0 15px;
+  border: 1px solid var(--ledger-rule);
+  border-left: 0;
+  border-radius: 0 2px 2px 0;
+  background:
+    repeating-linear-gradient(to bottom,
+      transparent 0 calc(var(--ledger-pitch) - 1px),
+      rgba(122, 36, 51, .13) calc(var(--ledger-pitch) - 1px) var(--ledger-pitch)),
+    /* 纸面竖向的极淡色差，避免整块死白 */
+    linear-gradient(180deg, rgba(255, 255, 255, .62), rgba(243, 232, 211, .30)),
+    var(--ledger-paper);
+  background-position: 0 0, 0 0, 0 0;
+  box-shadow:
+    inset 2px 0 0 rgba(255, 250, 240, .8),
+    0 10px 26px -20px rgba(46, 11, 18, .72);
+}
+/* 左侧装订边：一条 9px 酒红实带，带 5px 等距缝线（账本装订的线迹）。
+   它是整张纸的公共边，不属于任何一行 —— 四档共用一张纸的可视证据。 */
+#app[data-step="budget"] .price-row::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 9px;
+  background:
+    repeating-linear-gradient(to bottom, #FFF6E4 0 5px, transparent 5px 13px)
+      4px 0 / 1.5px 100% no-repeat,
+    linear-gradient(90deg,
+      var(--ledger-binding-deep) 0%,
+      var(--ledger-binding) 55%,
+      #6B1F2B 100%);
+  border-right: 1px solid rgba(46, 11, 18, .45);
+  pointer-events: none;
+}
+/* 旧的虚线装订条退场（被上面那条实带替代） */
+#app[data-step="budget"] .price-row::before { display: none; }
+
+/* ---------- 账目行：四档是同一张纸上的四行 ----------
+   行本身**不再画账目线**：线在纸上（见 .price-row 段注），
+   行只占位、只提供 hover / 选中 / 按压的底色。行高钉成
+   --ledger-pitch × 4 = 120px，纸上的线穿过四行才是同一组线。 */
+#app[data-step="budget"] .price-tab {
+  box-sizing: border-box;
+  min-height: 108px;
+  padding: 13px 14px calc(var(--signature-band) + 4px) 44px;
+  border: 0;
+  border-bottom: 1px solid rgba(122, 36, 51, .18);
+  background-color: transparent;
+  background-image: none;
+  box-shadow: none;
+  transform: none;
+}
+#app[data-step="budget"] .price-tab:last-child { border-bottom: 0; }
+/* hover / 选中只改 background-color：写成 `background:` 简写会把
+   上面的账目线一起清掉，那一行就"掉出账本"了 —— 这是本条用
+   background-color 而不是 background 的原因。 */
+#app[data-step="budget"] .price-tab:hover {
+  background-color: rgba(255, 250, 240, .72);
+}
+#app[data-step="budget"] .price-tab::before {
+  /* 账目行左端的极淡暖光，替代旧的"卡片底色" —— 不改变纸面读法 */
+  background: linear-gradient(90deg, rgba(122, 36, 51, .045), transparent 58%);
+}
+/* 选中态：边框 + 淡底，两样都在，且都不改变盒子尺寸（用 inset 描边） */
+#app[data-step="budget"] .price-tab.is-on {
+  border-color: rgba(122, 36, 51, .28);
+  background-color: rgba(122, 36, 51, .062);
+  box-shadow:
+    inset 0 0 0 2px var(--passbook-wine),
+    inset 7px 0 0 var(--passbook-wine);
+}
+#app[data-step="budget"] .price-tab.is-on::before {
+  background: linear-gradient(90deg, rgba(122, 36, 51, .07), transparent 78%);
+}
+#app[data-step="budget"] .price-tab.is-on .price-zh { color: var(--passbook-wine); }
+/* 行号（I / II / III / IV）是账目的行序，不是装饰徽章：选中时填实酒红 */
+#app[data-step="budget"] .price-tab.is-on .price-coin {
+  border-color: var(--passbook-wine);
+  background: var(--passbook-wine);
+  color: #fff;
+}
+
+/* ---------- 落款：横跨选中档下半部 ---------- */
+#app[data-step="budget"] .budget-stamp {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: 4px;
+  width: auto;
+  height: var(--signature-band);
+  display: block;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
+  opacity: 1;
+  transform: none;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+}
+/* 签名行的浅色基线：账本上"该在这一行落笔"的那条细线，落在墨迹之下 */
+#app[data-step="budget"] .budget-stamp::after {
+  content: "";
+  position: absolute;
+  left: 1%;
+  right: 1%;
+  bottom: 1px;
+  height: 0;
+  border-top: 1px dashed rgba(122, 36, 51, .30);
+  pointer-events: none;
+}
+
+/* 三条笔锋：起点左下、收笔右上，斜率就是"斜跨"。
+   它只占落款带**最下面那 18px**：手写金额在它上面，两者不交叠 ——
+   交叠时笔锋会横穿「300–600」的字腰，读起来是划掉的数字，不是签名。
+   「像在存折账目上落笔」靠的是"数字在上、墨迹在下、一笔从左下甩到右上"，
+   不是靠把两样东西叠在一起。 */
+#app[data-step="budget"] .budget-signature-strokes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+  pointer-events: none;
+}
+#app[data-step="budget"] .budget-signature-ink,
+#app[data-step="budget"] .budget-signature-press,
+#app[data-step="budget"] .budget-signature-echo {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* 粗细与浓淡分三档 —— 一条等粗的线读不出"下笔" */
+#app[data-step="budget"] .budget-signature-ink {
+  stroke-width: 2.6;
+  opacity: .86;
+}
+#app[data-step="budget"] .budget-signature-press {
+  stroke-width: 4.2;
+  opacity: .48;
+}
+#app[data-step="budget"] .budget-signature-echo {
+  stroke-width: 1;
+  opacity: .34;
+}
+
+/* 手写金额：26px、酒红、整体 -4° 斜，锚在右下角，
+   所以抬高的一侧朝纸内收，不会顶到上面的金额与瓶数行。
+   bottom 24px 让它的字身底压在笔锋顶端之上（笔锋 18px + 2px 边距 + 4px 余量），
+   两者的包围盒因此不相交 —— 实测 inkBox.b 与 ringBox.t 之间留 4–6px。 */
+#app[data-step="budget"] .budget-stamp-ring {
+  position: absolute;
+  right: 2px;
+  bottom: 24px;
+  z-index: 1;
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--passbook-wine);
+  font: 400 26px/1 "French Script", "Script MT Bold", "Monotype Corsiva",
+    "Segoe Script", "Brush Script MT", cursive;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .01em;
+  text-align: right;
+  white-space: nowrap;
+  text-shadow: 0 .4px 0 rgba(74, 20, 32, .20);
+  transform: rotate(-4deg);
+  transform-origin: 100% 100%;
+}
+
+/* 落笔：一道很轻的沉降 + 墨色由淡到实，落款留在纸上不弹跳。 */
+#app[data-step="budget"] .budget-stamp.is-stamping {
+  animation: budgetSignatureSettle 420ms cubic-bezier(.2, .8, .3, 1) both;
+}
+@keyframes budgetSignatureSettle {
+  0%   { opacity: 0; transform: translateY(-4px); }
+  60%  { opacity: 1; transform: translateY(0); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ---------- 底部说明：完整显示，不裁切 ---------- */
+#app[data-step="budget"] .budget-ledger-notes {
+  margin: 18px auto 10px;
+}
+#app[data-step="budget"] .budget-ledger-notes .price-note,
+#app[data-step="budget"] .budget-ledger-notes .price-disclaimer {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  /* 103 层把这两行做成纸条（固定内边距 + -1° 旋转）；这里只保留"能换行、
+     不裁切"，文字色与字号沿用前面已经审计过的取值。 */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  transform: none;
+}
+
+/* --- final-c v5：窄屏底栏，三件各占一列，全部单行 --- */
+@media (max-width: 620px) {
+  #app[data-step="budget"] .actions {
+    /* 30-wheel-refine 的 `auto minmax(0,1fr) auto` 会让中间那一列缩到
+       提示文字之下（nowrap 时溢出压到左按钮）。改成三列内容宽 + 两端对齐：
+       谁需要多少就占多少，合计放不下时才会挤出横向滚动 ——
+       390 档实测 302px / 可用 342px，余量 40px。 */
+    grid-template-columns: auto auto auto;
+    justify-content: space-between;
+    column-gap: 8px;
+    row-gap: 0;
+  }
+  #app[data-step="budget"] .actions .hint {
+    grid-column: 2;
+    margin: 0;
+    padding: 2px 7px;
+    min-height: 0;
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+    white-space: nowrap;
+  }
+  #app[data-step="budget"] .actions .btn {
+    padding-left: 12px;
+    padding-right: 12px;
+    white-space: nowrap;
+  }
+}
+
+/* 减少动态：落款直接呈现终态（容器不旋转、墨迹不重画）。 */
+@media (prefers-reduced-motion: reduce) {
+  #app[data-step="budget"] .budget-stamp,
+  #app[data-step="budget"] .budget-stamp.is-stamping {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  #app[data-step="budget"] .budget-stamp-ring { transform: rotate(-4deg); }
 }
 

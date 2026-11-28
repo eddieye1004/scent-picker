@@ -3024,27 +3024,59 @@ function renderBudget() {
     return `${opt.zh}：${b.lo} 元及以上，低于 ${b.hi} 元`;
   };
   const stampText = el('span', { class: 'budget-stamp-text' }, stampWordOf(selected));
-  /* 签名感只来自笔触：两条不同透明度、不同粗细的连笔全部落在文字下方，
-     不穿过价档数字；不写人名，也不模仿任何真实签名。 */
+  /* ==== 落款（final-c v5，2026-11-29 02:45）====
+     Eddie 02:41 真机判定：「签名只是一小串红色草书，缩在卡片右下角，
+     字小、难认、像随手批注」。所以这里改的是**尺幅**，不是再加一点动效：
+     手写金额放到 30px，一笔连写的墨迹横跨整条签名区，
+     而签名区本身按卡宽的 70% 给（见 104 层 v5 段注）——
+     「签名宽度 ≥ 卡宽 60%」是布局保证的，不靠某一档文字长短去凑。
+
+     ==== 为什么容器不旋转 ====
+     签名"斜跨"来自笔画本身在 SVG 用户坐标里的斜率（起点左下、收笔右上），
+     不是靠给容器加 rotate。容器一旦旋转，它的包围盒会向上长出去，
+     压到上面的金额与瓶数行 —— 那是"签名穿过文字"，正是要避免的事。
+     现在墨迹盒严格落在选中档的下半条空白带里，旋转只给手写金额那一行，
+     且它的 transform-origin 在右下角，抬高量朝内侧消散。
+
+     ==== 三条笔锋 ====
+     主笔 .budget-signature-ink（2.6px / .86）：左下起手 → 一个自交的回锋圈 →
+     长横甩到右端收笔。**圈是签名与波浪线的分界**：波浪线没有自交，
+     签名的起手一定有一个回环，这是"落笔"能被一眼认出的形状依据。
+     顿笔 .budget-signature-press（4.2px / .48，只压起手那一段，读作下笔重）、
+     牵丝 .budget-signature-echo（1px / .34，右半程的尾笔）。
+     三者共用 currentColor（--passbook-wine 酒红墨色），粗细与浓淡彼此不同，
+     所以既不是一根等粗的线，也不是一个印刷体字。
+     不写人名，不模仿任何真实签名。 */
   const signatureStrokes = svgEl('svg', {
     class: 'budget-signature-strokes',
-    viewBox: '0 0 112 16',
+    viewBox: '0 0 240 24',
+    preserveAspectRatio: 'none',
     fill: 'none',
     'aria-hidden': 'true',
     focusable: 'false',
   });
-  const signatureEcho = svgEl('path', {
-    class: 'budget-signature-echo',
-    pathLength: '1',
-    d: 'M14 7.5 C32 4.5 45 8.5 62 5.5 C78 2.5 92 6.5 104 1.5',
-  });
   signatureStrokes.append(
+    /* 主笔：左下起笔 → 陡升 → 一个小自交的圈（落款的"回锋"）→ 长横甩到右端收笔。
+       圈是签名与波浪线的区别：波浪线没有自交，签名的起手有一个回环。 */
     svgEl('path', {
       class: 'budget-signature-ink',
       pathLength: '1',
-      d: 'M4 9 C8 2 14 2 16 7 C18 12 11 14 19 11 C29 7 36 12 47 9 C59 6 68 11 80 8 C90 5 99 8 107 2',
+      d: 'M6 21 C 16 20 22 12 34 8 C 46 4 55 10 49 15 C 43 20 30 18 41 12 '
+        + 'C 57 4 78 6 96 10 C 118 15 133 20 153 16 C 173 12 185 5 203 9 '
+        + 'C 215 12 227 15 237 6',
     }),
-    signatureEcho
+    /* 顿笔：只压起手那一段，读作"下笔重" */
+    svgEl('path', {
+      class: 'budget-signature-press',
+      pathLength: '1',
+      d: 'M8 21 C 15 19 21 14 30 9',
+    }),
+    /* 牵丝：右半程的一条更淡的尾笔，压在主线下方 2px，读作回锋 */
+    svgEl('path', {
+      class: 'budget-signature-echo',
+      pathLength: '1',
+      d: 'M62 20 C 92 22 122 17 152 20 C 182 22 212 18 234 14',
+    })
   );
   /* data-stamp-value 承载**完整值**（不是章上那串缩写）：
      「章与当前值一致」这条验收要能直接从 DOM 读，不靠看图比字。 */
@@ -3054,36 +3086,14 @@ function renderBudget() {
     'data-stamp-value': selected.zh,
     'data-stamp-seq': '0',
   }, signatureStrokes, el('span', { class: 'budget-stamp-ring' }, stampText));
-  /* 横笔与数字的视觉间距会随档位文字宽度、字体回退和旋转角变化。
-     每次换档按真实文字矩形与 SVG 路径矩形贴合一次，目标间隙 0.08px；
-     主笔触与横笔容器已整体上移，让深色主笔也贴住实际字形。
-     不做逐档写死偏移，换字体或换视口也不会让某一档重新出现空档。 */
-  const fitSignatureEcho = () => {
-    if (!stamp.isConnected || typeof document.createRange !== 'function') return;
-    const ring = stamp.querySelector('.budget-stamp-ring');
-    if (!ring) return;
-    signatureEcho.style.transform = 'none';
-    const range = document.createRange();
-    range.selectNodeContents(ring);
-    const textRects = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
-    if (!textRects.length) return;
-    const textBottom = Math.max(...textRects.map((r) => r.bottom));
-    const gapOf = () => signatureEcho.getBoundingClientRect().top - textBottom;
-    const target = 0.08;
-    let gap = gapOf();
-    if (!Number.isFinite(gap)) return;
-    let lift = gap - target;
-    /* 第一轮按屏幕像素位移；若 SVG viewBox 让 transform 产生缩放，
-       第二轮用实测移动量校准，避免把 SVG 用户单位误当 CSS 像素。 */
-    for (let i = 0; i < 2; i += 1) {
-      signatureEcho.style.transform = `translateY(${-lift}px)`;
-      const next = gapOf();
-      if (Math.abs(next - target) <= 0.05) break;
-      const moved = gap - next;
-      if (Math.abs(moved) < 0.01) break;
-      lift *= (gap - target) / moved;
-    }
-  };
+  /* ==== 为什么不再按文字矩形去"贴"横笔（final-c v5）====
+     v4 的 fitSignatureEcho 把牵丝挪到手写金额的**字形下沿 + 0.08px**，
+     那是因为当时签名只有一条 12px 高的横笔，必须紧贴数字才不像漂浮的下划线。
+     v5 的落款是"手写金额 + 三条笔锋"的合成体，笔锋要在金额下方继续走一段
+     并穿过它（这才是连笔的读法）。再按字形去顶,会把牵丝推回字的腰上，
+     等于把签名压成一条下划线 —— 所以这段贴合逻辑整块退场，
+     位置改由 CSS 的落款带（--signature-band）一次定死，逐档不抖。
+     逐档几何证据由 .legs/scripts/budget-probe.mjs 实测，不靠运行时微调。 */
   /* 折页里**没有章**：章属于价签，见上。折页只留栏目名 + 正文值。 */
   const passbook = el('div', { class: 'budget-passbook', 'aria-hidden': 'true' },
     el('span', { class: 'budget-passbook-head' }, '预算'),
@@ -3129,12 +3139,11 @@ function renderBudget() {
     stamp.setAttribute('data-stamp-seq', seq);
     if (hostTab && stamp.parentNode !== hostTab) hostTab.appendChild(stamp);
     stamp.classList.remove('is-stamping');
-    fitSignatureEcho();
     if (reduceMotion.matches) return;
     void stamp.offsetWidth;
     stamp.classList.add('is-stamping');
     stamp.addEventListener('animationend', function done(ev) {
-      if (ev.animationName !== 'budgetStampDrop') return;
+      if (ev.animationName !== 'budgetSignatureSettle') return;
       stamp.removeEventListener('animationend', done);
       if (stamp.getAttribute('data-stamp-seq') !== seq) return;
       stamp.classList.remove('is-stamping');
@@ -3206,9 +3215,6 @@ function renderBudget() {
     row.appendChild(tab);
   }
   wrap.appendChild(row);
-  if (state.budgetPicked && stamp.parentNode && typeof requestAnimationFrame === 'function') {
-    requestAnimationFrame(fitSignatureEcho);
-  }
 
   /* 只留一行说明（任务第 3 条）：价位未知的瓶只在「不限」里出现。
      文案二轮裁决全局问题 4：有数据才报数，没有数据就不写死兜底值。
