@@ -3,18 +3,19 @@
    最后加载：覆盖 95 层里被腿8 废弃的胶囊/钴蓝规则。
    ============================================================ */
 
-/* ---------- 圆盘文字：中圈只留胶囊，外圈只留主题弧字 ---------- */
+/* ---------- 圆盘文字：中圈只留胶囊，外圈只留逐字正立弧字 ----------
+   2026-11-29 晚：textPath 侧边字横躺，Eddie“要竖着的字”——
+   每字一个 .fam-arc-char，正立不旋转，字心用极坐标落在扇区中线弧上；
+   字号仍 16px（与原弧字同重），字距改由 JS 逐字定位，不再用 letter-spacing。 */
 .wheel { --wheel-text: var(--ink); }
-.wheel .fam-arc-text {
+.wheel .fam-arc-char {
   font-size: 16px;
   font-weight: 600;
-  /* 加大字号、适度收字距：保留可辨弧度，但不再把三字串拆成三块。 */
-  letter-spacing: .75em;
   fill: var(--wheel-text);
   pointer-events: none;
   transition: opacity 160ms var(--ease-out);
 }
-.wheel.is-open .fam-arc-text { opacity: 0; }
+.wheel.is-open .fam-arc-char { opacity: 0; }
 
 /* ---------- 弧段：族色浅底 17%，选中加深到 60%（不用钴蓝灌满） ----------
    选择器必须带 #app[data-step="family"]：95 层的钴蓝 gArcOn 就是这个特异性，

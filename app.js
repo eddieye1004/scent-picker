@@ -1123,9 +1123,6 @@ function familyEmblem(fam) {
   return box;
 }
 
-/* 圆盘弧文字轨道的全局唯一 id（重建不重复） */
-let wheelArcSeq = 0;
-
 function buildWheel(cfg) {
   /* backHost：返回胶囊的挂载点。2026-11-24 裁决 A 之后它不在 .wheel 里了
      （那枚胶囊压住了 −120° 的中圈标签），由调用方给一个页顶流的容器把它接走。
@@ -1538,34 +1535,34 @@ function buildWheel(cfg) {
     g.appendChild(svgEl('path', {
       class: 'sector-shape', d: annulusPath(WHEEL.r1o, WHEEL.r1i, a0, a1),
     }));
-    /* 外圈只保留一层弧字。HTML 按钮仍是命中与键盘焦点层，但不再画胶囊框；
-       文字沿扇区中线排布，方向随所在半盘翻转，避免下半盘倒字。 */
+    /* 六族一律竖字沿弧：每个字正立不旋转，字心落在扇区中线弧上。
+       GPT 评审 2026-11-29：textPath 把字形朝向绑到切线，侧边字横躺；
+       Eddie 13:42：“按弧度排你的字又横过去了，我要竖着的字”。
+       每字一个 <text>，用极坐标逐字定位：左右两侧从上往下读，
+       正上/正下从左往右读。字号 16px（与原弧字同重，不取 GPT 的 11px，
+       弧线几何与字号无关，11px 会让盘面标签失重）。 */
     const rText = (WHEEL.r1i + WHEEL.r1o) / 2;
     const familyMid = famStart + (i + 0.5) * famStep;
-    const familyMidNormalized = ((familyMid + 180) % 360 + 360) % 360 - 180;
-    const familyMidRad = familyMid * Math.PI / 180;
-    const upright = familyMidNormalized <= 0;
-    /* 六族一律真弧字：文字沿扇区中线弧线排布，方向随所在半盘翻转，
-       避免下半盘倒字。侧边四族不再用正字竖排（2026-11-29 Eddie 真机：
-       竖排字不跟弧，看着像贴上去的方块）。 */
-    const [tx0, ty0] = polar(rText, upright ? a0 : a1);
-    const [tx1, ty1] = polar(rText, upright ? a1 : a0);
-    const arcTextId = 'wheel-arc-' + (++wheelArcSeq);
-    g.appendChild(svgEl('path', {
-      id: arcTextId, class: 'fam-arc-guide',
-      d: 'M ' + tx0.toFixed(2) + ' ' + ty0.toFixed(2)
-        + ' A ' + rText + ' ' + rText + ' 0 0 ' + (upright ? '1' : '0')
-        + ' ' + tx1.toFixed(2) + ' ' + ty1.toFixed(2),
-      fill: 'none', stroke: 'none',
-    }));
-    const labelText = svgEl('text', {
-      class: 'fam-arc-text',
-      'text-anchor': 'middle',
+    const theta = familyMid * Math.PI / 180;
+    const fSize = 16, fStep = fSize + 2.5;
+    const dAng = 2 * Math.asin(fStep / (2 * rText));
+    const cc = Math.cos(theta), ss = Math.sin(theta);
+    const dir = Math.abs(cc) > 1e-6 ? Math.sign(cc) : -Math.sign(ss);
+    const chars = [...f.zh];
+    chars.forEach((ch, k) => {
+      const a = theta + dir * (k - (chars.length - 1) / 2) * dAng;
+      const t = svgEl('text', {
+        class: 'fam-arc-char',
+        x: (WHEEL.cx + rText * Math.cos(a)).toFixed(2),
+        y: (WHEEL.cy + rText * Math.sin(a)).toFixed(2),
+        'font-size': String(fSize),
+        'text-anchor': 'middle',
+        'dominant-baseline': 'central',
+        'aria-hidden': 'true',
+      });
+      t.textContent = ch;
+      g.appendChild(t);
     });
-    const tp = svgEl('textPath', { href: '#' + arcTextId, startOffset: '50%' });
-    tp.textContent = f.zh;
-    labelText.appendChild(tp);
-    g.appendChild(labelText);
     svg.appendChild(g);
     outerG.push(g);
   });
@@ -4248,11 +4245,10 @@ const FAM_LIQUID = {
   fresh: '#7fb8a6',
   gourmand: '#c08a5a',
 };
-const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M150 0 C149 25 150 49 140 70 C133 85 118 93 114 105 C121 110 131 124 137 128 C141 129 144 124 146 119 C152 104 150 91 154 78 C165 50 164 28 168 0 C162 0 156 0 150 0 Z" />
-<path class="conc-hand-skin" d="M117 100 C110 110 102 124 94 136 C92 139 93 141 95 141 C97 141 98 139 99 137 C107 127 115 114 123 104 C121 102 119 101 117 100 Z" />
-<path class="conc-hand-skin" d="M124 107 C117 119 111 135 106 147 C104 150 106 152 108 152 C110 152 111 149 112 147 C118 135 123 122 130 111 C128 109 126 108 124 107 Z" />
-<path class="conc-hand-skin" d="M131 115 C128 126 125 139 119 151 C117 154 117 158 120 158 C122 158 124 154 125 151 C131 140 135 129 137 119 C135 117 133 116 131 115 Z" />
-<path class="conc-hand-skin" d="M139 119 C137 132 137 145 130 154 C124 161 114 166 106 170 C103 172 102 175 105 175 C110 175 127 165 134 158 C144 148 144 132 146 119 C144 117 141 117 139 119 Z" />`;
+/* GPT 评审 2026-11-29：五条闭合墨线各画掌指，指根相交处画成接缝，
+   不能靠缩窄手腕修好。改成一条外轮廓：三道指缝靠轮廓回折形成，
+   食指指腹 (95.8,142) 真落在喷头顶部，其余指尖让开喷嘴。 */
+const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M150 0 C149 24 150 49 141 70 C136 82 126 90 119 96 C110 104 101 122 94 137 C92.6 139.8 93.2 142 95.8 142 C97.4 142 98.3 140.5 99.4 138.8 C106 130 112 120 118 113 C114 121 108 130 104.4 138.7 C103.3 141.1 104.6 143 106.7 143 C108.5 143 109.4 141.4 110.4 139.5 C115 131 121 122 126 116 C123 123 118 130 114.7 136 C113.5 138.3 114.5 140 116.7 140 C118.5 140 119.8 138.1 121 136.2 C126 128 131 121 134 117 C133 124 128 128 125.3 133 C124 135.2 124.8 138 127 138 C129 138 130.8 136.2 132.3 134.3 C139 129 145 124 148 116 C152 104 151 91 158 70 C167 49 166 24 167 0 Z" />`;
 function renderConcentration() {
   const wrap = el('div', { class: 'fade-in' });
   const head = stepHead('concentration');
@@ -4286,47 +4282,66 @@ function renderConcentration() {
   const sceneSvg = svgEl('svg', { class: 'conc-scene-svg', viewBox: '0 0 280 280', focusable: 'false', 'aria-hidden': 'true' });
   /* 瓶：瓶身 + 液体（下 2/3）+ 标签（空白，图标由 paintBottleIcon 填入）
      + 瓶颈 + 喷头 + 朝右的喷嘴。 */
-  /* 渐变定义：液体（上浅下深）、雾锥（喷嘴浓→纸条淡）、湿痕（中心深→边缘淡）。 */
+  /* 渐变定义：雾锥（喷嘴浓→纸条淡）、湿痕（中心深→边缘淡）。
+     GPT 评审 2026-11-29：液体改纯色（取消上下渐变，liquidGrad 删除）；
+     雾锥改暖灰三档；湿痕改 userSpaceOnUse 定点径向渐变、纸色洇渍。 */
   const defs = svgEl('defs', {});
-  const liquidGrad = svgEl('linearGradient', { id: 'conc-liquid-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
-  liquidGrad.append(
-    svgEl('stop', { class: 'conc-liquid-stop-top', offset: '0' }),
-    svgEl('stop', { class: 'conc-liquid-stop-bot', offset: '1' }),
-  );
-  const mistGrad = svgEl('linearGradient', { id: 'conc-mist-grad', x1: '116', y1: '150', x2: '174', y2: '172', gradientUnits: 'userSpaceOnUse' });
+  const mistGrad = svgEl('linearGradient', { id: 'conc-mist-grad', x1: '115', y1: '152', x2: '180', y2: '172', gradientUnits: 'userSpaceOnUse' });
   mistGrad.append(
     svgEl('stop', { class: 'conc-mist-stop-0', offset: '0' }),
-    svgEl('stop', { class: 'conc-mist-stop-1', offset: '1' }),
+    svgEl('stop', { class: 'conc-mist-stop-1', offset: '0.65' }),
+    svgEl('stop', { class: 'conc-mist-stop-2', offset: '1' }),
   );
-  const wetGrad = svgEl('radialGradient', { id: 'conc-wet-grad', cx: '0.5', cy: '0.5', r: '0.5' });
+  const wetGrad = svgEl('radialGradient', { id: 'conc-wet-grad', gradientUnits: 'userSpaceOnUse', cx: '181', cy: '172', r: '16' });
   wetGrad.append(
     svgEl('stop', { class: 'conc-wet-stop-0', offset: '0' }),
-    svgEl('stop', { class: 'conc-wet-stop-1', offset: '0.65' }),
-    svgEl('stop', { class: 'conc-wet-stop-2', offset: '1' }),
+    svgEl('stop', { class: 'conc-wet-stop-1', offset: '0.38' }),
+    svgEl('stop', { class: 'conc-wet-stop-2', offset: '0.75' }),
+    svgEl('stop', { class: 'conc-wet-stop-3', offset: '1' }),
   );
   const mistBlur = svgEl('filter', { id: 'conc-mist-blur', x: '-30%', y: '-30%', width: '160%', height: '160%' });
-  mistBlur.append(svgEl('feGaussianBlur', { stdDeviation: '3.5' }));
-  defs.append(liquidGrad, mistGrad, wetGrad, mistBlur);
-  /* 瓶：肩线收窄的瓶身 + 渐变液体（带弯月液面）+ 玻璃高光 + 深色喷头 + 标签。 */
+  mistBlur.append(svgEl('feGaussianBlur', { stdDeviation: '1.2' }));
+  defs.append(mistGrad, wetGrad, mistBlur);
+  const stripClip = svgEl('clipPath', { id: 'conc-strip-clip' });
+  stripClip.append(svgEl('rect', { x: '178', y: '148', width: '36', height: '92', rx: '4' }));
+  defs.append(stripClip);
+  /* 瓶：肩线收窄的瓶身 + 纯色液体（带液面线）+ 两道玻璃高光
+     + 标签（16×16 图标居中）+ 瓶颈套环 + 深色喷头组（同组下压）。 */
   const bottleG = svgEl('g', { class: 'conc-bottle' });
-  bottleG.append(
-    svgEl('path', { class: 'conc-bottle-glass', d: 'M60 240 L60 198 C60 186 66 178 76 175 L98 175 C108 178 114 186 114 198 L114 240 Z' }),
-    svgEl('path', { class: 'conc-bottle-liquid', d: 'M62 240 L62 203 Q87 206 112 203 L112 240 Z' }),
-    svgEl('rect', { class: 'conc-bottle-highlight', x: '64', y: '182', width: '5', height: '52', rx: '2.5' }),
-    svgEl('rect', { class: 'conc-bottle-label', x: '70', y: '206', width: '34', height: '30', rx: '2' }),
-    svgEl('g', { class: 'conc-bottle-label-icon' }),
-    svgEl('rect', { class: 'conc-bottle-neck', x: '80', y: '160', width: '14', height: '16' }),
+  const sprayerG = svgEl('g', { class: 'conc-sprayer-group' });
+  sprayerG.append(
     svgEl('rect', { class: 'conc-bottle-sprayer', x: '74', y: '142', width: '26', height: '18', rx: '2' }),
-    svgEl('rect', { class: 'conc-bottle-sprayer-hi', x: '76', y: '143.5', width: '22', height: '1.5', rx: '0.75' }),
-    svgEl('rect', { class: 'conc-bottle-cap', x: '100', y: '148', width: '15', height: '6', rx: '2' }),
+    svgEl('path', { class: 'conc-bottle-sprayer-hi', d: 'M77 144 H97' }),
+    svgEl('rect', { class: 'conc-bottle-cap', x: '99', y: '148', width: '16', height: '5', rx: '1' }),
+    svgEl('circle', { class: 'conc-bottle-nozzle-hole', cx: '114.5', cy: '150.5', r: '0.55' }),
   );
-  /* 试香片：微倾的米白纸片 + 湿痕（喷雾落点）+ 两条上升香气。 */
-  const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(4 196 240)' });
+  bottleG.append(
+    svgEl('path', { class: 'conc-bottle-glass', d: 'M60 234 V199 C60 187 67 181 78 177 Q81 176 81 172 H93 Q93 176 96 177 C107 181 114 187 114 199 V234 Q114 240 108 240 H66 Q60 240 60 234 Z' }),
+    svgEl('path', { class: 'conc-bottle-shoulder', d: 'M63.5 196 C64 187 71 184 79 181' }),
+    svgEl('path', { class: 'conc-bottle-base', d: 'M64 234 Q65 237 69 237 H105 Q109 237 110 234' }),
+    svgEl('path', { class: 'conc-bottle-liquid', d: 'M64 202 Q87 205 110 202 V231 Q110 234 107 234 H67 Q64 234 64 231 Z' }),
+    svgEl('path', { class: 'conc-bottle-surface', d: 'M64 202 Q87 205 110 202' }),
+    svgEl('path', { class: 'conc-bottle-highlight', d: 'M65.5 205 V226' }),
+    svgEl('path', { class: 'conc-bottle-highlight-2', d: 'M109 211 V226' }),
+    svgEl('rect', { class: 'conc-bottle-label', x: '70', y: '209', width: '34', height: '20', rx: '0.8' }),
+    svgEl('g', { class: 'conc-bottle-label-icon' }),
+    svgEl('rect', { class: 'conc-bottle-neck', x: '80', y: '160', width: '14', height: '13', rx: '1' }),
+    svgEl('path', { class: 'conc-bottle-collar', d: 'M80 169 H94' }),
+    sprayerG,
+  );
+  /* 试香片：米白纸面 + 湿痕（喷雾落点，被纸边截住）+ 一条上升香气。
+     GPT 评审 2026-11-29：湿痕中心比雾束低二十多单位、整圈彩边勾成贴纸；
+     两条香气像烟柱。纸片/湿痕/裁切同进 rotate(4 196 194) 组，湿痕去描边、
+     改纸色洇渍；香气只剩一条细线，触纸后 260ms 才淡入。 */
+  const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(4 196 194)' });
+  const wetClipG = svgEl('g', { 'clip-path': 'url(#conc-strip-clip)' });
+  wetClipG.append(
+    svgEl('path', { class: 'conc-strip-wet', d: 'M176 168 C180 165 183 166 186 167 C190 166 195 169 195 172 C198 174 195 177 192 178 C189 181 185 178 182 179 C178 178 177 176 175 174 C174 172 175 170 176 168 Z' }),
+  );
   stripG.append(
     svgEl('rect', { class: 'conc-strip-paper', x: '178', y: '148', width: '36', height: '92', rx: '4' }),
-    svgEl('path', { class: 'conc-strip-wet', d: 'M196 182 C201 181 206 184 208 189 C210 194 209 200 206 205 C203 210 198 213 193 211 C188 209 184 205 183 199 C182 193 184 187 188 184 C190 182 193 182 196 182 Z' }),
-    svgEl('path', { class: 'conc-wisp', d: 'M188 168 C 186 152 190 140 187 128' }),
-    svgEl('path', { class: 'conc-wisp', d: 'M202 166 C 205 150 201 138 204 124' }),
+    wetClipG,
+    svgEl('path', { class: 'conc-wisp', d: 'M188 163 C192 158 185 154 189 149 C191 146 194 144 193 140' }),
   );
   /* 手：纤细修长的艺术手（见 CONC_HAND_SVG），从顶部垂下按压喷头。
      喷雾：从喷嘴向纸条的扇形细雾，粒数随档位由 CSS 显隐。 */
@@ -4335,27 +4350,36 @@ function renderConcentration() {
   const handG = svgEl('g', { class: 'conc-hand' });
   handG.innerHTML = CONC_HAND_SVG;
   const sprayG = svgEl('g', { class: 'conc-spray' });
-  /* 柔雾：从喷嘴张开的软雾锥（渐变 + 模糊）是喷雾主体；再加 12 粒极细雾滴
-     做雾化质感，仍走 --dx/--dy/--fd 飞行。 */
+  /* 柔雾：从出雾孔张开的软雾锥，右缘贴到纸边（x180），是喷雾主体；
+     再加 16 粒极细雾滴做雾化质感。GPT 评审 2026-11-29：旧锥止于 x172
+     够不着纸、雾粒只到 y171 与锥方向不一致、.75 起点配 σ=3.5 糊成一团。
+     雾锥改暖灰三档 + σ=1.2；雾滴 16 粒、半径循环 .36/.46/.58/.72；
+     出雾孔 S=(115,152)，落点 E 写进圆心，--dx/--dy = S−E。 */
   sprayG.appendChild(svgEl('path', {
-    class: 'conc-spray-mist', d: 'M116 148 L172 156 L172 188 L116 154 Z',
+    class: 'conc-spray-mist', d: 'M115 151 Q143 153 180 166 L180 177 Q146 161 115 153 Z',
   }));
-  const sprayDots = [
-    [124, 150, 1.1], [132, 149, 0.9], [140, 151, 1.2], [148, 153, 1.0],
-    [156, 156, 1.3], [164, 160, 1.1], [170, 164, 1.2], [128, 157, 1.0],
-    [138, 159, 1.1], [148, 162, 0.9], [158, 166, 1.2], [168, 171, 1.0],
-  ];
-  /* 喷雾飞行：每滴记下它相对喷嘴（116,150）的位移 --dx/--dy 与起飞延迟 --fd。
-     喷嘴近的先飞、远的后到，0.45s 内一串雾滴依次落到纸条上。 */
-  const SPRAY_NOZZLE = [116, 150];
-  sprayDots.forEach(([cx, cy, r], i) => {
-    const dx = SPRAY_NOZZLE[0] - cx;
-    const dy = SPRAY_NOZZLE[1] - cy;
-    const fd = Math.round((Math.hypot(dx, dy) / 60) * 180);
+  const SPRAY_ORIGIN = [115, 152];
+  const sprayDots = [];
+  const dropOffsets = [0, -2, 1.5, -0.8, 2.2, -1.5];
+  for (let i = 0; i < 12; i += 1) {
+    const ex = 124 + 3.8 * i;
+    const ey = 152 + 0.30 * (ex - 115) + dropOffsets[i % 6];
+    sprayDots.push([ex, ey]);
+  }
+  sprayDots.push([180, 167], [180, 170], [180, 173], [180, 176]);
+  const dropRadii = [0.36, 0.46, 0.58, 0.72];
+  /* 喷雾飞行：每滴记下它相对出雾孔的位移 --dx/--dy、飞行时长 --dur
+     （60 + 2.2×距离，远的飞得久）与起飞延迟 --del（22 + 7×(i%4)）。
+     圆心写在落点 E，关键帧从 translate(S−E) 回到 0，即从孔出发。 */
+  sprayDots.forEach(([cx, cy], i) => {
+    const dx = SPRAY_ORIGIN[0] - cx;
+    const dy = SPRAY_ORIGIN[1] - cy;
+    const dur = Math.round(60 + 2.2 * Math.hypot(cx - SPRAY_ORIGIN[0], cy - SPRAY_ORIGIN[1]));
+    const del = 22 + 7 * (i % 4);
     sprayG.appendChild(svgEl('circle', {
-      class: 'conc-spray-drop', cx: String(cx), cy: String(cy), r: String(r),
+      class: 'conc-spray-drop', cx: cx.toFixed(1), cy: cy.toFixed(1), r: String(dropRadii[i % 4]),
       'data-drop': String(i + 1),
-      style: `--dx:${dx}px; --dy:${dy}px; --fd:${fd}ms`,
+      style: `--dx:${dx.toFixed(1)}px; --dy:${dy.toFixed(1)}px; --dur:${dur}ms; --del:${del}ms`,
     }));
   });
   sceneSvg.append(defs, bottleG, stripG, handG, sprayG);
@@ -4400,7 +4424,7 @@ function renderConcentration() {
     const ready = ART_READY.get(path);
     const place = (inner) => {
       if (!inner) { iconG.innerHTML = ''; return; }
-      iconG.innerHTML = '<svg x="74" y="207" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'
+      iconG.innerHTML = '<svg x="79" y="211" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">'
         + artNs(inner, 'conc-label') + '</svg>';
     };
     if (ready) place(ready);

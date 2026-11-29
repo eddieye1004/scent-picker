@@ -3,10 +3,14 @@
    只覆盖这两腿的表现层；问卷流程、打分与既有测试锚点不变。
    2026-11-29：侧边四族改回真弧字（textPath），竖排正字已删——
    Eddie 真机：竖排字不跟弧，看着像贴上去的方块。
+   2026-11-29 晚：textPath 侧边字横躺，Eddie“要竖着的字”——
+   改逐字正立定位（.fam-arc-char，规则在 96-leg8.css）；
+   浓度场景按 GPT 评审全改：单轮廓手、结构瓶、贴纸边雾锥、
+   纸色湿痕、单线香气。
    ============================================================ */
 
-/* ---------- 腿 B：六族一律真弧字（textPath 沿扇区中线） ---------- */
-/* （竖排正字规则已删：.fam-arc-text.is-side 不再隐藏，.fam-arc-upright-char 不再生成。） */
+/* ---------- 腿 B：六族一律竖字沿弧（逐字正立定位） ---------- */
+/* （textPath 已删：字形朝向绑切线，侧边字横躺；竖排正字规则已删。） */
 
 /* 24 格只在有效小类态挂载；与中圈共用 chooseSub，不新增问卷步骤。
    网格本身是一个键盘焦点，方向键移动 activedescendant，Enter/空格确认。 */
@@ -68,16 +72,39 @@
 .conc-bottle-glass {
   fill: rgba(255, 255, 255, .92);
   stroke: var(--ink-2, #3d3d3d);
-  stroke-width: 1.4;
+  stroke-width: 1.05;
 }
-.conc-bottle-liquid { fill: url(#conc-liquid-grad); }
-/* 液体渐变：上浅下深，颜色仍走 --conc-liquid（按香型变）。 */
-.conc-liquid-stop-top { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .5; }
-.conc-liquid-stop-bot { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .95; }
+/* 肩内折光与底厚线：给玻璃补厚度与肩颈层次。 */
+.conc-bottle-shoulder {
+  fill: none;
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .55;
+  opacity: .36;
+}
+.conc-bottle-base {
+  fill: none;
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .6;
+  opacity: .45;
+}
+/* 液体：香型纯色、透明度 .50，不再用上下渐变（GPT 评审）。 */
+.conc-bottle-liquid { fill: var(--conc-liquid, #e8a0b4); opacity: .5; }
+/* 液面线：同色细线，透明度 .75。 */
+.conc-bottle-surface {
+  fill: none;
+  stroke: var(--conc-liquid, #e8a0b4);
+  stroke-width: .55;
+  opacity: .75;
+}
 .conc-bottle-neck {
   fill: rgba(255, 255, 255, .92);
   stroke: var(--ink-2, #3d3d3d);
-  stroke-width: 1.2;
+  stroke-width: .7;
+}
+.conc-bottle-collar {
+  fill: none;
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .5;
 }
 /* 喷头是深色金属件（手指按压处），与白瓶身拉开层次。 */
 .conc-bottle-sprayer {
@@ -85,15 +112,40 @@
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: 1.2;
 }
-.conc-bottle-sprayer-hi { fill: #fff; opacity: .4; }
-/* 玻璃高光：左侧一道竖向亮条，给瓶身玻璃感。 */
-.conc-bottle-highlight { fill: #fff; opacity: .55; }
+.conc-bottle-sprayer-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .65;
+  opacity: .4;
+}
+.conc-bottle-nozzle-hole { fill: #fff; opacity: .85; }
+/* 喷头组：按压时与手、雾束同组下移 1.25 单位，瓶颈不动。 */
+.conc-sprayer-group { transition: transform 160ms var(--ease-out, ease); }
+/* 玻璃高光：两道竖向细亮线，给瓶身玻璃感（原 5×52 白条已删）。 */
+.conc-bottle-highlight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  opacity: .66;
+}
+.conc-bottle-highlight-2 {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .55;
+  stroke-linecap: round;
+  opacity: .42;
+}
 .conc-bottle-cap {
   fill: var(--ink-2, #3d3d3d);
   opacity: .85;
 }
-/* 标签区：空白底，图标由 JS 按所选香型（小类优先、否则大类）填入。 */
-.conc-bottle-label { fill: rgba(255, 255, 255, .96); }
+/* 标签区：空白底 + 细墨线边，图标由 JS 按所选香型（小类优先、否则大类）填入。 */
+.conc-bottle-label {
+  fill: rgba(255, 255, 255, .96);
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .55;
+}
 .conc-bottle-label-icon { pointer-events: none; }
 /* 试香片：米白纸面 + 细墨线边；湿痕是洇开的水渍，随档位加深加大。 */
 .conc-strip-paper {
@@ -103,60 +155,70 @@
 }
 .conc-strip-wet {
   fill: url(#conc-wet-grad);
-  stroke: var(--conc-liquid, #e8a0b4);
-  stroke-width: 1;
-  stroke-opacity: .45;
   opacity: var(--wet-opacity, .18);
   transform: scale(var(--wet-scale, .6));
-  transform-origin: 196px 196px;
-  transition: opacity 200ms var(--ease-out, ease), transform 200ms var(--ease-out, ease);
+  transform-origin: 181px 172px;
+  transition: opacity 220ms var(--ease-out, ease), transform 220ms var(--ease-out, ease);
 }
-/* 湿痕渐变：中心深、边缘淡，像液体洇进纸里；描边是水渍的深色边缘。 */
-.conc-wet-stop-0 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .9; }
-.conc-wet-stop-1 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .5; }
-.conc-wet-stop-2 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: 0; }
-/* 香气：两三条极细上升曲线，淡淡的，不抢戏。 */
+.conc-scene.is-spraying .conc-strip-wet { transition-delay: 190ms; }
+/* 湿痕渐变：纸色洇渍，中心深、边缘淡，像液体洇进纸里；描边已删（整圈彩边勾成贴纸）。 */
+.conc-wet-stop-0 { stop-color: #7d6654; stop-opacity: .58; }
+.conc-wet-stop-1 { stop-color: #7d6654; stop-opacity: .40; }
+.conc-wet-stop-2 { stop-color: #7d6654; stop-opacity: .13; }
+.conc-wet-stop-3 { stop-color: #7d6654; stop-opacity: 0; }
+/* 香气：只剩一条极细上升曲线，淡淡的，不抢戏；触纸后 260ms 才淡入。 */
 .conc-wisp {
   fill: none;
   stroke: var(--ink-3, #616161);
-  stroke-width: 1;
+  stroke-width: .55;
   stroke-linecap: round;
-  opacity: var(--wisp-opacity, .18);
+  opacity: calc(var(--wisp-opacity, .18) * .35);
   transition: opacity 200ms var(--ease-out, ease);
 }
-/* 手：墨色线稿 + 极淡肤色，纤细修长；按压时轻点一下（is-spraying）。 */
+.conc-scene.is-spraying .conc-wisp { transition-delay: 260ms; }
+/* 手：一条外轮廓 + 极淡肤色，纤细修长；按压时轻点 1.25 单位（GPT 评审）。 */
 .conc-hand { transition: transform 160ms var(--ease-out, ease); }
 .conc-hand path { stroke-linecap: round; stroke-linejoin: round; }
-.conc-hand-skin { fill: #f6e8dd; stroke: var(--ink-2, #3d3d3d); stroke-width: 1.3; }
+.conc-hand-skin { fill: #f6e8dd; stroke: var(--ink-2, #3d3d3d); stroke-width: .85; }
 .conc-hand-line { fill: none; stroke: var(--ink-2, #3d3d3d); stroke-width: 1.1; }
-.conc-scene.is-spraying .conc-hand { transform: translateY(3px); }
-/* 喷雾：从喷嘴向纸条的扇形细雾；粒数与不透明度随档位变。 */
-.conc-spray-drop { fill: var(--conc-liquid, #e8a0b4); opacity: var(--spray-opacity, .5); }
-/* 喷雾飞行：每次按压，雾滴从喷嘴飞向纸条，远的后到，像真喷雾一样散开。
-   只在 is-spraying 期间播一次；平时雾滴静止在落点。 */
+.conc-scene.is-spraying .conc-hand { transform: translateY(1.25px); }
+.conc-scene.is-spraying .conc-sprayer-group { transform: translateY(1.25px); }
+.conc-scene.is-spraying .conc-spray { transform: translateY(1.25px); }
+/* 喷雾：从出雾孔向纸边的扇形细雾；平时不可见，只在按压时现形。
+   GPT 评审：旧锥够不着纸、雾粒与锥方向不一致、.75 配 σ=3.5 糊成一团。
+   雾锥改暖灰三档 + σ=1.2，右缘贴纸边；雾滴 16 粒，飞行 60+2.2×距离。 */
+.conc-spray-drop { fill: var(--conc-liquid, #e8a0b4); opacity: 0; }
+/* 喷雾飞行：每次按压，雾滴从出雾孔飞向落点，远的飞得久；
+   透明度 0 → .72 → .45 → 0，触纸即消失，不叠第二束。 */
 @keyframes conc-spray-fly {
-  from { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
-  to { transform: translate(0, 0); opacity: var(--spray-opacity, .5); }
+  0% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
+  18% { opacity: calc(var(--spray-opacity, .5) * .72); }
+  72% { opacity: calc(var(--spray-opacity, .5) * .45); }
+  100% { transform: translate(0, 0); opacity: 0; }
 }
 .conc-scene.is-spraying .conc-spray-drop {
-  animation: conc-spray-fly .45s cubic-bezier(.2, .7, .3, 1) var(--fd, 0ms) both;
+  animation: conc-spray-fly var(--dur, 120ms) linear var(--del, 0ms) both;
 }
-/* 柔雾锥：从喷嘴张开的软雾，渐变（喷嘴浓→纸条淡）+ 模糊；按压时从喷嘴 puff 展开。 */
+/* 柔雾锥：从出雾孔张开的软雾，渐变（喷嘴浓→纸边淡）+ 轻模糊；
+   按压时 0–170ms 展开、170–310ms 淡回淡淡常驻雾；平时留 .35× 的淡雾，
+   让喷雾在静止画面里也读得出来（纯瞬态雾在截图里等于没有）。 */
 .conc-spray-mist {
   fill: url(#conc-mist-grad);
   filter: url(#conc-mist-blur);
-  opacity: var(--spray-opacity, .5);
+  opacity: calc(var(--spray-opacity, .5) * .35);
   transform-box: fill-box;
   transform-origin: left center;
 }
-.conc-mist-stop-0 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .75; }
-.conc-mist-stop-1 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: 0; }
+.conc-mist-stop-0 { stop-color: #9c8c80; stop-opacity: .28; }
+.conc-mist-stop-1 { stop-color: #9c8c80; stop-opacity: .16; }
+.conc-mist-stop-2 { stop-color: #9c8c80; stop-opacity: 0; }
 @keyframes conc-mist-puff {
-  from { transform: scaleX(.15); opacity: 0; }
-  to { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
+  0% { transform: scaleX(.15); opacity: 0; }
+  55% { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
+  100% { transform: scaleX(1); opacity: calc(var(--spray-opacity, .5) * .35); }
 }
 .conc-scene.is-spraying .conc-spray-mist {
-  animation: conc-mist-puff .5s ease-out both;
+  animation: conc-mist-puff .31s ease-out both;
 }
 .conc-spray { transition: opacity 200ms var(--ease-out, ease); }
 /* ---- 五档强度：喷量 / 湿痕 / 香气，随档位递增 ---- */
@@ -168,13 +230,15 @@
 /* 浓度类型只改散发层透明度：未选类型时不写 --conc-opacity（交回默认 1）。 */
 .conc-scene .conc-spray,
 .conc-scene .conc-wisp { opacity: var(--conc-opacity, 1); }
-.conc-scene .conc-spray .conc-spray-drop { opacity: var(--spray-opacity, .5); }
+/* 雾滴与雾锥平时不可见（透明度 0），只在 is-spraying 动画期间现形；
+   动画用 fill both，播完停在 0，不留常驻雾。 */
+.conc-scene .conc-spray .conc-spray-drop { opacity: 0; }
 /* 深色底：纸条与瓶身压暗，湿痕与香气仍可读。 */
 @media (prefers-color-scheme: dark) {
   .conc-bottle-glass { fill: rgba(255, 255, 255, .08); }
   .conc-strip-paper { fill: #2a2622; }
   .conc-hand-skin { fill: #3a3128; }
-  .conc-bottle-highlight { opacity: .25; }
+  .conc-bottle-highlight, .conc-bottle-highlight-2 { opacity: .25; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -184,6 +248,8 @@
   .conc-wisp,
   .conc-spray { transition: none; }
   .conc-scene.is-spraying .conc-hand { transform: none; }
+  .conc-scene.is-spraying .conc-sprayer-group { transform: none; }
+  .conc-scene.is-spraying .conc-spray { transform: none; }
   .conc-scene.is-spraying .conc-spray-drop { animation: none; }
   .conc-scene.is-spraying .conc-spray-mist { animation: none; }
 }

@@ -1066,26 +1066,44 @@ ok('批 3-1a 中圈弧字层已删除（不再露出胶囊残字）',
   appRoot.querySelectorAll('.sub-arc-text').length === 0);
 ok('批 3-1a 中圈只保留胶囊文字',
   appRoot.querySelectorAll('.sub-arc-btn .zh').length > 0);
-ok('B1 六族一律真弧字（侧边四族也走 textPath，不再正字竖排）',
-  appRoot.querySelectorAll('.fam-arc-text textPath').length === 6
-    && appRoot.querySelectorAll('.fam-arc-text.is-side').length === 0
+ok('B1 六族一律竖字沿弧（逐字正立定位，无 textPath、无引导轨、无竖排字残留）',
+  appRoot.querySelectorAll('.fam-arc-char').length === 20
+    && appRoot.querySelectorAll('.fam-arc-text textPath').length === 0
+    && appRoot.querySelectorAll('.fam-arc-text').length === 0
     && appRoot.querySelectorAll('.fam-arc-upright-char').length === 0
     && appRoot.querySelectorAll('.sector-g.lvl1').length === 6
-    && appRoot.querySelectorAll('.fam-arc-guide').length === 6,
-  `弧字 ${appRoot.querySelectorAll('.fam-arc-text textPath').length} 条 / 竖排字 ${appRoot.querySelectorAll('.fam-arc-upright-char').length} 个`);
-ok('P1-5 六族弧字都走 textPath 且无竖排字残留',
-  appRoot.querySelectorAll('.fam-arc-text textPath').length === 6
+    && appRoot.querySelectorAll('.fam-arc-guide').length === 0
+    && [...appRoot.querySelectorAll('.fam-arc-char')].every((t) => !t.getAttribute('transform')),
+  `竖字 ${appRoot.querySelectorAll('.fam-arc-char').length} 个 / textPath ${appRoot.querySelectorAll('.fam-arc-text textPath').length} 条`);
+ok('P1-5 六族竖字都正立且无竖排字残留',
+  appRoot.querySelectorAll('.fam-arc-char').length === 20
     && appRoot.querySelectorAll('.fam-arc-upright-char').length === 0
-    && [...appRoot.querySelectorAll('.fam-arc-text')].every((t) => t.getAttribute('opacity') !== '0'),
-  '6 条 textPath / 0 竖排字');
-const famGuides = [...appRoot.querySelectorAll('.fam-arc-guide')];
-ok('Batch 5 B1 上下半盘各三条同向弧轨，左上美食调不倒字',
-  famGuides.filter((g) => /A 193 193 0 0 1/.test(g.getAttribute('d'))).length === 3
-    && famGuides.filter((g) => /A 193 193 0 0 0/.test(g.getAttribute('d'))).length === 3,
-  `顺/逆弧轨 ${famGuides.filter((g) => /A 193 193 0 0 1/.test(g.getAttribute('d'))).length}/${famGuides.filter((g) => /A 193 193 0 0 0/.test(g.getAttribute('d'))).length}`);
-ok('P1-5 弧字使用可辨的切向字距，三字串也跨出明显圆心角',
-  /\.wheel \.fam-arc-text\s*\{[^}]*font-size:\s*16px[^}]*letter-spacing:\s*\.75em/.test(fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8')),
-  'font-size 16px / letter-spacing .75em');
+    && [...appRoot.querySelectorAll('.fam-arc-char')].every((t) => t.getAttribute('opacity') !== '0'),
+  '20 竖字 / 0 竖排字');
+/* 逐字字心都落在扇区中线弧上（圆心 240,240、半径 193），误差 <1 单位；
+   左右两侧从上往下读（同族三字 y 递增），正上/正下从左往右读（x 递增）。 */
+const famChars = [...appRoot.querySelectorAll('.fam-arc-char')];
+const charXY = famChars.map((t) => [Number(t.getAttribute('x')), Number(t.getAttribute('y'))]);
+const charOnArc = charXY.every(([x, y]) => Math.abs(Math.hypot(x - 240, y - 240) - 193) < 1);
+/* 按族名长度分组：柑橘调/花香调/木质调 3 字，东方琥珀调 5 字，清新调/美食调 3 字。 */
+const famCharLens = [3, 3, 3, 5, 3, 3];
+const famCharGroups = [];
+{
+  let off = 0;
+  for (const n of famCharLens) { famCharGroups.push(charXY.slice(off, off + n)); off += n; }
+}
+ok('Batch 5 B1 竖字字心全落中线弧（r=193），侧边从上往下、上下从左往右',
+  charOnArc
+    && famCharGroups[1].every((p, j, a) => j === 0 || p[1] > a[j - 1][1])
+    && famCharGroups[2].every((p, j, a) => j === 0 || p[1] > a[j - 1][1])
+    && famCharGroups[4].every((p, j, a) => j === 0 || p[1] > a[j - 1][1])
+    && famCharGroups[5].every((p, j, a) => j === 0 || p[1] > a[j - 1][1])
+    && famCharGroups[0].every((p, j, a) => j === 0 || p[0] > a[j - 1][0])
+    && famCharGroups[3].every((p, j, a) => j === 0 || p[0] > a[j - 1][0]),
+  `在弧 ${charXY.filter(([x, y]) => Math.abs(Math.hypot(x - 240, y - 240) - 193) < 1).length}/20`);
+ok('P1-5 竖字 16px 半粗，与盘面标签同重',
+  /\.wheel \.fam-arc-char\s*\{[^}]*font-size:\s*16px[^}]*font-weight:\s*600/.test(fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8')),
+  'font-size 16px / font-weight 600');
 const specimens = [...appRoot.querySelectorAll('.hub-specimen-item .specimen-svg')];
 ok('Batch 5 B2 当前图标是 24×24 同一视框',
   specimens.length === 1 && specimens.every((s) => s.getAttribute('viewBox') === '0 0 24 24'),
@@ -2287,7 +2305,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('场景图存在且整块 aria-hidden（波纹只做展示）',
     !!scene && scene.attrs['aria-hidden'] === 'true',
     scene ? String(scene.attrs['aria-hidden']) : '(无场景图)');
-  ok('试香场景是香水瓶 + 试香片 + 纤细手（5 片分指：腕掌+食指+中指+无名指+拇指）+ 喷雾，无人物、无旧雾层，且没有一个 button',
+  ok('试香场景是香水瓶 + 试香片 + 单轮廓纤细手（1 条外轮廓）+ 喷雾，无人物、无旧雾层，且没有一个 button',
     !!scene
     && scene.querySelectorAll('.conc-scene-svg').length === 1
     && scene.querySelectorAll('.conc-bottle').length === 1
@@ -2296,12 +2314,12 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-bottle-label-icon').length === 1
     && scene.querySelectorAll('.conc-strip').length === 1
     && scene.querySelectorAll('.conc-strip-wet').length === 1
-    && scene.querySelectorAll('.conc-wisp').length === 2
+    && scene.querySelectorAll('.conc-wisp').length === 1
     && scene.querySelectorAll('.conc-hand').length === 1
-    && scene.querySelectorAll('.conc-hand-skin').length === 5
+    && scene.querySelectorAll('.conc-hand-skin').length === 1
     && scene.querySelectorAll('.conc-spray').length === 1
     && scene.querySelectorAll('.conc-spray-mist').length === 1
-    && scene.querySelectorAll('.conc-spray-drop').length === 12
+    && scene.querySelectorAll('.conc-spray-drop').length === 16
     && scene.querySelectorAll('.conc-figure').length === 0
     && scene.querySelectorAll('.conc-mist').length === 0
     && scene.querySelectorAll('.conc-ripple').length === 0
@@ -2313,7 +2331,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     + `figure ${scene ? scene.querySelectorAll('.conc-figure').length : 0} / `
     + `buttons ${scene ? scene.querySelectorAll('button').length : 0}`);
 
-  ok('喷雾是柔雾锥（渐变+模糊）+ 细雾滴，无湍流/置换滤镜，湿痕是有机水渍',
+  ok('喷雾是柔雾锥（暖灰渐变+轻模糊）+ 细雾滴，无湍流/置换滤镜，湿痕是纸色洇渍',
     !!scene
     && scene.querySelectorAll('.conc-spray-mist').length === 1
     && scene.querySelectorAll('feGaussianBlur').length === 1
@@ -2321,20 +2339,20 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('feDisplacementMap').length === 0
     && scene.querySelectorAll('.conc-strip-wet').length === 1
     && scene.querySelectorAll('.conc-strip-wet-edge').length === 0
-    && scene.querySelectorAll('.conc-wisp').length === 2,
+    && scene.querySelectorAll('.conc-wisp').length === 1,
     `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / blur ${scene ? scene.querySelectorAll('feGaussianBlur').length : 0} / turbulence ${scene ? scene.querySelectorAll('feTurbulence').length : 0} / wet ${scene ? scene.querySelectorAll('.conc-strip-wet').length : 0}`);
 
   /* ---- 3-5a：固定舞台与人物/涟漪同心（几何规则由真实浏览器另行验收）---- */
   const concCss = fs.readFileSync(path.join(ROOT, 'styles/src/90-quiz-v6.css'), 'utf8');
   const mistCss = fs.readFileSync(path.join(ROOT, 'styles/src/104-batch4-wheel-concentration.css'), 'utf8');
-  ok('瓶身液体用 --conc-liquid 变色（渐变两档都走该变量），湿痕与香气随档位变量控制',
-    /\.conc-bottle-liquid\s*\{[^}]*fill:\s*url\(#conc-liquid-grad\)/.test(mistCss)
-    && /\.conc-liquid-stop-top\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
-    && /\.conc-liquid-stop-bot\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
+  ok('瓶身液体用 --conc-liquid 纯色（透明度 .5，无上下渐变），湿痕与香气随档位变量控制',
+    /\.conc-bottle-liquid\s*\{[^}]*fill:\s*var\(--conc-liquid/.test(mistCss)
+    && /\.conc-bottle-liquid\s*\{[^}]*opacity:\s*\.5/.test(mistCss)
+    && !/#conc-liquid-grad/.test(mistCss)
     && /\.conc-strip-wet\s*\{[^}]*opacity:\s*var\(--wet-opacity/.test(mistCss)
-    && /\.conc-wisp\s*\{[^}]*opacity:\s*var\(--wisp-opacity/.test(mistCss)
+    && /\.conc-wisp\s*\{[^}]*opacity:\s*calc\(var\(--wisp-opacity/.test(mistCss)
     && scene.querySelectorAll('.conc-bottle-liquid').length === 1,
-    'liquid var(--conc-liquid) / wet + wisp vars');
+    'liquid var(--conc-liquid) solid / wet + wisp vars');
   const sceneRule = (concCss.match(/\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   const mobileSceneRule = (concCss.match(/@media\s*\(max-width:\s*620px\)[\s\S]*?\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   ok('浓度舞台桌面 280×280、手机 224×224（留 16px 给吸底操作栏，类型标签不被盖），且溢出可见',
@@ -2354,21 +2372,35 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('五档强度变量齐全（喷量 / 湿痕 / 香气随档位递增）',
     /\.conc-scene\[data-intensity="5"\][^}]*--wet-opacity:\s*\.6/.test(mistCss)
     && /\.conc-scene\[data-intensity="1"\][^}]*--wet-opacity:\s*\.16/.test(mistCss)
-    && scene.querySelectorAll('.conc-spray-drop').length === 12,
-    'intensity 1→5 wet .16→.6 / 12 spray drops');
-  /* 喷雾飞行：每滴带 --dx/--dy（相对喷嘴位移）与 --fd（起飞延迟），
-     远的后到；CSS 有 conc-spray-fly 关键帧与 is-spraying 触发规则。 */
+    && scene.querySelectorAll('.conc-spray-drop').length === 16,
+    'intensity 1→5 wet .16→.6 / 16 spray drops');
+  /* 喷雾飞行：每滴带 --dx/--dy（相对出雾孔位移）、--dur（60+2.2×距离）
+     与 --del（起飞延迟）；圆心写在落点 E，起飞点 E+(dx,dy) 就是出雾孔
+     S=(115,152)；CSS 有 conc-spray-fly 关键帧与雾锥 puff（展开后回到淡淡常驻雾）。 */
   const sprayDrops = [...scene.querySelectorAll('.conc-spray-drop')];
-  const fdOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--fd')) || 0;
-  ok('喷雾飞行：12 滴各带 --dx/--dy/--fd，远滴比近滴晚飞，CSS 有飞行关键帧与雾锥 puff',
-    sprayDrops.length === 12
-    && sprayDrops.every((d) => d.style.getPropertyValue('--dx') && d.style.getPropertyValue('--dy') && d.style.getPropertyValue('--fd'))
-    && fdOf(12) > fdOf(1)
+  const durOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--dur')) || 0;
+  const delOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--del')) || 0;
+  const startOf = (n) => {
+    const d = sprayDrops[n - 1];
+    return [
+      Number(d.getAttribute('cx')) + parseFloat(d.style.getPropertyValue('--dx')),
+      Number(d.getAttribute('cy')) + parseFloat(d.style.getPropertyValue('--dy')),
+    ];
+  };
+  ok('喷雾飞行：16 滴各带 --dx/--dy/--dur/--del，起飞点即出雾孔，远滴飞得久，雾锥 puff 后回到淡淡常驻雾',
+    sprayDrops.length === 16
+    && sprayDrops.every((d) => d.style.getPropertyValue('--dx') && d.style.getPropertyValue('--dy') && d.style.getPropertyValue('--dur') && d.style.getPropertyValue('--del'))
+    && sprayDrops.every((d, i) => {
+      const s = startOf(i + 1);
+      return Math.abs(s[0] - 115) < 1 && Math.abs(s[1] - 152) < 1;
+    })
+    && durOf(16) > durOf(1) && delOf(2) !== delOf(1)
     && /@keyframes\s+conc-spray-fly/.test(mistCss)
     && /\.conc-scene\.is-spraying\s+\.conc-spray-drop\s*\{[^}]*animation:\s*conc-spray-fly/.test(mistCss)
     && /@keyframes\s+conc-mist-puff/.test(mistCss)
-    && /\.conc-scene\.is-spraying\s+\.conc-spray-mist\s*\{[^}]*animation:\s*conc-mist-puff/.test(mistCss),
-    `drops ${sprayDrops.length} / fd(1)=${fdOf(1)}ms fd(12)=${fdOf(12)}ms`);
+    && /\.conc-scene\.is-spraying\s+\.conc-spray-mist\s*\{[^}]*animation:\s*conc-mist-puff/.test(mistCss)
+    && /\.conc-spray-mist\s*\{[^}]*opacity:\s*calc\(var\(--spray-opacity/.test(mistCss),
+    `drops ${sprayDrops.length} / dur(1)=${durOf(1)}ms dur(16)=${durOf(16)}ms`);
   const pulseFrames = (concCss.match(/@keyframes\s+conc-pulse\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
   ok('浓度扩散保留一次性柔光反馈，且不使用位移动画',
     /scale\(\.9\)/.test(pulseFrames) && /scale\(1\.22\)/.test(pulseFrames)
@@ -2529,16 +2561,16 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-figure').length === 0,
     `粒子 ${scene.querySelectorAll('.conc-particle').length} / figure ${scene.querySelectorAll('.conc-figure').length} / spray ${scene.querySelectorAll('.conc-spray-drop').length}`);
 
-  ok('试香场景 CSS 齐全：单张 SVG + 液体变色 + 五档湿痕/香气变量',
+  ok('试香场景 CSS 齐全：单张 SVG + 液体纯色 + 五档湿痕/香气变量',
     /\.conc-scene-svg\s*\{[^}]*overflow:\s*visible/.test(mistCss)
-    && /\.conc-bottle-liquid\s*\{[^}]*fill:\s*url\(#conc-liquid-grad\)/.test(mistCss)
-    && /\.conc-liquid-stop-top\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
+    && /\.conc-bottle-liquid\s*\{[^}]*fill:\s*var\(--conc-liquid/.test(mistCss)
+    && !/#conc-liquid-grad/.test(mistCss)
     && /\.conc-strip-wet\s*\{[^}]*opacity:\s*var\(--wet-opacity/.test(mistCss)
-    && /\.conc-wisp\s*\{[^}]*opacity:\s*var\(--wisp-opacity/.test(mistCss)
+    && /\.conc-wisp\s*\{[^}]*opacity:\s*calc\(var\(--wisp-opacity/.test(mistCss)
     && /\.conc-scene\[data-intensity="1"\][^}]*--wet-opacity:\s*\.16/.test(mistCss)
     && /\.conc-scene\[data-intensity="5"\][^}]*--wet-opacity:\s*\.6/.test(mistCss)
     && !/conc-mist-arc/.test(mistCss) && !/mix-blend-mode:\s*multiply/.test(mistCss),
-    'scene-svg / liquid var / wet + wisp vars / intensity 1→5');
+    'scene-svg / liquid var solid / wet + wisp vars / intensity 1→5');
 
   /* 回退不产生隐式类型：从未选类型到下一题再退回，concentration 仍为空。 */
   appMod.__state.answers.concentration = null;
