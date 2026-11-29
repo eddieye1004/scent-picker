@@ -4245,10 +4245,8 @@ const FAM_LIQUID = {
   fresh: '#7fb8a6',
   gourmand: '#c08a5a',
 };
-/* GPT 评审 2026-11-29：五条闭合墨线各画掌指，指根相交处画成接缝，
-   不能靠缩窄手腕修好。改成一条外轮廓：三道指缝靠轮廓回折形成，
-   食指指腹 (95.8,142) 真落在喷头顶部，其余指尖让开喷嘴。 */
-const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M150 0 C149 24 150 49 141 70 C136 82 126 90 119 96 C110 104 101 122 94 137 C92.6 139.8 93.2 142 95.8 142 C97.4 142 98.3 140.5 99.4 138.8 C106 130 112 120 118 113 C114 121 108 130 104.4 138.7 C103.3 141.1 104.6 143 106.7 143 C108.5 143 109.4 141.4 110.4 139.5 C115 131 121 122 126 116 C123 123 118 130 114.7 136 C113.5 138.3 114.5 140 116.7 140 C118.5 140 119.8 138.1 121 136.2 C126 128 131 121 134 117 C133 124 128 128 125.3 133 C124 135.2 124.8 138 127 138 C129 138 130.8 136.2 132.3 134.3 C139 129 145 124 148 116 C152 104 151 91 158 70 C167 49 166 24 167 0 Z" />`;
+/* 2026-11-29 晚 Eddie：手两轮都丑，直接去掉——不要手了。
+   喷头按压由 is-spraying 触发的 conc-press 动画自己完成。 */
 function renderConcentration() {
   const wrap = el('div', { class: 'fade-in' });
   const head = stepHead('concentration');
@@ -4270,10 +4268,10 @@ function renderConcentration() {
     { v: 5, zh: '更远可闻', hint: '在更大的空间里仍有存在感' },
   ];
 
-  /* ---- 场景图：试香片 + 香水瓶 + 纤细手喷（2026-11-29 重做）----
+  /* ---- 场景图：试香片 + 香水瓶（2026-11-29 晚第三轮）----
      Eddie 12:28 真机判定：人物与香雾"全部返工"；12:30 新设计：不要人物。
-     画面 = 一张试香片 + 一瓶香水；选浓度时一只手出现、按压喷头喷香；
-     喷量随档位变；试香片随后变色、显出湿意，并有淡淡香气升起。
+     画面 = 一张试香片 + 一瓶香水；点浓度/换档时喷头自己往下按、喷出香雾；
+     喷量随档位变；试香片随后显出湿痕（洇渍 + 干边 + 细滴），不再画香气线。
      整块 aria-hidden + pointer-events:none —— 场景只做展示，不可点；
      这一屏的命中只靠滑杆（含刻度落点），别处一概不收点击。
      场景是单张 SVG（viewBox 0 0 280 280）；瓶身液体颜色按所选香型变，
@@ -4284,7 +4282,8 @@ function renderConcentration() {
      + 瓶颈 + 喷头 + 朝右的喷嘴。 */
   /* 渐变定义：雾锥（喷嘴浓→纸条淡）、湿痕（中心深→边缘淡）。
      GPT 评审 2026-11-29：液体改纯色（取消上下渐变，liquidGrad 删除）；
-     雾锥改暖灰三档；湿痕改 userSpaceOnUse 定点径向渐变、纸色洇渍。 */
+     雾锥改暖灰三档；湿痕改 userSpaceOnUse 定点径向渐变、纸色洇渍
+     （中心 184,172，r18）+ 干边 + 细滴。 */
   const defs = svgEl('defs', {});
   const mistGrad = svgEl('linearGradient', { id: 'conc-mist-grad', x1: '115', y1: '152', x2: '180', y2: '172', gradientUnits: 'userSpaceOnUse' });
   mistGrad.append(
@@ -4292,7 +4291,7 @@ function renderConcentration() {
     svgEl('stop', { class: 'conc-mist-stop-1', offset: '0.65' }),
     svgEl('stop', { class: 'conc-mist-stop-2', offset: '1' }),
   );
-  const wetGrad = svgEl('radialGradient', { id: 'conc-wet-grad', gradientUnits: 'userSpaceOnUse', cx: '181', cy: '172', r: '16' });
+  const wetGrad = svgEl('radialGradient', { id: 'conc-wet-grad', gradientUnits: 'userSpaceOnUse', cx: '184', cy: '172', r: '18' });
   wetGrad.append(
     svgEl('stop', { class: 'conc-wet-stop-0', offset: '0' }),
     svgEl('stop', { class: 'conc-wet-stop-1', offset: '0.38' }),
@@ -4303,52 +4302,62 @@ function renderConcentration() {
   mistBlur.append(svgEl('feGaussianBlur', { stdDeviation: '1.2' }));
   defs.append(mistGrad, wetGrad, mistBlur);
   const stripClip = svgEl('clipPath', { id: 'conc-strip-clip' });
-  stripClip.append(svgEl('rect', { x: '178', y: '148', width: '36', height: '92', rx: '4' }));
+  stripClip.append(svgEl('rect', { x: '181', y: '146', width: '32', height: '94', rx: '4' }));
   defs.append(stripClip);
   /* 瓶：肩线收窄的瓶身 + 纯色液体（带液面线）+ 两道玻璃高光
      + 标签（16×16 图标居中）+ 瓶颈套环 + 深色喷头组（同组下压）。 */
   const bottleG = svgEl('g', { class: 'conc-bottle' });
   const sprayerG = svgEl('g', { class: 'conc-sprayer-group' });
+  /* 喷头组 = 可按压的泵头（帽 + 金属底环 + 喷嘴），按压时整组下沉 4 单位；
+     瓶颈与套环不动，帽口滑进瓶颈——真泵头的按压感。 */
   sprayerG.append(
-    svgEl('rect', { class: 'conc-bottle-sprayer', x: '74', y: '142', width: '26', height: '18', rx: '2' }),
-    svgEl('path', { class: 'conc-bottle-sprayer-hi', d: 'M77 144 H97' }),
-    svgEl('rect', { class: 'conc-bottle-cap', x: '99', y: '148', width: '16', height: '5', rx: '1' }),
-    svgEl('circle', { class: 'conc-bottle-nozzle-hole', cx: '114.5', cy: '150.5', r: '0.55' }),
+    svgEl('rect', { class: 'conc-bottle-sprayer', x: '75', y: '140', width: '24', height: '19', rx: '2.5' }),
+    svgEl('path', { class: 'conc-bottle-sprayer-hi', d: 'M78 142.5 H96' }),
+    svgEl('rect', { class: 'conc-bottle-sprayer-band', x: '75', y: '156', width: '24', height: '3' }),
+    svgEl('rect', { class: 'conc-bottle-cap', x: '99', y: '147', width: '16', height: '5', rx: '1' }),
+    svgEl('circle', { class: 'conc-bottle-nozzle-hole', cx: '114.5', cy: '149.5', r: '0.55' }),
   );
   bottleG.append(
+    svgEl('ellipse', { class: 'conc-bottle-shadow', cx: '87', cy: '242', rx: '30', ry: '2.6' }),
     svgEl('path', { class: 'conc-bottle-glass', d: 'M60 234 V199 C60 187 67 181 78 177 Q81 176 81 172 H93 Q93 176 96 177 C107 181 114 187 114 199 V234 Q114 240 108 240 H66 Q60 240 60 234 Z' }),
     svgEl('path', { class: 'conc-bottle-shoulder', d: 'M63.5 196 C64 187 71 184 79 181' }),
     svgEl('path', { class: 'conc-bottle-base', d: 'M64 234 Q65 237 69 237 H105 Q109 237 110 234' }),
     svgEl('path', { class: 'conc-bottle-liquid', d: 'M64 202 Q87 205 110 202 V231 Q110 234 107 234 H67 Q64 234 64 231 Z' }),
     svgEl('path', { class: 'conc-bottle-surface', d: 'M64 202 Q87 205 110 202' }),
+    svgEl('path', { class: 'conc-bottle-sheen', d: 'M66 206 Q87 208.5 108 206' }),
     svgEl('path', { class: 'conc-bottle-highlight', d: 'M65.5 205 V226' }),
     svgEl('path', { class: 'conc-bottle-highlight-2', d: 'M109 211 V226' }),
-    svgEl('rect', { class: 'conc-bottle-label', x: '70', y: '209', width: '34', height: '20', rx: '0.8' }),
+    svgEl('rect', { class: 'conc-bottle-label', x: '69', y: '208', width: '36', height: '22', rx: '1' }),
+    svgEl('rect', { class: 'conc-bottle-label-inner', x: '70.5', y: '209.5', width: '33', height: '19', rx: '0.6' }),
     svgEl('g', { class: 'conc-bottle-label-icon' }),
-    svgEl('rect', { class: 'conc-bottle-neck', x: '80', y: '160', width: '14', height: '13', rx: '1' }),
-    svgEl('path', { class: 'conc-bottle-collar', d: 'M80 169 H94' }),
+    svgEl('rect', { class: 'conc-bottle-neck', x: '81', y: '159', width: '12', height: '14', rx: '1' }),
+    svgEl('path', { class: 'conc-bottle-collar', d: 'M81 168 H93 M81 170.5 H93' }),
     sprayerG,
   );
-  /* 试香片：米白纸面 + 湿痕（喷雾落点，被纸边截住）+ 一条上升香气。
-     GPT 评审 2026-11-29：湿痕中心比雾束低二十多单位、整圈彩边勾成贴纸；
-     两条香气像烟柱。纸片/湿痕/裁切同进 rotate(4 196 194) 组，湿痕去描边、
-     改纸色洇渍；香气只剩一条细线，触纸后 260ms 才淡入。 */
-  const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(4 196 194)' });
+  /* 试香片：窄长纸条 + 顶部挂孔 + 纸影；湿痕三层（洇渍主斑 + 干边细环 +
+     落点细滴），都在纸边裁切内。Eddie 2026-11-29 晚：香气细线太丑——删掉，
+     不再画任何香气线；湿痕细节按"液体洇进纸里"重做。 */
+  const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(2 197 193)' });
   const wetClipG = svgEl('g', { 'clip-path': 'url(#conc-strip-clip)' });
+  const WET_D = 'M178 170 C180 166 183 164 186 165 C189 163 193 166 193 170 C196 172 194 176 191 177 C189 180 185 179 182 180 C179 179 177 176 176 174 C175 172 176 171 178 170 Z';
+  const wetDrops = svgEl('g', { class: 'conc-strip-drops' });
+  wetDrops.append(
+    svgEl('circle', { class: 'conc-strip-droplet', cx: '183', cy: '168', r: '0.6' }),
+    svgEl('circle', { class: 'conc-strip-droplet', cx: '186', cy: '175', r: '0.45' }),
+    svgEl('circle', { class: 'conc-strip-droplet', cx: '188', cy: '169', r: '0.5' }),
+  );
   wetClipG.append(
-    svgEl('path', { class: 'conc-strip-wet', d: 'M176 168 C180 165 183 166 186 167 C190 166 195 169 195 172 C198 174 195 177 192 178 C189 181 185 178 182 179 C178 178 177 176 175 174 C174 172 175 170 176 168 Z' }),
+    svgEl('path', { class: 'conc-strip-wet', d: WET_D }),
+    svgEl('path', { class: 'conc-strip-wet-rim', d: WET_D }),
+    wetDrops,
   );
   stripG.append(
-    svgEl('rect', { class: 'conc-strip-paper', x: '178', y: '148', width: '36', height: '92', rx: '4' }),
+    svgEl('rect', { class: 'conc-strip-shadow', x: '182.5', y: '147.5', width: '32', height: '94', rx: '4' }),
+    svgEl('rect', { class: 'conc-strip-paper', x: '181', y: '146', width: '32', height: '94', rx: '4' }),
+    svgEl('circle', { class: 'conc-strip-hole', cx: '197', cy: '156', r: '2.3' }),
     wetClipG,
-    svgEl('path', { class: 'conc-wisp', d: 'M188 163 C192 158 185 154 189 149 C191 146 194 144 193 140' }),
   );
-  /* 手：纤细修长的艺术手（见 CONC_HAND_SVG），从顶部垂下按压喷头。
-     喷雾：从喷嘴向纸条的扇形细雾，粒数随档位由 CSS 显隐。 */
-  /* svgEl 只做 setAttribute，不处理 html 属性（与 el() 不同）——
-     手的 path 必须用 innerHTML 注入，否则只剩一个空 <g>。 */
-  const handG = svgEl('g', { class: 'conc-hand' });
-  handG.innerHTML = CONC_HAND_SVG;
+  /* 喷雾：从喷嘴向纸条的扇形细雾，粒数随档位由 CSS 显隐。 */
   const sprayG = svgEl('g', { class: 'conc-spray' });
   /* 柔雾：从出雾孔张开的软雾锥，右缘贴到纸边（x180），是喷雾主体；
      再加 16 粒极细雾滴做雾化质感。GPT 评审 2026-11-29：旧锥止于 x172
@@ -4382,7 +4391,7 @@ function renderConcentration() {
       style: `--dx:${dx.toFixed(1)}px; --dy:${dy.toFixed(1)}px; --dur:${dur}ms; --del:${del}ms`,
     }));
   });
-  sceneSvg.append(defs, bottleG, stripG, handG, sprayG);
+  sceneSvg.append(defs, bottleG, stripG, sprayG);
   scene.appendChild(sceneSvg);
 
   /* 档位只写 data-intensity（1–5）：喷量 / 湿痕 / 香气的强度全由 CSS 五档变量
@@ -4424,7 +4433,7 @@ function renderConcentration() {
     const ready = ART_READY.get(path);
     const place = (inner) => {
       if (!inner) { iconG.innerHTML = ''; return; }
-      iconG.innerHTML = '<svg x="79" y="211" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">'
+      iconG.innerHTML = '<svg x="78" y="209" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">'
         + artNs(inner, 'conc-label') + '</svg>';
     };
     if (ready) place(ready);
@@ -4466,7 +4475,7 @@ function renderConcentration() {
     paintTicks();
   };
 
-  /* 换档时手轻点一下（is-spraying 让手下沉 3px 再回弹），表示"又喷了一次"。
+  /* 换档/点浓度时喷头按下去再弹回（is-spraying 触发 conc-press 动画），表示"又喷了一次"。
      拖动时先摘掉，避免动画占着 transform 导致不跟手。 */
   const stopPulse = () => {
     scene.classList.remove('is-spraying');
@@ -4531,15 +4540,15 @@ function renderConcentration() {
       tabindex: '-1',
       'aria-hidden': 'true',
       onclick: () => {
-        /* 点刻度直接跳档：滑杆值、state、读数一次到位（不带脉冲——
-           轻微扩散只属于拖动松手那一下）。先取消上一轮提交动画，避免
-           transform 被 is-committing 占着，档位变化只走 160ms 过渡。 */
+        /* 点刻度直接跳档：滑杆值、state、读数一次到位，并喷一次
+           （Eddie 2026-11-29 晚：点浓度时喷头要按下去喷）。 */
         stopPulse();
         state.answers.intensity = L.v;
         slider.value = String(L.v);
         if (!dragging) paintScene(L.v);
         paintRead();
         applyAmbient();
+        firePulse();
       },
     }, L.zh));
   });
@@ -4561,7 +4570,7 @@ function renderConcentration() {
     if (inferred != null) state.answers.longevity = inferred;
     /* 类型是独立答案：不重写滑杆档位、不改扩散尺度，也不整屏重绘。
      只写 state 并原地刷新散发效果，不整屏 render()：choiceGrid 自己会把
-     选中态刷到整组；滑杆、读数与人物保持不动，其他屏的答案一个都不碰。 */
+     选中态刷到整组；滑杆、读数与场景结构原地不动，其他屏的答案一个都不碰。 */
     paintScene(Number(slider.value));
     paintTypeEffect();
     firePulse();

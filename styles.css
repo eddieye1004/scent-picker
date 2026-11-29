@@ -9130,6 +9130,14 @@ stroke-width: 1.05;
   opacity: .4;
 }
 .conc-bottle-nozzle-hole { fill: #fff; opacity: .85; }
+.conc-bottle-sprayer-band { fill: #fff; opacity: .22; }
+.conc-bottle-shadow { fill: var(--ink-2, #3d3d3d); opacity: .07; }
+.conc-bottle-sheen {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .6;
+  opacity: .3;
+}
 .conc-sprayer-group { transition: transform 160ms var(--ease-out, ease); }
 .conc-bottle-highlight {
   fill: none;
@@ -9154,40 +9162,63 @@ opacity: .85;
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: .55;
 }
+.conc-bottle-label-inner {
+  fill: none;
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .35;
+  opacity: .45;
+}
 .conc-bottle-label-icon { pointer-events: none; }
+.conc-strip-shadow { fill: var(--ink-2, #3d3d3d); opacity: .05; }
 .conc-strip-paper {
 fill: #fdf8ef;
 stroke: var(--ink-2, #3d3d3d);
 stroke-width: 1.2;
 }
+.conc-strip-hole {
+  fill: #e9e0cd;
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: .5;
+  stroke-opacity: .3;
+}
 .conc-strip-wet {
   fill: url(#conc-wet-grad);
   opacity: var(--wet-opacity, .18);
   transform: scale(var(--wet-scale, .6));
-  transform-origin: 181px 172px;
+  transform-origin: 184px 172px;
   transition: opacity 220ms var(--ease-out, ease), transform 220ms var(--ease-out, ease);
 }
 .conc-scene.is-spraying .conc-strip-wet { transition-delay: 190ms; }
-.conc-wet-stop-0 { stop-color: #7d6654; stop-opacity: .58; }
-.conc-wet-stop-1 { stop-color: #7d6654; stop-opacity: .40; }
-.conc-wet-stop-2 { stop-color: #7d6654; stop-opacity: .13; }
-.conc-wet-stop-3 { stop-color: #7d6654; stop-opacity: 0; }
-.conc-wisp {
-fill: none;
-stroke: var(--ink-3, #616161);
-stroke-width: .55;
-stroke-linecap: round;
-opacity: calc(var(--wisp-opacity, .18) * .35);
-transition: opacity 200ms var(--ease-out, ease);
+.conc-wet-stop-0 { stop-color: #6f5a44; stop-opacity: .62; }
+.conc-wet-stop-1 { stop-color: #6f5a44; stop-opacity: .45; }
+.conc-wet-stop-2 { stop-color: #6f5a44; stop-opacity: .18; }
+.conc-wet-stop-3 { stop-color: #6f5a44; stop-opacity: 0; }
+.conc-strip-wet-rim {
+  fill: none;
+  stroke: #6f5a44;
+  stroke-width: .7;
+  opacity: calc(var(--wet-opacity, .18) * .3);
+  transform: scale(var(--wet-scale, .6));
+  transform-origin: 184px 172px;
+  transition: opacity 220ms var(--ease-out, ease), transform 220ms var(--ease-out, ease);
 }
-.conc-scene.is-spraying .conc-wisp { transition-delay: 260ms; }
-.conc-hand { transition: transform 160ms var(--ease-out, ease); }
-.conc-hand path { stroke-linecap: round; stroke-linejoin: round; }
-.conc-hand-skin { fill: #f6e8dd; stroke: var(--ink-2, #3d3d3d); stroke-width: .85; }
-.conc-hand-line { fill: none; stroke: var(--ink-2, #3d3d3d); stroke-width: 1.1; }
-.conc-scene.is-spraying .conc-hand { transform: translateY(1.25px); }
-.conc-scene.is-spraying .conc-sprayer-group { transform: translateY(1.25px); }
-.conc-scene.is-spraying .conc-spray { transform: translateY(1.25px); }
+.conc-strip-drops {
+  opacity: var(--wet-opacity, .18);
+  transform: scale(var(--wet-scale, .6));
+  transform-origin: 184px 172px;
+  transition: opacity 220ms var(--ease-out, ease), transform 220ms var(--ease-out, ease);
+}
+.conc-strip-droplet { fill: #6f5a44; opacity: .8; }
+.conc-scene.is-spraying .conc-strip-wet-rim,
+.conc-scene.is-spraying .conc-strip-drops { transition-delay: 190ms; }
+@keyframes conc-press {
+  0% { transform: translateY(0); }
+  28% { transform: translateY(4px); }
+  62% { transform: translateY(4px); }
+  100% { transform: translateY(0); }
+}
+.conc-scene.is-spraying .conc-sprayer-group { animation: conc-press .5s ease; }
+.conc-scene.is-spraying .conc-spray { animation: conc-press .5s ease; }
 .conc-spray-drop { fill: var(--conc-liquid, #e8a0b4); opacity: 0; }
 @keyframes conc-spray-fly {
   0% { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
@@ -9217,29 +9248,27 @@ transition: opacity 200ms var(--ease-out, ease);
   animation: conc-mist-puff .31s ease-out both;
 }
 .conc-spray { transition: opacity 200ms var(--ease-out, ease); }
-.conc-scene[data-intensity="1"] { --spray-opacity: .35; --wet-opacity: .16; --wet-scale: .55; --wisp-opacity: .14; }
-.conc-scene[data-intensity="2"] { --spray-opacity: .5; --wet-opacity: .24; --wet-scale: .7; --wisp-opacity: .2; }
-.conc-scene[data-intensity="3"] { --spray-opacity: .65; --wet-opacity: .34; --wet-scale: .85; --wisp-opacity: .28; }
-.conc-scene[data-intensity="4"] { --spray-opacity: .8; --wet-opacity: .46; --wet-scale: 1; --wisp-opacity: .36; }
-.conc-scene[data-intensity="5"] { --spray-opacity: .95; --wet-opacity: .6; --wet-scale: 1.15; --wisp-opacity: .46; }
-.conc-scene .conc-spray,
-.conc-scene .conc-wisp { opacity: var(--conc-opacity, 1); }
+.conc-scene[data-intensity="1"] { --spray-opacity: .35; --wet-opacity: .16; --wet-scale: .55; }
+.conc-scene[data-intensity="2"] { --spray-opacity: .5; --wet-opacity: .24; --wet-scale: .7; }
+.conc-scene[data-intensity="3"] { --spray-opacity: .65; --wet-opacity: .34; --wet-scale: .85; }
+.conc-scene[data-intensity="4"] { --spray-opacity: .8; --wet-opacity: .46; --wet-scale: 1; }
+.conc-scene[data-intensity="5"] { --spray-opacity: .95; --wet-opacity: .6; --wet-scale: 1.15; }
+.conc-scene .conc-spray { opacity: var(--conc-opacity, 1); }
 .conc-scene .conc-spray .conc-spray-drop { opacity: 0; }
 @media (prefers-color-scheme: dark) {
 .conc-bottle-glass { fill: rgba(255, 255, 255, .08); }
 .conc-strip-paper { fill: #2a2622; }
-.conc-hand-skin { fill: #3a3128; }
+.conc-strip-hole { fill: #3a332b; }
   .conc-bottle-highlight, .conc-bottle-highlight-2 { opacity: .25; }
 }
 @media (prefers-reduced-motion: reduce) {
-.conc-hand,
 .conc-strip-wet,
 .conc-strip-wet-edge,
-.conc-wisp,
+.conc-strip-wet-rim,
+.conc-strip-drops,
 .conc-spray { transition: none; }
-.conc-scene.is-spraying .conc-hand { transform: none; }
-.conc-scene.is-spraying .conc-sprayer-group { transform: none; }
-.conc-scene.is-spraying .conc-spray { transform: none; }
+.conc-scene.is-spraying .conc-sprayer-group { animation: none; }
+.conc-scene.is-spraying .conc-spray { animation: none; }
 .conc-scene.is-spraying .conc-spray-drop { animation: none; }
 .conc-scene.is-spraying .conc-spray-mist { animation: none; }
 }
