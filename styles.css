@@ -9090,13 +9090,21 @@ fill: rgba(255, 255, 255, .92);
 stroke: var(--ink-2, #3d3d3d);
 stroke-width: 1.4;
 }
-.conc-bottle-liquid { fill: var(--conc-liquid, #e8a0b4); }
-.conc-bottle-neck,
-.conc-bottle-sprayer {
-fill: rgba(255, 255, 255, .92);
-stroke: var(--ink-2, #3d3d3d);
-stroke-width: 1.2;
+.conc-bottle-liquid { fill: url(#conc-liquid-grad); }
+.conc-liquid-stop-top { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .5; }
+.conc-liquid-stop-bot { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .95; }
+.conc-bottle-neck {
+  fill: rgba(255, 255, 255, .92);
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: 1.2;
 }
+.conc-bottle-sprayer {
+  fill: var(--ink-2, #3d3d3d);
+  stroke: var(--ink-2, #3d3d3d);
+  stroke-width: 1.2;
+}
+.conc-bottle-sprayer-hi { fill: #fff; opacity: .4; }
+.conc-bottle-highlight { fill: #fff; opacity: .55; }
 .conc-bottle-cap {
 fill: var(--ink-2, #3d3d3d);
 opacity: .85;
@@ -9109,21 +9117,18 @@ stroke: var(--ink-2, #3d3d3d);
 stroke-width: 1.2;
 }
 .conc-strip-wet {
-fill: var(--conc-liquid, #e8a0b4);
-opacity: var(--wet-opacity, .18);
-transform: scale(var(--wet-scale, .6));
-transform-origin: 196px 196px;
-transition: opacity 200ms var(--ease-out, ease), transform 200ms var(--ease-out, ease);
+  fill: url(#conc-wet-grad);
+  stroke: var(--conc-liquid, #e8a0b4);
+  stroke-width: 1;
+  stroke-opacity: .45;
+  opacity: var(--wet-opacity, .18);
+  transform: scale(var(--wet-scale, .6));
+  transform-origin: 196px 196px;
+  transition: opacity 200ms var(--ease-out, ease), transform 200ms var(--ease-out, ease);
 }
-.conc-strip-wet-edge {
-fill: none;
-stroke: var(--conc-liquid, #e8a0b4);
-stroke-width: 1;
-opacity: calc(var(--wet-opacity, .18) * .8);
-transform: scale(var(--wet-scale, .6));
-transform-origin: 196px 196px;
-transition: opacity 200ms var(--ease-out, ease), transform 200ms var(--ease-out, ease);
-}
+.conc-wet-stop-0 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .9; }
+.conc-wet-stop-1 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .5; }
+.conc-wet-stop-2 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: 0; }
 .conc-wisp {
 fill: none;
 stroke: var(--ink-3, #616161);
@@ -9138,6 +9143,31 @@ transition: opacity 200ms var(--ease-out, ease);
 .conc-hand-line { fill: none; stroke: var(--ink-2, #3d3d3d); stroke-width: 1.1; }
 .conc-scene.is-spraying .conc-hand { transform: translateY(3px); }
 .conc-spray-drop { fill: var(--conc-liquid, #e8a0b4); opacity: var(--spray-opacity, .5); }
+/* 喷雾飞行：每次按压，雾滴从喷嘴飞向纸条，远的后到，像真喷雾一样散开。
+   只在 is-spraying 期间播一次；平时雾滴静止在落点。 */
+@keyframes conc-spray-fly {
+  from { transform: translate(var(--dx, 0px), var(--dy, 0px)); opacity: 0; }
+  to { transform: translate(0, 0); opacity: var(--spray-opacity, .5); }
+}
+.conc-scene.is-spraying .conc-spray-drop {
+  animation: conc-spray-fly .45s cubic-bezier(.2, .7, .3, 1) var(--fd, 0ms) both;
+}
+.conc-spray-mist {
+  fill: url(#conc-mist-grad);
+  filter: url(#conc-mist-blur);
+  opacity: var(--spray-opacity, .5);
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+.conc-mist-stop-0 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: .75; }
+.conc-mist-stop-1 { stop-color: var(--conc-liquid, #e8a0b4); stop-opacity: 0; }
+@keyframes conc-mist-puff {
+  from { transform: scaleX(.15); opacity: 0; }
+  to { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
+}
+.conc-scene.is-spraying .conc-spray-mist {
+  animation: conc-mist-puff .5s ease-out both;
+}
 .conc-spray { transition: opacity 200ms var(--ease-out, ease); }
 .conc-scene[data-intensity="1"] { --spray-opacity: .35; --wet-opacity: .16; --wet-scale: .55; --wisp-opacity: .14; }
 .conc-scene[data-intensity="2"] { --spray-opacity: .5; --wet-opacity: .24; --wet-scale: .7; --wisp-opacity: .2; }
@@ -9151,6 +9181,7 @@ transition: opacity 200ms var(--ease-out, ease);
 .conc-bottle-glass { fill: rgba(255, 255, 255, .08); }
 .conc-strip-paper { fill: #2a2622; }
 .conc-hand-skin { fill: #3a3128; }
+  .conc-bottle-highlight { opacity: .25; }
 }
 @media (prefers-reduced-motion: reduce) {
 .conc-hand,
@@ -9159,6 +9190,8 @@ transition: opacity 200ms var(--ease-out, ease);
 .conc-wisp,
 .conc-spray { transition: none; }
 .conc-scene.is-spraying .conc-hand { transform: none; }
+.conc-scene.is-spraying .conc-spray-drop { animation: none; }
+.conc-scene.is-spraying .conc-spray-mist { animation: none; }
 }
 
 :root {

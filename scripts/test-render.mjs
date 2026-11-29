@@ -2287,7 +2287,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('场景图存在且整块 aria-hidden（波纹只做展示）',
     !!scene && scene.attrs['aria-hidden'] === 'true',
     scene ? String(scene.attrs['aria-hidden']) : '(无场景图)');
-  ok('试香场景是香水瓶 + 试香片 + 纤细手 + 喷雾，无人物、无旧雾层，且没有一个 button',
+  ok('试香场景是香水瓶 + 试香片 + 纤细手（5 片分指：腕掌+食指+中指+无名指+拇指）+ 喷雾，无人物、无旧雾层，且没有一个 button',
     !!scene
     && scene.querySelectorAll('.conc-scene-svg').length === 1
     && scene.querySelectorAll('.conc-bottle').length === 1
@@ -2298,9 +2298,10 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-strip-wet').length === 1
     && scene.querySelectorAll('.conc-wisp').length === 2
     && scene.querySelectorAll('.conc-hand').length === 1
-    && scene.querySelectorAll('.conc-hand-skin').length === 1
+    && scene.querySelectorAll('.conc-hand-skin').length === 5
     && scene.querySelectorAll('.conc-spray').length === 1
-    && scene.querySelectorAll('.conc-spray-drop').length === 16
+    && scene.querySelectorAll('.conc-spray-mist').length === 1
+    && scene.querySelectorAll('.conc-spray-drop').length === 12
     && scene.querySelectorAll('.conc-figure').length === 0
     && scene.querySelectorAll('.conc-mist').length === 0
     && scene.querySelectorAll('.conc-ripple').length === 0
@@ -2308,23 +2309,28 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     `bottle ${scene ? scene.querySelectorAll('.conc-bottle').length : 0} / `
     + `strip ${scene ? scene.querySelectorAll('.conc-strip').length : 0} / `
     + `hand ${scene ? scene.querySelectorAll('.conc-hand').length : 0} / `
-    + `spray drops ${scene ? scene.querySelectorAll('.conc-spray-drop').length : 0} / `
+    + `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / spray drops ${scene ? scene.querySelectorAll('.conc-spray-drop').length : 0} / `
     + `figure ${scene ? scene.querySelectorAll('.conc-figure').length : 0} / `
     + `buttons ${scene ? scene.querySelectorAll('button').length : 0}`);
 
-  ok('喷雾是细雾粒点、无湍流滤镜，湿痕与香气在试香片上',
+  ok('喷雾是柔雾锥（渐变+模糊）+ 细雾滴，无湍流/置换滤镜，湿痕是有机水渍',
     !!scene
+    && scene.querySelectorAll('.conc-spray-mist').length === 1
+    && scene.querySelectorAll('feGaussianBlur').length === 1
     && scene.querySelectorAll('feTurbulence').length === 0
     && scene.querySelectorAll('feDisplacementMap').length === 0
     && scene.querySelectorAll('.conc-strip-wet').length === 1
+    && scene.querySelectorAll('.conc-strip-wet-edge').length === 0
     && scene.querySelectorAll('.conc-wisp').length === 2,
-    `turbulence ${scene ? scene.querySelectorAll('feTurbulence').length : 0} / wet ${scene ? scene.querySelectorAll('.conc-strip-wet').length : 0}`);
+    `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / blur ${scene ? scene.querySelectorAll('feGaussianBlur').length : 0} / turbulence ${scene ? scene.querySelectorAll('feTurbulence').length : 0} / wet ${scene ? scene.querySelectorAll('.conc-strip-wet').length : 0}`);
 
   /* ---- 3-5a：固定舞台与人物/涟漪同心（几何规则由真实浏览器另行验收）---- */
   const concCss = fs.readFileSync(path.join(ROOT, 'styles/src/90-quiz-v6.css'), 'utf8');
   const mistCss = fs.readFileSync(path.join(ROOT, 'styles/src/104-batch4-wheel-concentration.css'), 'utf8');
-  ok('瓶身液体用 --conc-liquid 变色，湿痕与香气随档位变量控制',
-    /\.conc-bottle-liquid\s*\{[^}]*fill:\s*var\(--conc-liquid/.test(mistCss)
+  ok('瓶身液体用 --conc-liquid 变色（渐变两档都走该变量），湿痕与香气随档位变量控制',
+    /\.conc-bottle-liquid\s*\{[^}]*fill:\s*url\(#conc-liquid-grad\)/.test(mistCss)
+    && /\.conc-liquid-stop-top\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
+    && /\.conc-liquid-stop-bot\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
     && /\.conc-strip-wet\s*\{[^}]*opacity:\s*var\(--wet-opacity/.test(mistCss)
     && /\.conc-wisp\s*\{[^}]*opacity:\s*var\(--wisp-opacity/.test(mistCss)
     && scene.querySelectorAll('.conc-bottle-liquid').length === 1,
@@ -2348,8 +2354,21 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
   ok('五档强度变量齐全（喷量 / 湿痕 / 香气随档位递增）',
     /\.conc-scene\[data-intensity="5"\][^}]*--wet-opacity:\s*\.6/.test(mistCss)
     && /\.conc-scene\[data-intensity="1"\][^}]*--wet-opacity:\s*\.16/.test(mistCss)
-    && scene.querySelectorAll('.conc-spray-drop').length === 16,
-    'intensity 1→5 wet .16→.6 / 16 spray drops');
+    && scene.querySelectorAll('.conc-spray-drop').length === 12,
+    'intensity 1→5 wet .16→.6 / 12 spray drops');
+  /* 喷雾飞行：每滴带 --dx/--dy（相对喷嘴位移）与 --fd（起飞延迟），
+     远的后到；CSS 有 conc-spray-fly 关键帧与 is-spraying 触发规则。 */
+  const sprayDrops = [...scene.querySelectorAll('.conc-spray-drop')];
+  const fdOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--fd')) || 0;
+  ok('喷雾飞行：12 滴各带 --dx/--dy/--fd，远滴比近滴晚飞，CSS 有飞行关键帧与雾锥 puff',
+    sprayDrops.length === 12
+    && sprayDrops.every((d) => d.style.getPropertyValue('--dx') && d.style.getPropertyValue('--dy') && d.style.getPropertyValue('--fd'))
+    && fdOf(12) > fdOf(1)
+    && /@keyframes\s+conc-spray-fly/.test(mistCss)
+    && /\.conc-scene\.is-spraying\s+\.conc-spray-drop\s*\{[^}]*animation:\s*conc-spray-fly/.test(mistCss)
+    && /@keyframes\s+conc-mist-puff/.test(mistCss)
+    && /\.conc-scene\.is-spraying\s+\.conc-spray-mist\s*\{[^}]*animation:\s*conc-mist-puff/.test(mistCss),
+    `drops ${sprayDrops.length} / fd(1)=${fdOf(1)}ms fd(12)=${fdOf(12)}ms`);
   const pulseFrames = (concCss.match(/@keyframes\s+conc-pulse\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
   ok('浓度扩散保留一次性柔光反馈，且不使用位移动画',
     /scale\(\.9\)/.test(pulseFrames) && /scale\(1\.22\)/.test(pulseFrames)
@@ -2512,7 +2531,8 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
 
   ok('试香场景 CSS 齐全：单张 SVG + 液体变色 + 五档湿痕/香气变量',
     /\.conc-scene-svg\s*\{[^}]*overflow:\s*visible/.test(mistCss)
-    && /\.conc-bottle-liquid\s*\{[^}]*fill:\s*var\(--conc-liquid/.test(mistCss)
+    && /\.conc-bottle-liquid\s*\{[^}]*fill:\s*url\(#conc-liquid-grad\)/.test(mistCss)
+    && /\.conc-liquid-stop-top\s*\{[^}]*stop-color:\s*var\(--conc-liquid/.test(mistCss)
     && /\.conc-strip-wet\s*\{[^}]*opacity:\s*var\(--wet-opacity/.test(mistCss)
     && /\.conc-wisp\s*\{[^}]*opacity:\s*var\(--wisp-opacity/.test(mistCss)
     && /\.conc-scene\[data-intensity="1"\][^}]*--wet-opacity:\s*\.16/.test(mistCss)

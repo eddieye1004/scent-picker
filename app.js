@@ -4248,10 +4248,11 @@ const FAM_LIQUID = {
   fresh: '#7fb8a6',
   gourmand: '#c08a5a',
 };
-const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M 150,0 C 141,14 132,27 121,39 C 110,51 96,59 83,68 C 74,74 67,82 65,91 C 63.5,98 65.5,103 69,103 C 73,103 76,97 78,89 C 79.5,84 81,80 82.5,79 C 82,92 82.2,107 82.8,120 C 83.2,128 84,135 85.2,138.6 C 86,140.4 88,140.4 88.8,138.6 C 90.2,135 91.2,127 91.8,117 C 92.5,105 93.2,94 94.5,84 C 95.8,94 96.5,106 98.2,113.5 C 99.6,119 104.2,119.5 106.5,114.5 C 108.5,110 108.5,100 108,90 C 109,98 110,105.5 112,109.5 C 113.8,113.2 118,113 119.8,108.2 C 121.5,103.5 121.5,95 121,86.5 C 122,92.5 123,98 124.8,101 C 126.5,104 130.5,103.2 132,98.5 C 134,92 134.5,82 134,71 C 133.5,58 140,44 150,31 C 161,18 172,9 184,0" fill="#f6e8dd" stroke="#3d3d3d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
-  <path class="conc-hand-line" d="M 94.5,84 C 95.8,76 98.5,68 102.5,62" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />
-  <path class="conc-hand-line" d="M 108,90 C 109,82 111.2,74 114.5,68" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />
-  <path class="conc-hand-line" d="M 121,86.5 C 121.8,80 123.2,74 125.5,69" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />`;
+const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M150 0 C149 25 150 49 140 70 C133 85 118 93 114 105 C121 110 131 124 137 128 C141 129 144 124 146 119 C152 104 150 91 154 78 C165 50 164 28 168 0 C162 0 156 0 150 0 Z" />
+<path class="conc-hand-skin" d="M117 100 C110 110 102 124 94 136 C92 139 93 141 95 141 C97 141 98 139 99 137 C107 127 115 114 123 104 C121 102 119 101 117 100 Z" />
+<path class="conc-hand-skin" d="M124 107 C117 119 111 135 106 147 C104 150 106 152 108 152 C110 152 111 149 112 147 C118 135 123 122 130 111 C128 109 126 108 124 107 Z" />
+<path class="conc-hand-skin" d="M131 115 C128 126 125 139 119 151 C117 154 117 158 120 158 C122 158 124 154 125 151 C131 140 135 129 137 119 C135 117 133 116 131 115 Z" />
+<path class="conc-hand-skin" d="M139 119 C137 132 137 145 130 154 C124 161 114 166 106 170 C103 172 102 175 105 175 C110 175 127 165 134 158 C144 148 144 132 146 119 C144 117 141 117 139 119 Z" />`;
 function renderConcentration() {
   const wrap = el('div', { class: 'fade-in' });
   const head = stepHead('concentration');
@@ -4285,22 +4286,45 @@ function renderConcentration() {
   const sceneSvg = svgEl('svg', { class: 'conc-scene-svg', viewBox: '0 0 280 280', focusable: 'false', 'aria-hidden': 'true' });
   /* 瓶：瓶身 + 液体（下 2/3）+ 标签（空白，图标由 paintBottleIcon 填入）
      + 瓶颈 + 喷头 + 朝右的喷嘴。 */
+  /* 渐变定义：液体（上浅下深）、雾锥（喷嘴浓→纸条淡）、湿痕（中心深→边缘淡）。 */
+  const defs = svgEl('defs', {});
+  const liquidGrad = svgEl('linearGradient', { id: 'conc-liquid-grad', x1: '0', y1: '0', x2: '0', y2: '1' });
+  liquidGrad.append(
+    svgEl('stop', { class: 'conc-liquid-stop-top', offset: '0' }),
+    svgEl('stop', { class: 'conc-liquid-stop-bot', offset: '1' }),
+  );
+  const mistGrad = svgEl('linearGradient', { id: 'conc-mist-grad', x1: '116', y1: '150', x2: '174', y2: '172', gradientUnits: 'userSpaceOnUse' });
+  mistGrad.append(
+    svgEl('stop', { class: 'conc-mist-stop-0', offset: '0' }),
+    svgEl('stop', { class: 'conc-mist-stop-1', offset: '1' }),
+  );
+  const wetGrad = svgEl('radialGradient', { id: 'conc-wet-grad', cx: '0.5', cy: '0.5', r: '0.5' });
+  wetGrad.append(
+    svgEl('stop', { class: 'conc-wet-stop-0', offset: '0' }),
+    svgEl('stop', { class: 'conc-wet-stop-1', offset: '0.65' }),
+    svgEl('stop', { class: 'conc-wet-stop-2', offset: '1' }),
+  );
+  const mistBlur = svgEl('filter', { id: 'conc-mist-blur', x: '-30%', y: '-30%', width: '160%', height: '160%' });
+  mistBlur.append(svgEl('feGaussianBlur', { stdDeviation: '3.5' }));
+  defs.append(liquidGrad, mistGrad, wetGrad, mistBlur);
+  /* 瓶：肩线收窄的瓶身 + 渐变液体（带弯月液面）+ 玻璃高光 + 深色喷头 + 标签。 */
   const bottleG = svgEl('g', { class: 'conc-bottle' });
   bottleG.append(
-    svgEl('path', { class: 'conc-bottle-glass', d: 'M62 240 L62 186 Q62 172 76 172 L98 172 Q112 172 112 186 L112 240 Z' }),
-    svgEl('path', { class: 'conc-bottle-liquid', d: 'M63 240 L63 200 Q63 196 67 196 L107 196 Q111 196 111 200 L111 240 Z' }),
-    svgEl('rect', { class: 'conc-bottle-label', x: '71', y: '204', width: '32', height: '28', rx: '2' }),
+    svgEl('path', { class: 'conc-bottle-glass', d: 'M60 240 L60 198 C60 186 66 178 76 175 L98 175 C108 178 114 186 114 198 L114 240 Z' }),
+    svgEl('path', { class: 'conc-bottle-liquid', d: 'M62 240 L62 203 Q87 206 112 203 L112 240 Z' }),
+    svgEl('rect', { class: 'conc-bottle-highlight', x: '64', y: '182', width: '5', height: '52', rx: '2.5' }),
+    svgEl('rect', { class: 'conc-bottle-label', x: '70', y: '206', width: '34', height: '30', rx: '2' }),
     svgEl('g', { class: 'conc-bottle-label-icon' }),
-    svgEl('rect', { class: 'conc-bottle-neck', x: '79', y: '160', width: '16', height: '13' }),
-    svgEl('rect', { class: 'conc-bottle-sprayer', x: '74', y: '142', width: '26', height: '19', rx: '2' }),
-    svgEl('rect', { class: 'conc-bottle-cap', x: '100', y: '147', width: '15', height: '6', rx: '2' }),
+    svgEl('rect', { class: 'conc-bottle-neck', x: '80', y: '160', width: '14', height: '16' }),
+    svgEl('rect', { class: 'conc-bottle-sprayer', x: '74', y: '142', width: '26', height: '18', rx: '2' }),
+    svgEl('rect', { class: 'conc-bottle-sprayer-hi', x: '76', y: '143.5', width: '22', height: '1.5', rx: '0.75' }),
+    svgEl('rect', { class: 'conc-bottle-cap', x: '100', y: '148', width: '15', height: '6', rx: '2' }),
   );
   /* 试香片：微倾的米白纸片 + 湿痕（喷雾落点）+ 两条上升香气。 */
   const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(4 196 240)' });
   stripG.append(
     svgEl('rect', { class: 'conc-strip-paper', x: '178', y: '148', width: '36', height: '92', rx: '4' }),
-    svgEl('ellipse', { class: 'conc-strip-wet', cx: '196', cy: '196', rx: '11', ry: '16' }),
-    svgEl('ellipse', { class: 'conc-strip-wet-edge', cx: '196', cy: '196', rx: '13', ry: '18' }),
+    svgEl('path', { class: 'conc-strip-wet', d: 'M196 182 C201 181 206 184 208 189 C210 194 209 200 206 205 C203 210 198 213 193 211 C188 209 184 205 183 199 C182 193 184 187 188 184 C190 182 193 182 196 182 Z' }),
     svgEl('path', { class: 'conc-wisp', d: 'M188 168 C 186 152 190 140 187 128' }),
     svgEl('path', { class: 'conc-wisp', d: 'M202 166 C 205 150 201 138 204 124' }),
   );
@@ -4311,19 +4335,30 @@ function renderConcentration() {
   const handG = svgEl('g', { class: 'conc-hand' });
   handG.innerHTML = CONC_HAND_SVG;
   const sprayG = svgEl('g', { class: 'conc-spray' });
+  /* 柔雾：从喷嘴张开的软雾锥（渐变 + 模糊）是喷雾主体；再加 12 粒极细雾滴
+     做雾化质感，仍走 --dx/--dy/--fd 飞行。 */
+  sprayG.appendChild(svgEl('path', {
+    class: 'conc-spray-mist', d: 'M116 148 L172 156 L172 188 L116 154 Z',
+  }));
   const sprayDots = [
-    [122, 150, 2.2], [130, 148, 1.8], [138, 150, 2.4], [146, 152, 1.6],
-    [154, 154, 2.2], [162, 158, 1.8], [170, 162, 2.4], [126, 156, 1.6],
-    [136, 158, 2.0], [146, 160, 1.8], [156, 164, 2.2], [166, 168, 1.6],
-    [132, 162, 1.4], [144, 166, 1.8], [158, 170, 1.4], [172, 172, 2.0],
+    [124, 150, 1.1], [132, 149, 0.9], [140, 151, 1.2], [148, 153, 1.0],
+    [156, 156, 1.3], [164, 160, 1.1], [170, 164, 1.2], [128, 157, 1.0],
+    [138, 159, 1.1], [148, 162, 0.9], [158, 166, 1.2], [168, 171, 1.0],
   ];
+  /* 喷雾飞行：每滴记下它相对喷嘴（116,150）的位移 --dx/--dy 与起飞延迟 --fd。
+     喷嘴近的先飞、远的后到，0.45s 内一串雾滴依次落到纸条上。 */
+  const SPRAY_NOZZLE = [116, 150];
   sprayDots.forEach(([cx, cy, r], i) => {
+    const dx = SPRAY_NOZZLE[0] - cx;
+    const dy = SPRAY_NOZZLE[1] - cy;
+    const fd = Math.round((Math.hypot(dx, dy) / 60) * 180);
     sprayG.appendChild(svgEl('circle', {
       class: 'conc-spray-drop', cx: String(cx), cy: String(cy), r: String(r),
       'data-drop': String(i + 1),
+      style: `--dx:${dx}px; --dy:${dy}px; --fd:${fd}ms`,
     }));
   });
-  sceneSvg.append(bottleG, stripG, handG, sprayG);
+  sceneSvg.append(defs, bottleG, stripG, handG, sprayG);
   scene.appendChild(sceneSvg);
 
   /* 档位只写 data-intensity（1–5）：喷量 / 湿痕 / 香气的强度全由 CSS 五档变量
@@ -4514,6 +4549,12 @@ function renderConcentration() {
   const actions = navBar('concentration');
   actions.setAttribute('data-conc-order', '3');
   wrap.appendChild(actions);
+  /* 进页即喷一次：让用户第一眼就看到香水落到纸条上。 */
+  if (typeof requestAnimationFrame === 'function') {
+    requestAnimationFrame(() => setTimeout(firePulse, 150));
+  } else {
+    setTimeout(firePulse, 150);
+  }
   return wrap;
 }
 
