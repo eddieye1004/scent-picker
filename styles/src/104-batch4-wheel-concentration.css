@@ -286,7 +286,7 @@
 .conc-spray-mist {
   fill: url(#conc-mist-grad);
   filter: url(#conc-mist-blur);
-  opacity: calc(var(--spray-opacity, .5) * .35);
+  opacity: 0;
   transform-box: fill-box;
   transform-origin: left center;
 }
@@ -298,7 +298,7 @@
 @keyframes conc-mist-puff {
   0% { transform: scaleX(.15); opacity: 0; }
   55% { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
-  100% { transform: scaleX(1); opacity: calc(var(--spray-opacity, .5) * .35); }
+  100% { transform: scaleX(1); opacity: 0; }
 }
 .conc-scene.is-spraying .conc-spray-mist {
   animation: conc-mist-puff .31s ease-out both;

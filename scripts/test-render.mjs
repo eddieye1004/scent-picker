@@ -2401,7 +2401,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     'intensity 1→5 wet .16→.6 / 16 spray drops');
   /* 喷雾飞行：每滴带 --dx/--dy（相对出雾孔位移）、--dur（60+2.2×距离）
      与 --del（起飞延迟）；圆心写在落点 E，起飞点 E+(dx,dy) 就是出雾孔
-     S=(115,152)；CSS 有 conc-spray-fly 关键帧与雾锥 puff（展开后回到淡淡常驻雾）。 */
+     S=(115,152)；CSS 有 conc-spray-fly 关键帧与雾锥 puff（展开后雾散尽，静止无雾）。 */
   const sprayDrops = [...scene.querySelectorAll('.conc-spray-drop')];
   const durOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--dur')) || 0;
   const delOf = (n) => parseFloat(sprayDrops[n - 1].style.getPropertyValue('--del')) || 0;
@@ -2412,7 +2412,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
       Number(d.getAttribute('cy')) + parseFloat(d.style.getPropertyValue('--dy')),
     ];
   };
-  ok('喷雾飞行：16 滴各带 --dx/--dy/--dur/--del，起飞点即出雾孔，远滴飞得久，雾锥 puff 后回到淡淡常驻雾',
+  ok('喷雾飞行：16 滴各带 --dx/--dy/--dur/--del，起飞点即出雾孔，远滴飞得久，雾锥 puff 后雾散尽（静止无雾）',
     sprayDrops.length === 16
     && sprayDrops.every((d) => d.style.getPropertyValue('--dx') && d.style.getPropertyValue('--dy') && d.style.getPropertyValue('--dur') && d.style.getPropertyValue('--del'))
     && sprayDrops.every((d, i) => {
@@ -2424,7 +2424,8 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && /\.conc-scene\.is-spraying\s+\.conc-spray-drop\s*\{[^}]*animation:\s*conc-spray-fly/.test(mistCss)
     && /@keyframes\s+conc-mist-puff/.test(mistCss)
     && /\.conc-scene\.is-spraying\s+\.conc-spray-mist\s*\{[^}]*animation:\s*conc-mist-puff/.test(mistCss)
-    && /\.conc-spray-mist\s*\{[^}]*opacity:\s*calc\(var\(--spray-opacity/.test(mistCss),
+    && /\.conc-spray-mist\s*\{[^}]*opacity:\s*0/.test(mistCss)
+    && /@keyframes\s+conc-mist-puff[\s\S]*?100%\s*\{[^}]*opacity:\s*0/.test(mistCss),
     `drops ${sprayDrops.length} / dur(1)=${durOf(1)}ms dur(16)=${durOf(16)}ms`);
   const pulseFrames = (concCss.match(/@keyframes\s+conc-pulse\s*\{([\s\S]*?)\n\}/) || [])[1] || '';
   ok('浓度扩散保留一次性柔光反馈，且不使用位移动画',
