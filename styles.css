@@ -9113,11 +9113,21 @@ stroke-width: 1.05;
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: .7;
 }
-.conc-bottle-collar {
-  fill: none;
+.conc-bottle-collar-band {
+  fill: url(#conc-metal-grad);
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: .5;
+  opacity: .95;
 }
+.conc-bottle-collar-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .5;
+  opacity: .5;
+}
+.conc-metal-stop-0 { stop-color: #ddd5c2; stop-opacity: .95; }
+.conc-metal-stop-1 { stop-color: #a89e86; stop-opacity: .95; }
+.conc-metal-stop-2 { stop-color: #e8e1cf; stop-opacity: .95; }
 .conc-bottle-sprayer {
   fill: var(--ink-2, #3d3d3d);
   stroke: var(--ink-2, #3d3d3d);
@@ -9153,6 +9163,20 @@ stroke-width: 1.05;
   stroke-linecap: round;
   opacity: .42;
 }
+.conc-bottle-bubble { fill: #fff; opacity: .55; }
+.conc-bottle-cap-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .5;
+  opacity: .35;
+}
+.conc-bottle-shoulder-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .8;
+  stroke-linecap: round;
+  opacity: .25;
+}
 .conc-bottle-cap {
 fill: var(--ink-2, #3d3d3d);
 opacity: .85;
@@ -9181,6 +9205,20 @@ stroke-width: 1.2;
   stroke-width: .5;
   stroke-opacity: .3;
 }
+.conc-strip-fiber {
+  fill: none;
+  stroke: #8a7f6a;
+  stroke-width: .5;
+  opacity: .12;
+}
+.conc-strip-mark {
+  fill: none;
+  stroke: #8a7f6a;
+  stroke-width: .6;
+  opacity: .45;
+}
+.conc-strip-mark-dot { fill: #8a7f6a; opacity: .45; }
+.conc-strip-ground { fill: var(--ink-2, #3d3d3d); opacity: .06; }
 .conc-strip-wet {
   fill: url(#conc-wet-grad);
   opacity: var(--wet-opacity, .18);
@@ -9239,6 +9277,7 @@ stroke-width: 1.2;
 .conc-mist-stop-0 { stop-color: #9c8c80; stop-opacity: .28; }
 .conc-mist-stop-1 { stop-color: #9c8c80; stop-opacity: .16; }
 .conc-mist-stop-2 { stop-color: #9c8c80; stop-opacity: 0; }
+.conc-spray-mote { fill: #9c8c80; opacity: .35; }
 @keyframes conc-mist-puff {
   0% { transform: scaleX(.15); opacity: 0; }
   55% { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
@@ -9260,6 +9299,9 @@ stroke-width: 1.2;
 .conc-strip-paper { fill: #2a2622; }
 .conc-strip-hole { fill: #3a332b; }
   .conc-bottle-highlight, .conc-bottle-highlight-2 { opacity: .25; }
+.conc-strip-fiber { opacity: .06; }
+.conc-strip-mark, .conc-strip-mark-dot { opacity: .3; }
+.conc-spray-mote { opacity: .25; }
 }
 @media (prefers-reduced-motion: reduce) {
 .conc-strip-wet,

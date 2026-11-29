@@ -2315,17 +2315,27 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-bottle-label-icon').length === 1
     && scene.querySelectorAll('.conc-bottle-shadow').length === 1
     && scene.querySelectorAll('.conc-bottle-sheen').length === 1
+    && scene.querySelectorAll('.conc-bottle-bubble').length === 2
+    && scene.querySelectorAll('.conc-bottle-collar-band').length === 1
+    && scene.querySelectorAll('.conc-bottle-collar-hi').length === 1
+    && scene.querySelectorAll('.conc-bottle-cap-hi').length === 1
+    && scene.querySelectorAll('.conc-bottle-shoulder-hi').length === 1
     && scene.querySelectorAll('.conc-bottle-sprayer-band').length === 1
     && scene.querySelectorAll('.conc-strip').length === 1
     && scene.querySelectorAll('.conc-strip-hole').length === 1
+    && scene.querySelectorAll('.conc-strip-fiber').length === 3
+    && scene.querySelectorAll('.conc-strip-mark').length === 1
+    && scene.querySelectorAll('.conc-strip-mark-dot').length === 1
+    && scene.querySelectorAll('.conc-strip-ground').length === 1
     && scene.querySelectorAll('.conc-strip-wet').length === 1
     && scene.querySelectorAll('.conc-strip-wet-rim').length === 1
-    && scene.querySelectorAll('.conc-strip-droplet').length === 3
+    && scene.querySelectorAll('.conc-strip-droplet').length === 4
     && scene.querySelectorAll('.conc-wisp').length === 0
     && scene.querySelectorAll('.conc-hand').length === 0
     && scene.querySelectorAll('.conc-hand-skin').length === 0
     && scene.querySelectorAll('.conc-spray').length === 1
     && scene.querySelectorAll('.conc-spray-mist').length === 1
+    && scene.querySelectorAll('.conc-spray-mote').length === 3
     && scene.querySelectorAll('.conc-spray-drop').length === 16
     && scene.querySelectorAll('.conc-figure').length === 0
     && scene.querySelectorAll('.conc-mist').length === 0
@@ -2334,7 +2344,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     `bottle ${scene ? scene.querySelectorAll('.conc-bottle').length : 0} / `
     + `strip ${scene ? scene.querySelectorAll('.conc-strip').length : 0} / `
     + `hole ${scene ? scene.querySelectorAll('.conc-strip-hole').length : 0} / wet-rim ${scene ? scene.querySelectorAll('.conc-strip-wet-rim').length : 0} / droplets ${scene ? scene.querySelectorAll('.conc-strip-droplet').length : 0} / `
-    + `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / spray drops ${scene ? scene.querySelectorAll('.conc-spray-drop').length : 0} / `
+    + `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / motes ${scene ? scene.querySelectorAll('.conc-spray-mote').length : 0} / spray drops ${scene ? scene.querySelectorAll('.conc-spray-drop').length : 0} / `
     + `figure ${scene ? scene.querySelectorAll('.conc-figure').length : 0} / `
     + `buttons ${scene ? scene.querySelectorAll('button').length : 0}`);
 
@@ -2347,7 +2357,7 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     && scene.querySelectorAll('.conc-strip-wet').length === 1
     && scene.querySelectorAll('.conc-strip-wet-edge').length === 0
     && scene.querySelectorAll('.conc-strip-wet-rim').length === 1
-    && scene.querySelectorAll('.conc-strip-droplet').length === 3
+    && scene.querySelectorAll('.conc-strip-droplet').length === 4
     && scene.querySelectorAll('.conc-wisp').length === 0,
     `mist ${scene ? scene.querySelectorAll('.conc-spray-mist').length : 0} / blur ${scene ? scene.querySelectorAll('feGaussianBlur').length : 0} / turbulence ${scene ? scene.querySelectorAll('feTurbulence').length : 0} / wet ${scene ? scene.querySelectorAll('.conc-strip-wet').length : 0}`);
 
@@ -2358,13 +2368,16 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     /\.conc-bottle-liquid\s*\{[^}]*fill:\s*var\(--conc-liquid/.test(mistCss)
     && /\.conc-bottle-liquid\s*\{[^}]*opacity:\s*\.5/.test(mistCss)
     && !/#conc-liquid-grad/.test(mistCss)
+    && /\.conc-bottle-collar-band\s*\{[^}]*fill:\s*url\(#conc-metal-grad/.test(mistCss)
+    && /\.conc-strip-fiber\s*\{[^}]*opacity:\s*\.12/.test(mistCss)
+    && /\.conc-spray-mote\s*\{[^}]*opacity:\s*\.35/.test(mistCss)
     && /\.conc-strip-wet\s*\{[^}]*opacity:\s*var\(--wet-opacity/.test(mistCss)
     && /\.conc-strip-wet-rim\s*\{[^}]*opacity:\s*calc\(var\(--wet-opacity/.test(mistCss)
     && /@keyframes\s+conc-press/.test(mistCss)
     && /\.conc-scene\.is-spraying\s+\.conc-sprayer-group\s*\{[^}]*animation:\s*conc-press/.test(mistCss)
     && !/\.conc-wisp/.test(mistCss) && !/conc-hand/.test(mistCss)
     && scene.querySelectorAll('.conc-bottle-liquid').length === 1,
-    'liquid var(--conc-liquid) solid / wet 3-layer vars / conc-press');
+    'liquid var(--conc-liquid) solid / collar-band metal-grad / fiber / mote / wet 3-layer vars / conc-press');
   const sceneRule = (concCss.match(/\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   const mobileSceneRule = (concCss.match(/@media\s*\(max-width:\s*620px\)[\s\S]*?\.conc-scene\s*\{([^}]*)\}/) || [])[1] || '';
   ok('浓度舞台桌面 280×280、手机 224×224（留 16px 给吸底操作栏，类型标签不被盖），且溢出可见',
@@ -2540,6 +2553,12 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
     bottle: scene.querySelectorAll('.conc-bottle').length,
     strip: scene.querySelectorAll('.conc-strip').length,
     hole: scene.querySelectorAll('.conc-strip-hole').length,
+    collarBand: scene.querySelectorAll('.conc-bottle-collar-band').length,
+    bubbles: scene.querySelectorAll('.conc-bottle-bubble').length,
+    fibers: scene.querySelectorAll('.conc-strip-fiber').length,
+    mark: scene.querySelectorAll('.conc-strip-mark').length,
+    ground: scene.querySelectorAll('.conc-strip-ground').length,
+    motes: scene.querySelectorAll('.conc-spray-mote').length,
     spray: scene.querySelectorAll('.conc-spray-drop').length,
     wet: scene.querySelectorAll('.conc-strip-wet').length,
     wetRim: scene.querySelectorAll('.conc-strip-wet-rim').length,
@@ -2565,6 +2584,12 @@ ok(`${screenOf('concentration')}是浓淡（data-step=concentration）`, stepId(
       bottle: scene.querySelectorAll('.conc-bottle').length,
       strip: scene.querySelectorAll('.conc-strip').length,
       hole: scene.querySelectorAll('.conc-strip-hole').length,
+      collarBand: scene.querySelectorAll('.conc-bottle-collar-band').length,
+      bubbles: scene.querySelectorAll('.conc-bottle-bubble').length,
+      fibers: scene.querySelectorAll('.conc-strip-fiber').length,
+      mark: scene.querySelectorAll('.conc-strip-mark').length,
+      ground: scene.querySelectorAll('.conc-strip-ground').length,
+      motes: scene.querySelectorAll('.conc-spray-mote').length,
       spray: scene.querySelectorAll('.conc-spray-drop').length,
       wet: scene.querySelectorAll('.conc-strip-wet').length,
       wetRim: scene.querySelectorAll('.conc-strip-wet-rim').length,

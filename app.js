@@ -4298,9 +4298,15 @@ function renderConcentration() {
     svgEl('stop', { class: 'conc-wet-stop-2', offset: '0.75' }),
     svgEl('stop', { class: 'conc-wet-stop-3', offset: '1' }),
   );
+  const metalGrad = svgEl('linearGradient', { id: 'conc-metal-grad', x1: '80.5', y1: '167', x2: '93.5', y2: '171', gradientUnits: 'userSpaceOnUse' });
+  metalGrad.append(
+    svgEl('stop', { class: 'conc-metal-stop-0', offset: '0' }),
+    svgEl('stop', { class: 'conc-metal-stop-1', offset: '0.5' }),
+    svgEl('stop', { class: 'conc-metal-stop-2', offset: '1' }),
+  );
   const mistBlur = svgEl('filter', { id: 'conc-mist-blur', x: '-30%', y: '-30%', width: '160%', height: '160%' });
   mistBlur.append(svgEl('feGaussianBlur', { stdDeviation: '1.2' }));
-  defs.append(mistGrad, wetGrad, mistBlur);
+  defs.append(mistGrad, wetGrad, metalGrad, mistBlur);
   const stripClip = svgEl('clipPath', { id: 'conc-strip-clip' });
   stripClip.append(svgEl('rect', { x: '181', y: '146', width: '32', height: '94', rx: '4' }));
   defs.append(stripClip);
@@ -4315,23 +4321,28 @@ function renderConcentration() {
     svgEl('path', { class: 'conc-bottle-sprayer-hi', d: 'M78 142.5 H96' }),
     svgEl('rect', { class: 'conc-bottle-sprayer-band', x: '75', y: '156', width: '24', height: '3' }),
     svgEl('rect', { class: 'conc-bottle-cap', x: '99', y: '147', width: '16', height: '5', rx: '1' }),
+    svgEl('path', { class: 'conc-bottle-cap-hi', d: 'M101 148.5 H113' }),
     svgEl('circle', { class: 'conc-bottle-nozzle-hole', cx: '114.5', cy: '149.5', r: '0.55' }),
   );
   bottleG.append(
     svgEl('ellipse', { class: 'conc-bottle-shadow', cx: '87', cy: '242', rx: '30', ry: '2.6' }),
     svgEl('path', { class: 'conc-bottle-glass', d: 'M60 234 V199 C60 187 67 181 78 177 Q81 176 81 172 H93 Q93 176 96 177 C107 181 114 187 114 199 V234 Q114 240 108 240 H66 Q60 240 60 234 Z' }),
     svgEl('path', { class: 'conc-bottle-shoulder', d: 'M63.5 196 C64 187 71 184 79 181' }),
+    svgEl('path', { class: 'conc-bottle-shoulder-hi', d: 'M100 190 Q108 194 110 202' }),
     svgEl('path', { class: 'conc-bottle-base', d: 'M64 234 Q65 237 69 237 H105 Q109 237 110 234' }),
     svgEl('path', { class: 'conc-bottle-liquid', d: 'M64 202 Q87 205 110 202 V231 Q110 234 107 234 H67 Q64 234 64 231 Z' }),
     svgEl('path', { class: 'conc-bottle-surface', d: 'M64 202 Q87 205 110 202' }),
     svgEl('path', { class: 'conc-bottle-sheen', d: 'M66 206 Q87 208.5 108 206' }),
+    svgEl('circle', { class: 'conc-bottle-bubble', cx: '76', cy: '222', r: '0.7' }),
+    svgEl('circle', { class: 'conc-bottle-bubble', cx: '98', cy: '226', r: '0.5' }),
     svgEl('path', { class: 'conc-bottle-highlight', d: 'M65.5 205 V226' }),
     svgEl('path', { class: 'conc-bottle-highlight-2', d: 'M109 211 V226' }),
     svgEl('rect', { class: 'conc-bottle-label', x: '69', y: '208', width: '36', height: '22', rx: '1' }),
     svgEl('rect', { class: 'conc-bottle-label-inner', x: '70.5', y: '209.5', width: '33', height: '19', rx: '0.6' }),
     svgEl('g', { class: 'conc-bottle-label-icon' }),
     svgEl('rect', { class: 'conc-bottle-neck', x: '81', y: '159', width: '12', height: '14', rx: '1' }),
-    svgEl('path', { class: 'conc-bottle-collar', d: 'M81 168 H93 M81 170.5 H93' }),
+    svgEl('rect', { class: 'conc-bottle-collar-band', x: '80.5', y: '167', width: '13', height: '4', rx: '0.8' }),
+    svgEl('path', { class: 'conc-bottle-collar-hi', d: 'M82 168 H92' }),
     sprayerG,
   );
   /* 试香片：窄长纸条 + 顶部挂孔 + 纸影；湿痕三层（洇渍主斑 + 干边细环 +
@@ -4345,6 +4356,7 @@ function renderConcentration() {
     svgEl('circle', { class: 'conc-strip-droplet', cx: '183', cy: '168', r: '0.6' }),
     svgEl('circle', { class: 'conc-strip-droplet', cx: '186', cy: '175', r: '0.45' }),
     svgEl('circle', { class: 'conc-strip-droplet', cx: '188', cy: '169', r: '0.5' }),
+    svgEl('circle', { class: 'conc-strip-droplet', cx: '190', cy: '173', r: '0.4' }),
   );
   wetClipG.append(
     svgEl('path', { class: 'conc-strip-wet', d: WET_D }),
@@ -4352,9 +4364,15 @@ function renderConcentration() {
     wetDrops,
   );
   stripG.append(
+    svgEl('ellipse', { class: 'conc-strip-ground', cx: '197', cy: '242', rx: '14', ry: '1.8' }),
     svgEl('rect', { class: 'conc-strip-shadow', x: '182.5', y: '147.5', width: '32', height: '94', rx: '4' }),
     svgEl('rect', { class: 'conc-strip-paper', x: '181', y: '146', width: '32', height: '94', rx: '4' }),
     svgEl('circle', { class: 'conc-strip-hole', cx: '197', cy: '156', r: '2.3' }),
+    svgEl('path', { class: 'conc-strip-fiber', d: 'M184 198 H210' }),
+    svgEl('path', { class: 'conc-strip-fiber', d: 'M184 212 H210' }),
+    svgEl('path', { class: 'conc-strip-fiber', d: 'M184 226 H210' }),
+    svgEl('circle', { class: 'conc-strip-mark', cx: '197', cy: '233', r: '2.5' }),
+    svgEl('circle', { class: 'conc-strip-mark-dot', cx: '197', cy: '233', r: '0.7' }),
     wetClipG,
   );
   /* 喷雾：从喷嘴向纸条的扇形细雾，粒数随档位由 CSS 显隐。 */
@@ -4367,6 +4385,10 @@ function renderConcentration() {
   sprayG.appendChild(svgEl('path', {
     class: 'conc-spray-mist', d: 'M115 151 Q143 153 180 166 L180 177 Q146 161 115 153 Z',
   }));
+  /* 雾内微滴：3 颗悬在雾锥里的静态微滴，静止画面里喷雾也有颗粒感。 */
+  [[138, 158, .5], [152, 163, .65], [166, 168, .5]].forEach(([cx, cy, r]) => {
+    sprayG.appendChild(svgEl('circle', { class: 'conc-spray-mote', cx: String(cx), cy: String(cy), r: String(r) }));
+  });
   const SPRAY_ORIGIN = [115, 152];
   const sprayDots = [];
   const dropOffsets = [0, -2, 1.5, -0.8, 2.2, -1.5];

@@ -55,11 +55,13 @@
   transform: rotate(0deg) scale(var(--pill-scale, 1));
 }
 
-/* ---------- 腿 D（2026-11-29 重做，晚第三轮）：试香场景——香水瓶 + 试香片 ----------
+/* ---------- 腿 D（2026-11-29 重做，晚第四轮细节加码）：试香场景——香水瓶 + 试香片 ----------
    Eddie 12:28 真机判定：浓度页"全部得返工，香水雾的效果、人物是样子全部返工"；
    12:30 新设计：不要人物。画面 = 一张试香片 + 一瓶香水；点浓度/换档时
    喷头自己往下按、喷出香雾；喷量随档位变；试香片随后显出湿痕
    （洇渍 + 干边 + 细滴）。不要手，不要香气线。
+   16:28 Eddie：再加一点细节、做得再精致一点——金属颈圈做实、液内微气泡、
+   喷嘴顶高光、右肩弧形反光、纸纹三道、纸条底印、纸条底影、雾内微滴×3、细滴+1。
    场景是单张 SVG（viewBox 0 0 280 280），瓶/条/喷雾/湿痕都在画内；
    档位只改 data-intensity，强度由下面五档变量控制，不动 DOM 结构。 */
 .conc-scene-svg {
@@ -102,11 +104,22 @@
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: .7;
 }
-.conc-bottle-collar {
-  fill: none;
+/* 颈圈金属环：做实的金属套环（暖银渐变 + 顶缘亮线），替代原来两道细线。 */
+.conc-bottle-collar-band {
+  fill: url(#conc-metal-grad);
   stroke: var(--ink-2, #3d3d3d);
   stroke-width: .5;
+  opacity: .95;
 }
+.conc-bottle-collar-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .5;
+  opacity: .5;
+}
+.conc-metal-stop-0 { stop-color: #ddd5c2; stop-opacity: .95; }
+.conc-metal-stop-1 { stop-color: #a89e86; stop-opacity: .95; }
+.conc-metal-stop-2 { stop-color: #e8e1cf; stop-opacity: .95; }
 /* 喷头是深色金属件（按压处），与白瓶身拉开层次。 */
 .conc-bottle-sprayer {
   fill: var(--ink-2, #3d3d3d);
@@ -148,6 +161,21 @@
   stroke-linecap: round;
   opacity: .42;
 }
+/* 细节加码（2026-11-29 晚第四轮）：液内微气泡、喷嘴顶高光、右肩弧形反光。 */
+.conc-bottle-bubble { fill: #fff; opacity: .55; }
+.conc-bottle-cap-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .5;
+  opacity: .35;
+}
+.conc-bottle-shoulder-hi {
+  fill: none;
+  stroke: #fff;
+  stroke-width: .8;
+  stroke-linecap: round;
+  opacity: .25;
+}
 .conc-bottle-cap {
   fill: var(--ink-2, #3d3d3d);
   opacity: .85;
@@ -178,6 +206,22 @@
   stroke-width: .5;
   stroke-opacity: .3;
 }
+/* 纸纹：三道淡淡的横向纤维线；底印：纸条底部的小圆印 + 圆点；
+   底影：纸条落在纸面上的小投影（瓶子有，纸条也要有）。 */
+.conc-strip-fiber {
+  fill: none;
+  stroke: #8a7f6a;
+  stroke-width: .5;
+  opacity: .12;
+}
+.conc-strip-mark {
+  fill: none;
+  stroke: #8a7f6a;
+  stroke-width: .6;
+  opacity: .45;
+}
+.conc-strip-mark-dot { fill: #8a7f6a; opacity: .45; }
+.conc-strip-ground { fill: var(--ink-2, #3d3d3d); opacity: .06; }
 .conc-strip-wet {
   fill: url(#conc-wet-grad);
   opacity: var(--wet-opacity, .18);
@@ -249,6 +293,8 @@
 .conc-mist-stop-0 { stop-color: #9c8c80; stop-opacity: .28; }
 .conc-mist-stop-1 { stop-color: #9c8c80; stop-opacity: .16; }
 .conc-mist-stop-2 { stop-color: #9c8c80; stop-opacity: 0; }
+/* 雾内微滴：悬在雾锥里的静态微滴，静止画面里喷雾也有颗粒感。 */
+.conc-spray-mote { fill: #9c8c80; opacity: .35; }
 @keyframes conc-mist-puff {
   0% { transform: scaleX(.15); opacity: 0; }
   55% { transform: scaleX(1); opacity: var(--spray-opacity, .5); }
@@ -275,6 +321,9 @@
   .conc-strip-paper { fill: #2a2622; }
   .conc-strip-hole { fill: #3a332b; }
   .conc-bottle-highlight, .conc-bottle-highlight-2 { opacity: .25; }
+  .conc-strip-fiber { opacity: .06; }
+  .conc-strip-mark, .conc-strip-mark-dot { opacity: .3; }
+  .conc-spray-mote { opacity: .25; }
 }
 
 @media (prefers-reduced-motion: reduce) {
