@@ -1545,9 +1545,9 @@ function buildWheel(cfg) {
     const familyMidNormalized = ((familyMid + 180) % 360 + 360) % 360 - 180;
     const familyMidRad = familyMid * Math.PI / 180;
     const upright = familyMidNormalized <= 0;
-    /* 顶部／底部保留横排弧字；左右四个侧边大类改成正字竖排。
-       每个字单独落在浅弧上，只改坐标、不旋转字形，阅读顺序统一从上到下。 */
-    const isSide = Math.abs(Math.cos(familyMidRad)) > 0.5;
+    /* 六族一律真弧字：文字沿扇区中线弧线排布，方向随所在半盘翻转，
+       避免下半盘倒字。侧边四族不再用正字竖排（2026-11-29 Eddie 真机：
+       竖排字不跟弧，看着像贴上去的方块）。 */
     const [tx0, ty0] = polar(rText, upright ? a0 : a1);
     const [tx1, ty1] = polar(rText, upright ? a1 : a0);
     const arcTextId = 'wheel-arc-' + (++wheelArcSeq);
@@ -1559,37 +1559,13 @@ function buildWheel(cfg) {
       fill: 'none', stroke: 'none',
     }));
     const labelText = svgEl('text', {
-      class: 'fam-arc-text' + (isSide ? ' is-side' : ''),
+      class: 'fam-arc-text',
       'text-anchor': 'middle',
     });
     const tp = svgEl('textPath', { href: '#' + arcTextId, startOffset: '50%' });
     tp.textContent = f.zh;
     labelText.appendChild(tp);
     g.appendChild(labelText);
-    if (isSide) {
-      const chars = [...f.zh];
-      const [cx, cy] = polar(rText, familyMid);
-      const radialX = Math.cos(familyMidRad);
-      const radialY = Math.sin(familyMidRad);
-      /* 侧边字列用「等距竖向 + 正弦浅弧」：中字略向外弓，首尾收回。
-         比在 30° 扇区中线上取三个圆环点更竖直，也不会出现折线感。 */
-      chars.forEach((ch, j) => {
-        const t = (j - (chars.length - 1) / 2) / Math.max(1, (chars.length - 1) / 2);
-        const bow = 6 * (1 - t * t);
-        const x = cx + radialX * bow;
-        const y = cy + t * 22 + radialY * bow;
-        const charText = svgEl('text', {
-          class: 'fam-arc-upright-char',
-          x: x.toFixed(2),
-          y: y.toFixed(2),
-          'text-anchor': 'middle',
-          'dominant-baseline': 'central',
-          'aria-hidden': 'true',
-        });
-        charText.textContent = ch;
-        g.appendChild(charText);
-      });
-    }
     svg.appendChild(g);
     outerG.push(g);
   });
@@ -4259,6 +4235,23 @@ function renderSeason() {
    收在「按香水类型筛选」一格里；切换只写自己的 state、原地刷新散发效果，
    不整屏重绘 —— 其他屏的答案一个都不碰（不允许悄悄清空）。
    ============================================================ */
+/* ---- 浓度页试香场景：瓶身液体色（按香型）与纤细手（2026-11-29）----
+   花香 = 粉（Eddie 12:32 指定）；其余各族取与之对应的专属色。
+   手由 Neon（gemini-4-neon）生成，¥0.0488；Opus 同任务空回（¥0.2379，
+   finish=length，completion 8192 tokens 但 reply 为空），已弃用。
+   手是单色线稿 + 淡肤色填充的纤细修长手，食指指尖落在喷头顶（87,140）。 */
+const FAM_LIQUID = {
+  citrus: '#e8b84b',
+  floral: '#e8a0b4',
+  woody: '#a67c52',
+  amber: '#c97b2e',
+  fresh: '#7fb8a6',
+  gourmand: '#c08a5a',
+};
+const CONC_HAND_SVG = `<path class="conc-hand-skin" d="M 150,0 C 141,14 132,27 121,39 C 110,51 96,59 83,68 C 74,74 67,82 65,91 C 63.5,98 65.5,103 69,103 C 73,103 76,97 78,89 C 79.5,84 81,80 82.5,79 C 82,92 82.2,107 82.8,120 C 83.2,128 84,135 85.2,138.6 C 86,140.4 88,140.4 88.8,138.6 C 90.2,135 91.2,127 91.8,117 C 92.5,105 93.2,94 94.5,84 C 95.8,94 96.5,106 98.2,113.5 C 99.6,119 104.2,119.5 106.5,114.5 C 108.5,110 108.5,100 108,90 C 109,98 110,105.5 112,109.5 C 113.8,113.2 118,113 119.8,108.2 C 121.5,103.5 121.5,95 121,86.5 C 122,92.5 123,98 124.8,101 C 126.5,104 130.5,103.2 132,98.5 C 134,92 134.5,82 134,71 C 133.5,58 140,44 150,31 C 161,18 172,9 184,0" fill="#f6e8dd" stroke="#3d3d3d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+  <path class="conc-hand-line" d="M 94.5,84 C 95.8,76 98.5,68 102.5,62" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />
+  <path class="conc-hand-line" d="M 108,90 C 109,82 111.2,74 114.5,68" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />
+  <path class="conc-hand-line" d="M 121,86.5 C 121.8,80 123.2,74 125.5,69" fill="none" stroke="#3d3d3d" stroke-width="1.1" stroke-linecap="round" />`;
 function renderConcentration() {
   const wrap = el('div', { class: 'fade-in' });
   const head = stepHead('concentration');
@@ -4280,47 +4273,67 @@ function renderConcentration() {
     { v: 5, zh: '更远可闻', hint: '在更大的空间里仍有存在感' },
   ];
 
-  /* ---- 场景图：中间人形剪影，周围向外扩散的同心波纹 ----
-     整块 aria-hidden + pointer-events:none —— 波纹只做展示，不可点；
-     这一屏的命中只靠滑杆（含刻度落点），别处一概不收点击。 */
+  /* ---- 场景图：试香片 + 香水瓶 + 纤细手喷（2026-11-29 重做）----
+     Eddie 12:28 真机判定：人物与香雾"全部返工"；12:30 新设计：不要人物。
+     画面 = 一张试香片 + 一瓶香水；选浓度时一只手出现、按压喷头喷香；
+     喷量随档位变；试香片随后变色、显出湿意，并有淡淡香气升起。
+     整块 aria-hidden + pointer-events:none —— 场景只做展示，不可点；
+     这一屏的命中只靠滑杆（含刻度落点），别处一概不收点击。
+     场景是单张 SVG（viewBox 0 0 280 280）；瓶身液体颜色按所选香型变，
+     标签印所选香型图标（小类优先、否则大类）。 */
   const scene = el('div', { class: 'conc-scene', 'aria-hidden': 'true' });
-  const glow = el('div', { class: 'conc-glow' });
-  const rippleIn = el('div', { class: 'conc-ripple', 'data-r': '1' });
-  const rippleMid = el('div', { class: 'conc-ripple', 'data-r': '2' });
-  const rippleOut = el('div', { class: 'conc-ripple', 'data-r': '3' });
-  const pulse = el('div', { class: 'conc-pulse' });
-  /* 人物按照片里的站立标识小人稍作优化，只保留上半身：圆头、直身、双臂下垂。
-      不画领子、衣服、腿、下半身、五官或香水瓶；香雾从人物背后均匀扩散。 */
-  const figure = el('div', { class: 'conc-figure', html:
-    '<svg viewBox="0 0 140 110" focusable="false">'
-    + '<circle class="conc-figure-head" cx="70" cy="18" r="10"/>'
-    + '<path class="conc-figure-body" d="M61 30 L79 30 L84 34 L88 72 L81 73 L79 44 L79 96 L61 96 L61 44 L59 73 L52 72 L56 34 Z"/>'
-    + '</svg>' });
-  /* 香雾使用均匀径向扩散纹理，叠加极淡空气层与锁骨柔光；不使用方向性喷雾。 */
-  const mist = el('div', { class: 'conc-mist', html:
-    '<img class="conc-mist-texture" src="./assets/conc-perfume-mist.png" alt="">'
-    + '<div class="conc-mist-air"></div>'
-    + '<div class="conc-mist-body"></div>'
-    + '<div class="conc-mist-wisp"></div>'
-    + '<div class="conc-mist-bloom"></div>' });
-  scene.append(glow, rippleIn, rippleMid, rippleOut, pulse, figure, mist);
+  const sceneSvg = svgEl('svg', { class: 'conc-scene-svg', viewBox: '0 0 280 280', focusable: 'false', 'aria-hidden': 'true' });
+  /* 瓶：瓶身 + 液体（下 2/3）+ 标签（空白，图标由 paintBottleIcon 填入）
+     + 瓶颈 + 喷头 + 朝右的喷嘴。 */
+  const bottleG = svgEl('g', { class: 'conc-bottle' });
+  bottleG.append(
+    svgEl('path', { class: 'conc-bottle-glass', d: 'M62 240 L62 186 Q62 172 76 172 L98 172 Q112 172 112 186 L112 240 Z' }),
+    svgEl('path', { class: 'conc-bottle-liquid', d: 'M63 240 L63 200 Q63 196 67 196 L107 196 Q111 196 111 200 L111 240 Z' }),
+    svgEl('rect', { class: 'conc-bottle-label', x: '71', y: '204', width: '32', height: '28', rx: '2' }),
+    svgEl('g', { class: 'conc-bottle-label-icon' }),
+    svgEl('rect', { class: 'conc-bottle-neck', x: '79', y: '160', width: '16', height: '13' }),
+    svgEl('rect', { class: 'conc-bottle-sprayer', x: '74', y: '142', width: '26', height: '19', rx: '2' }),
+    svgEl('rect', { class: 'conc-bottle-cap', x: '100', y: '147', width: '15', height: '6', rx: '2' }),
+  );
+  /* 试香片：微倾的米白纸片 + 湿痕（喷雾落点）+ 两条上升香气。 */
+  const stripG = svgEl('g', { class: 'conc-strip', transform: 'rotate(4 196 240)' });
+  stripG.append(
+    svgEl('rect', { class: 'conc-strip-paper', x: '178', y: '148', width: '36', height: '92', rx: '4' }),
+    svgEl('ellipse', { class: 'conc-strip-wet', cx: '196', cy: '196', rx: '11', ry: '16' }),
+    svgEl('ellipse', { class: 'conc-strip-wet-edge', cx: '196', cy: '196', rx: '13', ry: '18' }),
+    svgEl('path', { class: 'conc-wisp', d: 'M188 168 C 186 152 190 140 187 128' }),
+    svgEl('path', { class: 'conc-wisp', d: 'M202 166 C 205 150 201 138 204 124' }),
+  );
+  /* 手：纤细修长的艺术手（见 CONC_HAND_SVG），从顶部垂下按压喷头。
+     喷雾：从喷嘴向纸条的扇形细雾，粒数随档位由 CSS 显隐。 */
+  /* svgEl 只做 setAttribute，不处理 html 属性（与 el() 不同）——
+     手的 path 必须用 innerHTML 注入，否则只剩一个空 <g>。 */
+  const handG = svgEl('g', { class: 'conc-hand' });
+  handG.innerHTML = CONC_HAND_SVG;
+  const sprayG = svgEl('g', { class: 'conc-spray' });
+  const sprayDots = [
+    [122, 150, 2.2], [130, 148, 1.8], [138, 150, 2.4], [146, 152, 1.6],
+    [154, 154, 2.2], [162, 158, 1.8], [170, 162, 2.4], [126, 156, 1.6],
+    [136, 158, 2.0], [146, 160, 1.8], [156, 164, 2.2], [166, 168, 1.6],
+    [132, 162, 1.4], [144, 166, 1.8], [158, 170, 1.4], [172, 172, 2.0],
+  ];
+  sprayDots.forEach(([cx, cy, r], i) => {
+    sprayG.appendChild(svgEl('circle', {
+      class: 'conc-spray-drop', cx: String(cx), cy: String(cy), r: String(r),
+      'data-drop': String(i + 1),
+    }));
+  });
+  sceneSvg.append(bottleG, stripG, handG, sprayG);
+  scene.appendChild(sceneSvg);
 
-  /* 波纹直径 = 滑块档位。16%（贴肤）→ 128%（更远可闻），
-     拖动时收连续值（1.00–5.00 都有），不按档跳；松手后再缓动吸附到整数档。
-     CSS 的 max-width 再把所有场景层限制在视口宽减 32px。 */
+  /* 档位只写 data-intensity（1–5）：喷量 / 湿痕 / 香气的强度全由 CSS 五档变量
+     控制，不动 DOM 结构。拖动时收连续值，松手后再吸附到整数档。 */
   const paintScene = (v) => {
-    const t = Math.min(1, Math.max(0, (Number(v) - 1) / 4));
-    const d = Number((16 + t * (128 - 16)).toFixed(3));
     scene.dataset.intensity = String(Math.min(5, Math.max(1, Math.round(Number(v)))));
-    glow.style.width = (d * 0.5) + '%';
-    rippleIn.style.width = (d * 0.42) + '%';
-    rippleMid.style.width = (d * 0.72) + '%';
-    rippleOut.style.width = d + '%';
-    pulse.style.width = d + '%';
   };
 
-  /* 类型切换只改散发层透明度：半径完全由 paintScene 按档位决定，类型不参与倍率，
-     所以换类型时滑杆、读数与扩散尺度原地不动；人物与其他答案也一概不碰。
+  /* 类型切换只改散发层透明度：档位完全由 paintScene 决定，类型不参与倍率，
+     所以换类型时滑杆、读数与喷量尺度原地不动；其他答案也一概不碰。
      未选类型时不写 --conc-opacity（交回 CSS 的默认 1）。 */
   const TYPE_OPACITY = {
     'eau-de-cologne': .35,
@@ -4333,12 +4346,32 @@ function renderConcentration() {
     const opacity = TYPE_OPACITY[id];
     if (opacity == null) {
       scene.style.removeProperty('--conc-opacity');
-      pulse.classList.remove('is-parfum');
       return;
     }
     scene.style.setProperty('--conc-opacity', String(opacity));
-    pulse.classList.toggle('is-parfum', id === 'parfum');
   };
+
+  /* 瓶身液体颜色按所选香型变（花香 = 粉，Eddie 12:32 指定；其余各族取对应色）。
+     未选香型时用默认粉。标签图标：小类优先、否则大类，走同一条按需取图通路。 */
+  const paintBottle = () => {
+    const fam = state.answers.family;
+    const liquid = (fam && FAM_LIQUID[fam]) || FAM_LIQUID.floral;
+    scene.style.setProperty('--conc-liquid', liquid);
+    const iconG = bottleG.querySelector('.conc-bottle-label-icon');
+    if (!iconG) return;
+    const sub = state.answers.subfamily;
+    const path = sub ? artPath(sub) : (fam ? famArtPath(fam) : '');
+    if (!path) { iconG.innerHTML = ''; return; }
+    const ready = ART_READY.get(path);
+    const place = (inner) => {
+      if (!inner) { iconG.innerHTML = ''; return; }
+      iconG.innerHTML = '<svg x="74" y="207" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">'
+        + artNs(inner, 'conc-label') + '</svg>';
+    };
+    if (ready) place(ready);
+    else artInnerPath(path).then(place);
+  };
+  paintBottle();
 
   /* ---- 原生滑杆：这一屏唯一的命中来源 ---- */
   const slider = el('input', {
@@ -4374,19 +4407,15 @@ function renderConcentration() {
     paintTicks();
   };
 
-  /* 拖动或刻度点击接管 transform：先摘掉上一轮提交动画，避免 560ms 的
-     is-committing 继续控制雾的 scale，导致拖动中不跟手。 */
+  /* 换档时手轻点一下（is-spraying 让手下沉 3px 再回弹），表示"又喷了一次"。
+     拖动时先摘掉，避免动画占着 transform 导致不跟手。 */
   const stopPulse = () => {
-    pulse.classList.remove('is-live');
-    mist.classList.remove('is-committing');
+    scene.classList.remove('is-spraying');
   };
-  /* 松手吸附时的一次轻微波纹与蓝雾扩散：摘掉 is-live 强制重排再挂回去，
-     动画才能重播（0.6s / 0.56s 各一次，减少动态偏好下直接呈现静态雾晕）。 */
   const firePulse = () => {
     stopPulse();
-    void pulse.offsetWidth;
-    pulse.classList.add('is-live');
-    mist.classList.add('is-committing');
+    void scene.offsetWidth;
+    scene.classList.add('is-spraying');
   };
 
   let dragging = false;

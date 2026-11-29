@@ -1227,35 +1227,33 @@
 .pick-foot .pick-buy-group .buy-link {
   margin-left: 0;
 }
-/* 窄屏底部动作条：上一题 / 提示 / 下一步 三件排成一行。
-   v35：原来 .actions 是 flex-wrap:wrap，390 下「← 上一题」与「下一步 →」
-   各占 114px 却都从 x=24 起排（换行了），hint 又单独挤在第二个按钮右侧 ——
-   三者不共线，一屏里出现两个左起点。改成 grid 三列固定区，
-   按钮贴两端、提示居中右对齐，无论 hint 多长都不换行重排。 */
+/* 窄屏底部动作条：提示独占一行，按钮贴两端。
+   2026-11-29 Fix 2（Eddie 真机）：三列同行在 390 下放不下——
+   提示 + 两按钮合计超 342px，主按钮被推出视口右沿、切掉一半。
+   真机字体（苹方）比测试环境宽，逐像素算宽度不可靠，所以不再同行挤。
+   提示独占第一行（任意长度都可换行，不再定两行高），
+   第二行只剩 [上一题] 与 [主按钮]，两端对齐，永远放得下。 */
 @media (max-width: 620px) {
   .actions {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-columns: auto 1fr auto;
     align-items: center;
     column-gap: 12px;
-    row-gap: 8px;
+    row-gap: 6px;
   }
-  .actions .btn.ghost { grid-column: 1; }
+  .actions .btn.ghost { grid-column: 1; grid-row: 2; }
   .actions .spacer { display: none; }
   .actions .hint {
-    grid-column: 2;
+    grid-column: 1 / -1;
+    grid-row: 1;
     margin: 0;
-    text-align: right;
+    text-align: left;
     font-size: 12px;
     line-height: 1.45;
-    /* v35b：两按钮各 114 + 两处 12 gap 已占 252px，342px 里只剩 ~78px，
-       提示句必然折两行，而不同屏的提示长短不一 → .actions 在 17.4 与
-       34.8 之间逐屏跳。给它固定两行高，短句时留白、长句时正好装满。 */
-    min-height: calc(2 * 1.45em);
-    /* 单行超长时不留孤字 */
-    text-wrap: balance;
+    min-height: 0;
+    text-wrap: pretty;
   }
-  .actions .btn:not(.ghost) { grid-column: 3; }
+  .actions .btn:not(.ghost) { grid-column: 3; grid-row: 2; }
 }
 
 /* 窄屏：两个 132px 按钮 + 数据来源链接在 342px 卡片里放不下，

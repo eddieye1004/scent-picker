@@ -934,7 +934,7 @@
   .sky { grid-template-columns: repeat(2, 1fr); }
   .sky-band { min-height: 132px; }
 
-  .conc-scene { width: 240px; height: 240px; }
+  .conc-scene { width: 224px; height: 224px; }
   .conc-tick { min-width: 52px; }
 
   .diffuse { max-width: 100%; }
