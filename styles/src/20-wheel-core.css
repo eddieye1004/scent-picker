@@ -12,7 +12,7 @@
 
 .wheel {
   position: relative;
-  width: min(88vw, var(--discw));
+  width: min(78vw, 310px);
   aspect-ratio: 1 / 1;
   margin: 26px auto 0;
 }
@@ -241,7 +241,7 @@
   .wheel.is-open .disc-core { }
   .wheel .disc-sector.lvl2.sub-sq { min-width: 54px; padding: 8px 6px; }
   .wheel .sub-arm .sub-sq { }
-  .wheel .disc-hub .hub-desc { max-height: 16px; }
+  .wheel .disc-hub .hub-desc { max-height: 34px; }
 }
 
 /* 矮屏：圆盘整体压扁时，方格的半径也要跟着收，否则会顶到边 */

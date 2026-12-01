@@ -315,7 +315,7 @@ body {
   .disc-hub .hub-zh { font-size: 16px; }
   /* 12px 是 test-contrast 强制的最小字号下限，不能降到 11px。
      极矮屏改用「只留一行 + 省略号」来省高度，而不是缩字号。 */
-  .disc-hub .hub-desc { font-size: 12px; line-height: 1.2; max-height: 15px; }
+  .disc-hub .hub-desc { font-size: 12px; line-height: 1.2; max-height: 32px; }
   .actions { margin-top: 10px; padding-top: 10px; }
   footer.foot { margin-top: 24px; }
 }

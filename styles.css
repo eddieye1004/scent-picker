@@ -203,7 +203,7 @@ footer.foot { margin-top: 28px; }
 .disc.wheel { width: min(88vw, var(--discw), 50vh); margin-top: 4px; }
 .disc-hub { padding: 8px 10px; gap: 3px; }
 .disc-hub .hub-zh { font-size: 16px; }
-.disc-hub .hub-desc { font-size: 12px; line-height: 1.2; max-height: 15px; }
+.disc-hub .hub-desc { font-size: 12px; line-height: 1.2; max-height: 32px; }
 .actions { margin-top: 10px; padding-top: 10px; }
 footer.foot { margin-top: 24px; }
 }
@@ -1337,7 +1337,7 @@ gap: 3px;
 .wheel .disc-hub.is-picked .hub-desc { max-height: 48px; }
 .wheel {
 position: relative;
-width: min(88vw, var(--discw));
+width: min(78vw, 310px);
 aspect-ratio: 1 / 1;
 margin: 26px auto 0;
 }
@@ -1527,7 +1527,7 @@ letter-spacing: 0;
 .wheel.is-open .disc-core { }
 .wheel .disc-sector.lvl2.sub-sq { min-width: 54px; padding: 8px 6px; }
 .wheel .sub-arm .sub-sq { }
-.wheel .disc-hub .hub-desc { max-height: 16px; }
+.wheel .disc-hub .hub-desc { max-height: 34px; }
 }
 @media (min-width: 621px) and (max-height: 860px) {
 }
