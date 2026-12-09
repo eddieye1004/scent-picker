@@ -60,6 +60,8 @@ import { seasonScene } from './src/season-copy.js';
    subFullName 同源于那张表所在的模块，供胶囊的 aria-label 取全名 ——
    短标签是为**视觉宽度**缩的，读屏不该跟着少听两个字（见 renderArcs 里的注释）。 */
 import { subShortLabel, subFullName } from './src/sub-labels.js';
+/* 裸奔验证埋点（2026-12-09）：只测量不干预，模块内部全静默失败。 */
+import { initAnalytics, trackEvent } from './src/analytics.js';
 
 const state = {
   step: 0,
@@ -7391,6 +7393,7 @@ async function exportSharePng(btn) {
     document.body.appendChild(a);
     a.click();
     a.remove();
+    trackEvent('value_action', { kind: 'share_card' });
     setTimeout(() => {
       try { URL.revokeObjectURL(url); } catch { /* 页面已卸载 */ }
     }, 2000);
@@ -7405,6 +7408,7 @@ async function exportSharePng(btn) {
 }
 
 function renderResult() {
+  trackEvent('quiz_complete');
   const { profile, results } = state.result;
   const wrap = el('div', { class: 'fade-in' });
   /* 推广链接配置读一次，三张卡共用。配置不全时 aff.href 全为 null，
@@ -8540,6 +8544,7 @@ async function boot() {
      自己下载完才执行，那几秒里页面会是空的）。这里只负责抹掉它。 */
   try {
     if (typeof document !== 'undefined') document.documentElement.dataset.build = BUILD_ID;
+    initAnalytics();
     // 以本模块的位置解析数据路径，而不是以页面位置。
     // 相对 fetch('./data/…') 会随【页面】所在目录变 —— 核查页放在 /tools/
     // 下时会错找 /tools/data/ 而 404（实测踩过）。以 import.meta.url 为基就没这问题。

@@ -28,7 +28,9 @@
    styles.css 均变；VERSION 进位，避免 cache-first + ignoreSearch 吐旧表现层。 */
 /* 2026-11-28（Batch 5 B5 修复）：浓度页改为四层柔雾并撤下硬圆环，app.js /
    styles.css 均变；VERSION 再进位，避免旧缓存保留靶心感与颈部暗斑。 */
-const VERSION = 'v2-20261129v';
+/* 2026-12-09（裸奔验证埋点）：新增 src/analytics.js（app.js 静态导入，
+   必须进 CORE，否则离线 module 图缺件），VERSION 进一位让旧缓存整套失效。 */
+const VERSION = 'v2-20261209a';
 /* 2026-11-23（冻结线）：CORE 加入 src/season-copy.js（季节屏 24 句）。它是 app.js
    的静态导入，缺了会让整个 module 图加载失败 —— 离线时不是"少一行文案"，
    是白屏。VERSION 跟一位。
@@ -69,6 +71,7 @@ const CORE = [
   './src/sub-labels.js',
   './src/stamp.js',
   './src/stamp-ui.js',
+  './src/analytics.js',
   './src/season-copy.js',
   './fonts/inter-var-latin.woff2',
   './fonts/inter-var-latin-ext.woff2',
