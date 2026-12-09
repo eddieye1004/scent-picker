@@ -2,7 +2,7 @@
   "meta": {
     "version": "2.0.0",
     "builtAt": "2026-11-01T11:23:46.457Z",
-    "count": 1388,
+    "count": 1473,
     "fullPopulation": true,
     "sourceName": "Scento Perfume Database",
     "sourceUrl": "https://www.scento.com/perfume-database",
@@ -81745,6 +81745,5094 @@
       "popularityRank": null,
       "sourceUrl": "https://www.scento.com/perfumes/y-le-parfum-yves-saint-laurent",
       "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "le-labo-santal-33",
+      "brand": "Le Labo",
+      "name": "Santal 33",
+      "year": 2011,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 0.45,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "powdery",
+        "warm",
+        "spicy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Cardamom",
+        "Iris",
+        "Violet"
+      ],
+      "heart": [
+        "Sandalwood",
+        "Cedarwood",
+        "Papyrus"
+      ],
+      "base": [
+        "Leather",
+        "Ambroxan",
+        "Musk"
+      ],
+      "notesAll": [
+        "Cardamom",
+        "Iris",
+        "Violet",
+        "Sandalwood",
+        "Cedarwood",
+        "Papyrus",
+        "Leather",
+        "Ambroxan",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 7,
+      "sourceUrl": "https://www.scento.com/perfumes/santal-33-le-labo",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "le-labo-another-13",
+      "brand": "Le Labo",
+      "name": "Another 13",
+      "year": 2010,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "floral": 1,
+        "fresh": 0.1,
+        "woody": 0.5
+      },
+      "character": [
+        "floral",
+        "earthy",
+        "amber",
+        "musky"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pear",
+        "Citrus",
+        "Apple"
+      ],
+      "heart": [
+        "Ambrette",
+        "Amyl Salicylate",
+        "Oakmoss",
+        "Jasmine"
+      ],
+      "base": [
+        "Iso E Super",
+        "Cetalox",
+        "Helvetolide",
+        "Ambrettolide"
+      ],
+      "notesAll": [
+        "Pear",
+        "Citrus",
+        "Apple",
+        "Ambrette",
+        "Amyl Salicylate",
+        "Oakmoss",
+        "Jasmine",
+        "Iso E Super",
+        "Cetalox",
+        "Helvetolide",
+        "Ambrettolide"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 24,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Le-Labo/Another-13-10131.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Le-Labo/Another-13-10131.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "le-labo-the-noir-29",
+      "brand": "Le Labo",
+      "name": "Thé Noir 29",
+      "year": 2015,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.5
+      },
+      "character": [
+        "fresh",
+        "citrusy",
+        "fruity",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Fig",
+        "Bay Leaf",
+        "Bergamot"
+      ],
+      "heart": [
+        "Cedarwood",
+        "Vetiver",
+        "Musk"
+      ],
+      "base": [
+        "Tobacco",
+        "Hay"
+      ],
+      "notesAll": [
+        "Fig",
+        "Bay Leaf",
+        "Bergamot",
+        "Cedarwood",
+        "Vetiver",
+        "Musk",
+        "Tobacco",
+        "Hay"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 134,
+      "sourceUrl": "https://www.scento.com/perfumes/the-noir-29-by-le-labo",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "le-labo-gaiac-10",
+      "brand": "Le Labo",
+      "name": "Gaiac 10",
+      "year": 2008,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": null,
+      "families": {
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "musky",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Guaiac Wood",
+        "Cedarwood"
+      ],
+      "heart": [
+        "Frankincense"
+      ],
+      "base": [
+        "Musk",
+        "Guaiac Wood"
+      ],
+      "notesAll": [
+        "Guaiac Wood",
+        "Cedarwood",
+        "Frankincense",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumecodex.com/perfume/le-labo-gaiac-10-tokyo/",
+      "attribution": "Perfume Codex — https://www.perfumecodex.com/perfume/le-labo-gaiac-10-tokyo/ [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-1957",
+      "brand": "Chanel",
+      "name": "1957",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "musky",
+        "powdery",
+        "warm"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Musk",
+        "Aldehydes",
+        "Bergamot",
+        "Pink Pepper",
+        "Coriander"
+      ],
+      "heart": [
+        "Musk",
+        "Orange Blossom",
+        "Jasmine"
+      ],
+      "base": [
+        "Musk",
+        "Iris",
+        "Cashmeran",
+        "Cedarwood",
+        "Honey",
+        "Vanilla"
+      ],
+      "notesAll": [
+        "Musk",
+        "Aldehydes",
+        "Bergamot",
+        "Pink Pepper",
+        "Coriander",
+        "Orange Blossom",
+        "Jasmine",
+        "Iris",
+        "Cashmeran",
+        "Cedarwood",
+        "Honey",
+        "Vanilla"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Chanel/Chanel-1957-52483.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Chanel/Chanel-1957-52483.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-no-5-eau-de-parfum",
+      "brand": "Chanel",
+      "name": "No 5 Eau de Parfum",
+      "year": 1986,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "powdery",
+        "warm"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Aldehydes",
+        "Ylang-Ylang",
+        "Neroli",
+        "Bergamot",
+        "Peach"
+      ],
+      "heart": [
+        "Iris",
+        "Jasmine",
+        "Rose",
+        "Lily-of-the-Valley"
+      ],
+      "base": [
+        "Sandalwood",
+        "Oakmoss",
+        "Vanilla",
+        "Patchouli",
+        "Vetiver"
+      ],
+      "notesAll": [
+        "Aldehydes",
+        "Ylang-Ylang",
+        "Neroli",
+        "Bergamot",
+        "Peach",
+        "Iris",
+        "Jasmine",
+        "Rose",
+        "Lily-of-the-Valley",
+        "Sandalwood",
+        "Oakmoss",
+        "Vanilla",
+        "Patchouli",
+        "Vetiver"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Chanel/Chanel-No-5-Eau-de-Parfum-40069.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Chanel/Chanel-No-5-Eau-de-Parfum-40069.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-coco-mademoiselle",
+      "brand": "Chanel",
+      "name": "Coco Mademoiselle",
+      "year": 2001,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "citrusy",
+        "sweet",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Orange",
+        "Mandarin",
+        "Bergamot",
+        "Orange Blossom"
+      ],
+      "heart": [
+        "Rose",
+        "Jasmine",
+        "Mimosa",
+        "Ylang-Ylang"
+      ],
+      "base": [
+        "Patchouli",
+        "Musk",
+        "Vanilla",
+        "Vetiver",
+        "Tonka Bean",
+        "Opoponax"
+      ],
+      "notesAll": [
+        "Orange",
+        "Mandarin",
+        "Bergamot",
+        "Orange Blossom",
+        "Rose",
+        "Jasmine",
+        "Mimosa",
+        "Ylang-Ylang",
+        "Patchouli",
+        "Musk",
+        "Vanilla",
+        "Vetiver",
+        "Tonka Bean",
+        "Opoponax"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumica.com/perfumes/14011/coco-mademoiselle-by-chanel-for-women",
+      "attribution": "Perfumica — https://www.perfumica.com/perfumes/14011/coco-mademoiselle-by-chanel-for-women [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-chance-eau-tendre",
+      "brand": "Chanel",
+      "name": "Chance Eau Tendre",
+      "year": 2010,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "floral": 1,
+        "fresh": 0.4,
+        "woody": 0.15
+      },
+      "character": [
+        "floral",
+        "powdery",
+        "musky",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Quince",
+        "Grapefruit"
+      ],
+      "heart": [
+        "Hyacinth",
+        "Jasmine"
+      ],
+      "base": [
+        "Musk",
+        "Iris",
+        "Cedarwood",
+        "Amber"
+      ],
+      "notesAll": [
+        "Quince",
+        "Grapefruit",
+        "Hyacinth",
+        "Jasmine",
+        "Musk",
+        "Iris",
+        "Cedarwood",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/p/8069",
+      "attribution": "Fragrantica — https://www.fragrantica.com/p/8069 [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-chance-eau-fraiche",
+      "brand": "Chanel",
+      "name": "Chance Eau Fraiche",
+      "year": 2007,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Petal Garden",
+      "families": {
+        "citrus": 1,
+        "floral": 0.5,
+        "fresh": 0.3
+      },
+      "character": [
+        "citrusy",
+        "floral",
+        "fresh",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Lemon",
+        "Cedarwood",
+        "Citron"
+      ],
+      "heart": [
+        "Water Hyacinth",
+        "Pink Pepper",
+        "Jasmine"
+      ],
+      "base": [
+        "Musk",
+        "Patchouli",
+        "Vetiver",
+        "Teak Wood",
+        "Iris",
+        "Amber"
+      ],
+      "notesAll": [
+        "Lemon",
+        "Cedarwood",
+        "Citron",
+        "Water Hyacinth",
+        "Pink Pepper",
+        "Jasmine",
+        "Musk",
+        "Patchouli",
+        "Vetiver",
+        "Teak Wood",
+        "Iris",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://beta.fragrantica.com/perfume/Chanel/Chance-Eau-Fraiche-1483.html",
+      "attribution": "Fragrantica — https://beta.fragrantica.com/perfume/Chanel/Chance-Eau-Fraiche-1483.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-sycomore",
+      "brand": "Chanel",
+      "name": "Sycomore",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": null,
+      "families": {
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "earthy",
+        "smoky",
+        "spicy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pink Pepper",
+        "Juniper",
+        "Aldehydes"
+      ],
+      "heart": [
+        "Vetiver",
+        "Cypress",
+        "Violet"
+      ],
+      "base": [
+        "Sandalwood",
+        "Tobacco",
+        "Spices"
+      ],
+      "notesAll": [
+        "Pink Pepper",
+        "Juniper",
+        "Aldehydes",
+        "Vetiver",
+        "Cypress",
+        "Violet",
+        "Sandalwood",
+        "Tobacco",
+        "Spices"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://basenotes.com/fragrances/sycomore-eau-de-parfum-by-chanel.26153609",
+      "attribution": "Basenotes — https://basenotes.com/fragrances/sycomore-eau-de-parfum-by-chanel.26153609 [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-gabrielle",
+      "brand": "Chanel",
+      "name": "Gabrielle",
+      "year": 2017,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 1,
+        "fresh": 0.15
+      },
+      "character": [
+        "floral",
+        "citrusy",
+        "fresh",
+        "sweet"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Grapefruit",
+        "Mandarin",
+        "Black Currant"
+      ],
+      "heart": [
+        "Orange Blossom",
+        "Jasmine",
+        "Ylang-Ylang",
+        "Tuberose",
+        "Lily-of-the-Valley",
+        "Pear",
+        "Pink Pepper"
+      ],
+      "base": [
+        "Musk",
+        "Sandalwood",
+        "Cashmeran",
+        "Iris"
+      ],
+      "notesAll": [
+        "Grapefruit",
+        "Mandarin",
+        "Black Currant",
+        "Orange Blossom",
+        "Jasmine",
+        "Ylang-Ylang",
+        "Tuberose",
+        "Lily-of-the-Valley",
+        "Pear",
+        "Pink Pepper",
+        "Musk",
+        "Sandalwood",
+        "Cashmeran",
+        "Iris"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/chanel/gabrielle-43718.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/chanel/gabrielle-43718.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-bleu-de-chanel-eau-de-parfum",
+      "brand": "Chanel",
+      "name": "Bleu de Chanel Eau de Parfum",
+      "year": 2014,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 0.4,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "citrusy",
+        "fresh",
+        "spicy"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Grapefruit",
+        "Lemon",
+        "Mint",
+        "Bergamot",
+        "Pink Pepper",
+        "Aldehydes",
+        "Coriander"
+      ],
+      "heart": [
+        "Ginger",
+        "Jasmine",
+        "Nutmeg",
+        "Melon"
+      ],
+      "base": [
+        "Incense",
+        "Amber",
+        "Cedarwood",
+        "Sandalwood",
+        "Amberwood",
+        "Patchouli",
+        "Labdanum"
+      ],
+      "notesAll": [
+        "Grapefruit",
+        "Lemon",
+        "Mint",
+        "Bergamot",
+        "Pink Pepper",
+        "Aldehydes",
+        "Coriander",
+        "Ginger",
+        "Jasmine",
+        "Nutmeg",
+        "Melon",
+        "Incense",
+        "Amber",
+        "Cedarwood",
+        "Sandalwood",
+        "Amberwood",
+        "Patchouli",
+        "Labdanum"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://beta.fragrantica.com/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html",
+      "attribution": "Fragrantica — https://beta.fragrantica.com/perfume/Chanel/Bleu-de-Chanel-Eau-de-Parfum-25967.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "loewe-001-woman",
+      "brand": "Loewe",
+      "name": "001 Woman",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Skin Musk",
+      "familySourceSecondary": null,
+      "families": {
+        "fresh": 0.8,
+        "woody": 0.3
+      },
+      "character": [
+        "musky",
+        "clean",
+        "floral"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Tangerine",
+        "Pink Pepper",
+        "Bergamot"
+      ],
+      "heart": [
+        "Sandalwood",
+        "Jasmine",
+        "Linen"
+      ],
+      "base": [
+        "Vanilla",
+        "Amber",
+        "Musk"
+      ],
+      "notesAll": [
+        "Tangerine",
+        "Pink Pepper",
+        "Bergamot",
+        "Sandalwood",
+        "Jasmine",
+        "Linen",
+        "Vanilla",
+        "Amber",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 244,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Loewe/Loewe-001-Woman-40790.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Loewe/Loewe-001-Woman-40790.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "loewe-001-man",
+      "brand": "Loewe",
+      "name": "001 Man",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "fresh": 0.4,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "musky",
+        "powdery",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Cardamom",
+        "Bergamot",
+        "Mandarin"
+      ],
+      "heart": [
+        "Ambrette",
+        "Sandalwood",
+        "Cedarwood",
+        "Carrot Seeds",
+        "Cypress",
+        "Vetiver"
+      ],
+      "base": [
+        "Violet",
+        "Musk",
+        "Patchouli"
+      ],
+      "notesAll": [
+        "Cardamom",
+        "Bergamot",
+        "Mandarin",
+        "Ambrette",
+        "Sandalwood",
+        "Cedarwood",
+        "Carrot Seeds",
+        "Cypress",
+        "Vetiver",
+        "Violet",
+        "Musk",
+        "Patchouli"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://beta.fragrantica.com/perfume/Loewe/Loewe-001-Man-40791.html",
+      "attribution": "Fragrantica — https://beta.fragrantica.com/perfume/Loewe/Loewe-001-Man-40791.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "loewe-solo-loewe",
+      "brand": "Loewe",
+      "name": "Solo Loewe",
+      "year": 2004,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Amber & Resin",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "spicy",
+        "warm",
+        "fruity",
+        "herbal"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Mandarin",
+        "Guava",
+        "Lavender",
+        "Lemon",
+        "Bergamot"
+      ],
+      "heart": [
+        "Pink Pepper",
+        "Cinnamon",
+        "Anise",
+        "Nutmeg",
+        "Mint",
+        "Thyme"
+      ],
+      "base": [
+        "Amber",
+        "Woodsy Notes",
+        "Vanilla",
+        "Oakmoss",
+        "Musk"
+      ],
+      "notesAll": [
+        "Mandarin",
+        "Guava",
+        "Lavender",
+        "Lemon",
+        "Bergamot",
+        "Pink Pepper",
+        "Cinnamon",
+        "Anise",
+        "Nutmeg",
+        "Mint",
+        "Thyme",
+        "Amber",
+        "Woodsy Notes",
+        "Vanilla",
+        "Oakmoss",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://cuordelle.com/perfume/solo-loewe",
+      "attribution": "cuordelle.com — https://cuordelle.com/perfume/solo-loewe [非 CC BY 4.0]"
+    },
+    {
+      "id": "loewe-aire-sutileza",
+      "brand": "Loewe",
+      "name": "Aire Sutileza",
+      "year": 2017,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "fruity",
+        "fresh",
+        "clean"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Pear",
+        "Mandarin",
+        "Black Currant"
+      ],
+      "heart": [
+        "Jasmine",
+        "Lily of the Valley",
+        "Magnolia"
+      ],
+      "base": [
+        "Musk",
+        "Vetiver",
+        "Sandalwood"
+      ],
+      "notesAll": [
+        "Pear",
+        "Mandarin",
+        "Black Currant",
+        "Jasmine",
+        "Lily of the Valley",
+        "Magnolia",
+        "Musk",
+        "Vetiver",
+        "Sandalwood"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.parfumo.com/Perfumes/Loewe/Aire_Sutileza",
+      "attribution": "Parfumo — https://www.parfumo.com/Perfumes/Loewe/Aire_Sutileza [非 CC BY 4.0]"
+    },
+    {
+      "id": "loewe-esencia-eau-de-parfum",
+      "brand": "Loewe",
+      "name": "Esencia Eau de Parfum",
+      "year": 2018,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 0.4,
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "green",
+        "herbal",
+        "woody",
+        "spicy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Lavender",
+        "Red Pepper",
+        "Green Pepper",
+        "Juniper"
+      ],
+      "heart": [
+        "Cedarwood",
+        "Tarragon",
+        "Basil",
+        "Vetiver"
+      ],
+      "base": [
+        "Patchouli",
+        "Sandalwood",
+        "Tonka Bean",
+        "Vetiver",
+        "Oakmoss"
+      ],
+      "notesAll": [
+        "Lavender",
+        "Red Pepper",
+        "Green Pepper",
+        "Juniper",
+        "Cedarwood",
+        "Tarragon",
+        "Basil",
+        "Vetiver",
+        "Patchouli",
+        "Sandalwood",
+        "Tonka Bean",
+        "Oakmoss"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.selfridges.com/QA/en/product/loewe-perfumes-esencia-eau-de-parfum-100ml_R03723739/",
+      "attribution": "Selfridges — https://www.selfridges.com/QA/en/product/loewe-perfumes-esencia-eau-de-parfum-100ml_R03723739/ [非 CC BY 4.0]"
+    },
+    {
+      "id": "chanel-chance-eau-vive",
+      "brand": "Chanel",
+      "name": "Chance Eau Vive",
+      "year": 2015,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "citrus": 1,
+        "floral": 0.5,
+        "fresh": 0.3
+      },
+      "character": [
+        "citrusy",
+        "floral",
+        "fresh",
+        "musky"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Blood Orange",
+        "Grapefruit",
+        "Citrus"
+      ],
+      "heart": [
+        "Jasmine",
+        "Musk"
+      ],
+      "base": [
+        "Vetiver",
+        "Cedarwood",
+        "Iris"
+      ],
+      "notesAll": [
+        "Blood Orange",
+        "Grapefruit",
+        "Citrus",
+        "Jasmine",
+        "Musk",
+        "Vetiver",
+        "Cedarwood",
+        "Iris"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Chanel/Chance-Eau-Vive-30796.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Chanel/Chance-Eau-Vive-30796.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-terre-dhermes",
+      "brand": "Hermès",
+      "name": "Terre d'Hermès",
+      "year": 2006,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 0.4,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "citrusy",
+        "earthy",
+        "spicy"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Orange",
+        "Grapefruit"
+      ],
+      "heart": [
+        "Pepper",
+        "Pelargonium",
+        "Flint"
+      ],
+      "base": [
+        "Vetiver",
+        "Cedarwood",
+        "Patchouli",
+        "Benzoin"
+      ],
+      "notesAll": [
+        "Orange",
+        "Grapefruit",
+        "Pepper",
+        "Pelargonium",
+        "Flint",
+        "Vetiver",
+        "Cedarwood",
+        "Patchouli",
+        "Benzoin"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Herm-s/Terre-d-Herm-s-17.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Herm-s/Terre-d-Herm-s-17.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-un-jardin-sur-le-nil",
+      "brand": "Hermès",
+      "name": "Un Jardin sur le Nil",
+      "year": 2005,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Petal Garden",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "fruity",
+        "floral",
+        "woody",
+        "resinous"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Grapefruit",
+        "Green Mango",
+        "Tomato",
+        "Carrot"
+      ],
+      "heart": [
+        "Lotus",
+        "Bulrush",
+        "Orange",
+        "Hyacinth",
+        "Peony"
+      ],
+      "base": [
+        "Musk",
+        "Iris",
+        "Incense",
+        "Labdanum",
+        "Cinnamon"
+      ],
+      "notesAll": [
+        "Grapefruit",
+        "Green Mango",
+        "Tomato",
+        "Carrot",
+        "Lotus",
+        "Bulrush",
+        "Orange",
+        "Hyacinth",
+        "Peony",
+        "Musk",
+        "Iris",
+        "Incense",
+        "Labdanum",
+        "Cinnamon"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": 86,
+      "sourceUrl": "https://www.fragrantica.com/p/18",
+      "attribution": "Fragrantica — https://www.fragrantica.com/p/18 [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-le-jardin-de-monsieur-li",
+      "brand": "Hermès",
+      "name": "Le Jardin de Monsieur Li",
+      "year": 2015,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 0.4,
+        "fresh": 1
+      },
+      "character": [
+        "citrusy",
+        "floral",
+        "fresh",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Kumquat",
+        "Bergamot"
+      ],
+      "heart": [
+        "Jasmine",
+        "Mint"
+      ],
+      "base": [
+        "Green Sap",
+        "Musk"
+      ],
+      "notesAll": [
+        "Kumquat",
+        "Bergamot",
+        "Jasmine",
+        "Mint",
+        "Green Sap",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.nordstromrack.com/s/le-jardin-de-monsieur-li-eau-de-toilette/9403771",
+      "attribution": "Nordstrom Rack — https://www.nordstromrack.com/s/le-jardin-de-monsieur-li-eau-de-toilette/9403771 [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-eau-des-merveilles",
+      "brand": "Hermès",
+      "name": "Eau des Merveilles",
+      "year": 2004,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Amber & Resin",
+      "familySourceSecondary": null,
+      "families": {
+        "amber": 1
+      },
+      "character": [
+        "resinous",
+        "warm",
+        "citrusy",
+        "fresh"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Orange",
+        "Elemi",
+        "Lemon"
+      ],
+      "heart": [
+        "Amber",
+        "Pepper",
+        "Pink Pepper",
+        "Violet"
+      ],
+      "base": [
+        "Fir",
+        "Cedarwood",
+        "Vetiver",
+        "Oakmoss",
+        "Benzoin"
+      ],
+      "notesAll": [
+        "Orange",
+        "Elemi",
+        "Lemon",
+        "Amber",
+        "Pepper",
+        "Pink Pepper",
+        "Violet",
+        "Fir",
+        "Cedarwood",
+        "Vetiver",
+        "Oakmoss",
+        "Benzoin"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": 132,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Hermes/Eau-des-Merveilles-9.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Hermes/Eau-des-Merveilles-9.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-eau-de-rhubarbe-ecarlate",
+      "brand": "Hermès",
+      "name": "Eau de Rhubarbe Écarlate",
+      "year": 2016,
+      "concentration": "eau-de-cologne",
+      "concentrationLabelZh": "古龙水 EDC",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "fresh": 0.5,
+        "gourmand": 0.5
+      },
+      "character": [
+        "fruity",
+        "green",
+        "fresh",
+        "sweet"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Rhubarb"
+      ],
+      "heart": [
+        "Red Berries",
+        "Lantana"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Rhubarb",
+        "Red Berries",
+        "Lantana",
+        "Musk"
+      ],
+      "longevityInferred": 2,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumica.com/perfumes/65617/eau-de-rhubarbe-ecarlate-by-hermes-for-women-and-men",
+      "attribution": "Perfumica — https://www.perfumica.com/perfumes/65617/eau-de-rhubarbe-ecarlate-by-hermes-for-women-and-men [非 CC BY 4.0]"
+    },
+    {
+      "id": "lartisan-parfumeur-passage-denfer",
+      "brand": "L'Artisan Parfumeur",
+      "name": "Passage d'Enfer",
+      "year": 1999,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "smoky",
+        "musky",
+        "woody"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Lily"
+      ],
+      "heart": [
+        "Incense"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Lily",
+        "Incense",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.olfastory.com/en/perfume/lartisan-parfumeur-passage-d-enfer",
+      "attribution": "olfastory.com — https://www.olfastory.com/en/perfume/lartisan-parfumeur-passage-d-enfer [非 CC BY 4.0]"
+    },
+    {
+      "id": "lartisan-parfumeur-la-chasse-aux-papillons",
+      "brand": "L'Artisan Parfumeur",
+      "name": "La Chasse aux Papillons",
+      "year": 1999,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "floral": 1,
+        "fresh": 0.5
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "sweet",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Mandarin",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Jasmine",
+        "Linden Blossom",
+        "Tuberose",
+        "Orange Blossom",
+        "Lemon Blossom"
+      ],
+      "base": [
+        "Tuberose",
+        "Ylang-Ylang"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Mandarin",
+        "Pink Pepper",
+        "Jasmine",
+        "Linden Blossom",
+        "Tuberose",
+        "Orange Blossom",
+        "Lemon Blossom",
+        "Ylang-Ylang"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.silloria.com/en/perfumes/l-artisan-parfumeur/la-chasse-aux-papillons",
+      "attribution": "silloria.com — https://www.silloria.com/en/perfumes/l-artisan-parfumeur/la-chasse-aux-papillons [非 CC BY 4.0]"
+    },
+    {
+      "id": "lartisan-parfumeur-voleur-de-roses",
+      "brand": "L'Artisan Parfumeur",
+      "name": "Voleur de Roses",
+      "year": 1993,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "fruity",
+        "earthy",
+        "warm"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Plum",
+        "Geranium",
+        "Bergamot"
+      ],
+      "heart": [
+        "Patchouli",
+        "Rose"
+      ],
+      "base": [
+        "Benzoin",
+        "Amber",
+        "Sandalwood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Plum",
+        "Geranium",
+        "Bergamot",
+        "Patchouli",
+        "Rose",
+        "Benzoin",
+        "Amber",
+        "Sandalwood",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumica.com/perfumes/37491/voleur-de-roses-by-l-artisan-parfumeur-for-women-and-men",
+      "attribution": "Perfumica — https://www.perfumica.com/perfumes/37491/voleur-de-roses-by-l-artisan-parfumeur-for-women-and-men [非 CC BY 4.0]"
+    },
+    {
+      "id": "armani-prive-the-yulong",
+      "brand": "Giorgio Armani",
+      "name": "Thé Yulong",
+      "year": 2020,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "floral": 0.5,
+        "fresh": 1
+      },
+      "character": [
+        "fresh",
+        "green",
+        "citrusy",
+        "floral"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Mandarin",
+        "Petitgrain",
+        "Cardamom"
+      ],
+      "heart": [
+        "Green Tea",
+        "Black Tea",
+        "Orange Blossom",
+        "Jasmine"
+      ],
+      "base": [
+        "Vetiver",
+        "Ambrette",
+        "Iris"
+      ],
+      "notesAll": [
+        "Mandarin",
+        "Petitgrain",
+        "Cardamom",
+        "Green Tea",
+        "Black Tea",
+        "Orange Blossom",
+        "Jasmine",
+        "Vetiver",
+        "Ambrette",
+        "Iris"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.parfumo.com/Perfumes/Giorgio_Armani/armani-prive-the-yulong",
+      "attribution": "Parfumo — https://www.parfumo.com/Perfumes/Giorgio_Armani/armani-prive-the-yulong [非 CC BY 4.0]"
+    },
+    {
+      "id": "armani-prive-vetiver-babylone",
+      "brand": "Giorgio Armani",
+      "name": "Vétiver Babylone",
+      "year": 2008,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.5
+      },
+      "character": [
+        "citrusy",
+        "fresh",
+        "green",
+        "woody"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin"
+      ],
+      "heart": [
+        "Pink Pepper",
+        "Cardamom",
+        "Coriander"
+      ],
+      "base": [
+        "Vetiver",
+        "Patchouli"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin",
+        "Pink Pepper",
+        "Cardamom",
+        "Coriander",
+        "Vetiver",
+        "Patchouli"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.parfumo.com/Perfumes/Giorgio_Armani/Armani_Prive__Vetiver_d_Hiver_Vetiver_Babylone",
+      "attribution": "Parfumo — https://www.parfumo.com/Perfumes/Giorgio_Armani/Armani_Prive__Vetiver_d_Hiver_Vetiver_Babylone [非 CC BY 4.0]"
+    },
+    {
+      "id": "armani-prive-jasmin-kusamono",
+      "brand": "Giorgio Armani",
+      "name": "Jasmin Kusamono",
+      "year": 2020,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "floral": 1,
+        "fresh": 0.5
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "green",
+        "fruity"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Nashi Pear",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Lily-of-the-Valley",
+        "Jasmine",
+        "Orange Blossom"
+      ],
+      "base": [
+        "Sandalwood",
+        "Cedarwood"
+      ],
+      "notesAll": [
+        "Nashi Pear",
+        "Pink Pepper",
+        "Lily-of-the-Valley",
+        "Jasmine",
+        "Orange Blossom",
+        "Sandalwood",
+        "Cedarwood"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Giorgio-Armani/Jasmin-Kusamono-58909.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Giorgio-Armani/Jasmin-Kusamono-58909.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "armani-prive-santal-dan-sha",
+      "brand": "Giorgio Armani",
+      "name": "Santal Dan Sha",
+      "year": 2022,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "spicy",
+        "fresh",
+        "creamy"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Cardamom",
+        "Bergamot",
+        "Violet Leaf"
+      ],
+      "heart": [
+        "Elemi",
+        "Olibanum",
+        "Musk"
+      ],
+      "base": [
+        "Sandalwood",
+        "Cedarwood",
+        "Dreamwood"
+      ],
+      "notesAll": [
+        "Cardamom",
+        "Bergamot",
+        "Violet Leaf",
+        "Elemi",
+        "Olibanum",
+        "Musk",
+        "Sandalwood",
+        "Cedarwood",
+        "Dreamwood"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Giorgio-Armani/Santal-Dan-Sha-78477.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Giorgio-Armani/Santal-Dan-Sha-78477.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "armani-my-way",
+      "brand": "Giorgio Armani",
+      "name": "My Way",
+      "year": 2020,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Velvet Sweet",
+      "families": {
+        "amber": 0.15,
+        "floral": 1,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "sweet",
+        "creamy",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Orange Blossom",
+        "Bergamot"
+      ],
+      "heart": [
+        "Tuberose",
+        "Jasmine"
+      ],
+      "base": [
+        "Vanilla",
+        "Musk",
+        "Cedarwood"
+      ],
+      "notesAll": [
+        "Orange Blossom",
+        "Bergamot",
+        "Tuberose",
+        "Jasmine",
+        "Vanilla",
+        "Musk",
+        "Cedarwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Giorgio-Armani/My-Way-62036.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Giorgio-Armani/My-Way-62036.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "creed-original-vetiver",
+      "brand": "Creed",
+      "name": "Original Vétiver",
+      "year": 2004,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.5
+      },
+      "character": [
+        "fresh",
+        "green",
+        "citrusy",
+        "woody"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Bergamot",
+        "Ginger",
+        "Mandarin"
+      ],
+      "heart": [
+        "Vetiver",
+        "Sandalwood",
+        "Iris"
+      ],
+      "base": [
+        "Musk",
+        "Ambergris"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Ginger",
+        "Mandarin",
+        "Vetiver",
+        "Sandalwood",
+        "Iris",
+        "Musk",
+        "Ambergris"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/p/468",
+      "attribution": "Fragrantica — https://www.fragrantica.com/p/468 [非 CC BY 4.0]"
+    },
+    {
+      "id": "bvlgari-eau-parfumee-au-the-blanc",
+      "brand": "Bvlgari",
+      "name": "Eau Parfumée au Thé Blanc",
+      "year": 2003,
+      "concentration": "eau-de-cologne",
+      "concentrationLabelZh": "古龙水 EDC",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "floral": 0.4,
+        "fresh": 1
+      },
+      "character": [
+        "fresh",
+        "musky",
+        "citrusy",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Tea",
+        "Artemisia",
+        "Bergamot",
+        "Orange Blossom",
+        "Bitter Orange"
+      ],
+      "heart": [
+        "Pepper",
+        "Cardamom",
+        "Coriander"
+      ],
+      "base": [
+        "Musk",
+        "Woody Notes",
+        "Jasmine",
+        "Amber",
+        "Rose"
+      ],
+      "notesAll": [
+        "Tea",
+        "Artemisia",
+        "Bergamot",
+        "Orange Blossom",
+        "Bitter Orange",
+        "Pepper",
+        "Cardamom",
+        "Coriander",
+        "Musk",
+        "Woody Notes",
+        "Jasmine",
+        "Amber",
+        "Rose"
+      ],
+      "longevityInferred": 2,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Bvlgari/Eau-Parfumee-au-The-Blanc-145.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Bvlgari/Eau-Parfumee-au-The-Blanc-145.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "jo-malone-english-oak-and-hazelnut",
+      "brand": "Jo Malone London",
+      "name": "English Oak & Hazelnut",
+      "year": 2017,
+      "concentration": "eau-de-cologne",
+      "concentrationLabelZh": "古龙水 EDC",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": null,
+      "families": {
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "earthy",
+        "warm"
+      ],
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Hazelnut"
+      ],
+      "heart": [
+        "Cedarwood"
+      ],
+      "base": [
+        "Oak"
+      ],
+      "notesAll": [
+        "Hazelnut",
+        "Cedarwood",
+        "Oak"
+      ],
+      "longevityInferred": 2,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumica.com/perfumes/33149/english-oak-hazelnut-by-jo-malone-london-for-women-and-men",
+      "attribution": "Perfumica — https://www.perfumica.com/perfumes/33149/english-oak-hazelnut-by-jo-malone-london-for-women-and-men [非 CC BY 4.0]"
+    },
+    {
+      "id": "jo-malone-bitter-mandarin",
+      "brand": "Jo Malone London",
+      "name": "Bitter Mandarin",
+      "year": 2022,
+      "concentration": "eau-de-cologne",
+      "concentrationLabelZh": "古龙水 EDC",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "citrus": 1,
+        "floral": 0.45,
+        "fresh": 0.3
+      },
+      "character": [
+        "citrusy",
+        "fresh",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Mandarin",
+        "Bergamot",
+        "Petitgrain"
+      ],
+      "heart": [
+        "Orange"
+      ],
+      "base": [
+        "Amber",
+        "Iris"
+      ],
+      "notesAll": [
+        "Mandarin",
+        "Bergamot",
+        "Petitgrain",
+        "Orange",
+        "Amber",
+        "Iris"
+      ],
+      "longevityInferred": 2,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Jo-Malone-London/Bitter-Mandarin-72614.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Jo-Malone-London/Bitter-Mandarin-72614.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "frederic-malle-une-rose",
+      "brand": "Frédéric Malle",
+      "name": "Une Rose",
+      "year": 2003,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "earthy",
+        "warm",
+        "rich"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Rose",
+        "Honey",
+        "Wine Lees",
+        "Raspberry",
+        "Pink Pepper",
+        "Coriander",
+        "Juniper"
+      ],
+      "heart": [
+        "Rose",
+        "Geranium",
+        "Truffle",
+        "Violet",
+        "Saffron",
+        "Iris"
+      ],
+      "base": [
+        "Musk",
+        "Patchouli",
+        "Vetiver",
+        "Castoreum",
+        "Oakmoss",
+        "Cedarwood",
+        "Sandalwood",
+        "Vanilla"
+      ],
+      "notesAll": [
+        "Rose",
+        "Honey",
+        "Wine Lees",
+        "Raspberry",
+        "Pink Pepper",
+        "Coriander",
+        "Juniper",
+        "Geranium",
+        "Truffle",
+        "Violet",
+        "Saffron",
+        "Iris",
+        "Musk",
+        "Patchouli",
+        "Vetiver",
+        "Castoreum",
+        "Oakmoss",
+        "Cedarwood",
+        "Sandalwood",
+        "Vanilla"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.kiokuscent.com/perfume/frederic-malle-rose-tonnerre",
+      "attribution": "kiokuscent.com — https://www.kiokuscent.com/perfume/frederic-malle-rose-tonnerre [非 CC BY 4.0]"
+    },
+    {
+      "id": "frederic-malle-bigarade-concentree",
+      "brand": "Frédéric Malle",
+      "name": "Bigarade Concentrée",
+      "year": 2002,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "citrus": 1,
+        "floral": 0.2,
+        "fresh": 0.5
+      },
+      "character": [
+        "citrusy",
+        "fresh",
+        "green",
+        "spicy"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bitter Orange",
+        "Cardamom",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Rose"
+      ],
+      "base": [
+        "Grass",
+        "Hay",
+        "Cedarwood"
+      ],
+      "notesAll": [
+        "Bitter Orange",
+        "Cardamom",
+        "Pink Pepper",
+        "Rose",
+        "Grass",
+        "Hay",
+        "Cedarwood"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.perfumica.com/perfumes/77727/bigarade-concentree-by-frederic-malle-for-women-and-men",
+      "attribution": "Perfumica — https://www.perfumica.com/perfumes/77727/bigarade-concentree-by-frederic-malle-for-women-and-men [非 CC BY 4.0]"
+    },
+    {
+      "id": "frederic-malle-en-passant",
+      "brand": "Frédéric Malle",
+      "name": "En Passant",
+      "year": 2000,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "floral": 1,
+        "fresh": 0.5
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "green",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Orange Leaves",
+        "Cucumber"
+      ],
+      "heart": [
+        "Lilac"
+      ],
+      "base": [
+        "Musk",
+        "Wheat"
+      ],
+      "notesAll": [
+        "Orange Leaves",
+        "Cucumber",
+        "Lilac",
+        "Musk",
+        "Wheat"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.nordstrom.com/s/frederic-malle-en-passant-eau-de-parfum/4497866",
+      "attribution": "Nordstrom — https://www.nordstrom.com/s/frederic-malle-en-passant-eau-de-parfum/4497866 [非 CC BY 4.0]"
+    },
+    {
+      "id": "versace-bright-crystal",
+      "brand": "Versace",
+      "name": "Bright Crystal",
+      "year": 2006,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Orchard Fruit",
+      "families": {
+        "citrus": 0.15,
+        "floral": 1,
+        "gourmand": 0.25
+      },
+      "character": [
+        "floral",
+        "fruity",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Yuzu",
+        "Pomegranate",
+        "Ice"
+      ],
+      "heart": [
+        "Peony",
+        "Lotus",
+        "Magnolia"
+      ],
+      "base": [
+        "Musk",
+        "Mahogany",
+        "Amber"
+      ],
+      "notesAll": [
+        "Yuzu",
+        "Pomegranate",
+        "Ice",
+        "Peony",
+        "Lotus",
+        "Magnolia",
+        "Musk",
+        "Mahogany",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Versace/Bright-Crystal-632.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Versace/Bright-Crystal-632.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "penhaligons-endymion",
+      "brand": "Penhaligon's",
+      "name": "Endymion",
+      "year": 2003,
+      "concentration": "eau-de-cologne",
+      "concentrationLabelZh": "古龙水 EDC",
+      "familySource": "Spice Route",
+      "familySourceSecondary": "Smoke & Leather",
+      "families": {
+        "amber": 0.8,
+        "woody": 0.4
+      },
+      "character": [
+        "spicy",
+        "herbal",
+        "warm",
+        "leathery"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Lavender",
+        "Bergamot",
+        "Sage",
+        "Mandarin"
+      ],
+      "heart": [
+        "Coffee",
+        "Geranium"
+      ],
+      "base": [
+        "Leather",
+        "Cardamom",
+        "Sandalwood",
+        "Vetiver",
+        "Nutmeg",
+        "Myrrh",
+        "Black Pepper",
+        "Musk",
+        "Incense",
+        "Olibanum"
+      ],
+      "notesAll": [
+        "Lavender",
+        "Bergamot",
+        "Sage",
+        "Mandarin",
+        "Coffee",
+        "Geranium",
+        "Leather",
+        "Cardamom",
+        "Sandalwood",
+        "Vetiver",
+        "Nutmeg",
+        "Myrrh",
+        "Black Pepper",
+        "Musk",
+        "Incense",
+        "Olibanum"
+      ],
+      "longevityInferred": 2,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Penhaligon-s/Endymion-4513.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Penhaligon-s/Endymion-4513.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "penhaligons-sartorial",
+      "brand": "Penhaligon's",
+      "name": "Sartorial",
+      "year": 2010,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Smoke & Leather",
+      "families": {
+        "amber": 0.45,
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "herbal",
+        "spicy",
+        "leathery",
+        "woody",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Metallic Notes",
+        "Aldehydes",
+        "Cardamom",
+        "Water Notes",
+        "Black Pepper",
+        "Violet Leaf",
+        "Ginger",
+        "Neroli"
+      ],
+      "heart": [
+        "Lavender",
+        "Beeswax",
+        "Leather",
+        "Linden Blossom",
+        "Cyclamen"
+      ],
+      "base": [
+        "Oakmoss",
+        "Honey",
+        "Patchouli",
+        "Tonka Bean",
+        "Amber",
+        "Vanilla",
+        "Musk",
+        "Myrrh",
+        "Cedarwood",
+        "Gurjan Balsam"
+      ],
+      "notesAll": [
+        "Metallic Notes",
+        "Aldehydes",
+        "Cardamom",
+        "Water Notes",
+        "Black Pepper",
+        "Violet Leaf",
+        "Ginger",
+        "Neroli",
+        "Lavender",
+        "Beeswax",
+        "Leather",
+        "Linden Blossom",
+        "Cyclamen",
+        "Oakmoss",
+        "Honey",
+        "Patchouli",
+        "Tonka Bean",
+        "Amber",
+        "Vanilla",
+        "Musk",
+        "Myrrh",
+        "Cedarwood",
+        "Gurjan Balsam"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Penhaligon-s/Sartorial-10559.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Penhaligon-s/Sartorial-10559.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "penhaligons-the-coveted-duchess-rose",
+      "brand": "Penhaligon's",
+      "name": "The Coveted Duchess Rose",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "floral": 1,
+        "fresh": 0.4,
+        "woody": 0.15
+      },
+      "character": [
+        "floral",
+        "musky",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Mandarin"
+      ],
+      "heart": [
+        "Rose"
+      ],
+      "base": [
+        "Vanilla",
+        "Musk"
+      ],
+      "notesAll": [
+        "Mandarin",
+        "Rose",
+        "Vanilla",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.penhaligons.com/uk/en/p/the-coveted-duchess-rose-eau-de-parfum-75ml--000000000065173409",
+      "attribution": "Penhaligon's 官网 — https://www.penhaligons.com/uk/en/p/the-coveted-duchess-rose-eau-de-parfum-75ml--000000000065173409 [非 CC BY 4.0]"
+    },
+    {
+      "id": "penhaligons-artemisia",
+      "brand": "Penhaligon's",
+      "name": "Artemisia",
+      "year": 2002,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "powdery",
+        "green",
+        "sweet"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Nectarine",
+        "Green Notes"
+      ],
+      "heart": [
+        "Green Apple",
+        "Lily of the Valley",
+        "Jasmine Tea",
+        "Violet",
+        "Vanilla"
+      ],
+      "base": [
+        "Oakmoss",
+        "Sandalwood",
+        "Musk",
+        "Amber",
+        "Vanilla"
+      ],
+      "notesAll": [
+        "Nectarine",
+        "Green Notes",
+        "Green Apple",
+        "Lily of the Valley",
+        "Jasmine Tea",
+        "Violet",
+        "Vanilla",
+        "Oakmoss",
+        "Sandalwood",
+        "Musk",
+        "Amber"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://basenotes.com/fragrances/artemisia-by-penhaligons.10210327",
+      "attribution": "Basenotes — https://basenotes.com/fragrances/artemisia-by-penhaligons.10210327 [非 CC BY 4.0]"
+    },
+    {
+      "id": "celine-parade",
+      "brand": "Celine",
+      "name": "Parade",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "citrus": 1,
+        "fresh": 0.4,
+        "woody": 0.15
+      },
+      "character": [
+        "citrusy",
+        "fresh",
+        "musky",
+        "powdery",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Neroli"
+      ],
+      "heart": [
+        "Oakmoss",
+        "Vetiver"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Neroli",
+        "Oakmoss",
+        "Vetiver",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.celine.com/en-tw/parade-coffret-eau-de-parfum-100ml-and-body-lotion-250ml-6P014C906.37TT.html",
+      "attribution": "Celine 官网 — https://www.celine.com/en-tw/parade-coffret-eau-de-parfum-100ml-and-body-lotion-250ml-6P014C906.37TT.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "celine-reptile",
+      "brand": "Celine",
+      "name": "Reptile",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Smoke & Leather",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "amber": 0.9,
+        "fresh": 0.1,
+        "woody": 0.5
+      },
+      "character": [
+        "leathery",
+        "woody",
+        "spicy",
+        "musky",
+        "powdery"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Cedarwood",
+        "Black Pepper"
+      ],
+      "heart": [
+        "Leather",
+        "Oakmoss"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Cedarwood",
+        "Black Pepper",
+        "Leather",
+        "Oakmoss",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Celine/Reptile-57924.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Celine/Reptile-57924.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "celine-black-tie",
+      "brand": "Celine",
+      "name": "Black Tie",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Powder Veil",
+      "familySourceSecondary": "Wood & Root",
+      "families": {
+        "amber": 0.2,
+        "floral": 0.9,
+        "fresh": 0.1,
+        "woody": 0.5
+      },
+      "character": [
+        "powdery",
+        "sweet",
+        "woody",
+        "musky"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Iris"
+      ],
+      "heart": [
+        "Cedarwood",
+        "Oakmoss"
+      ],
+      "base": [
+        "Vanilla",
+        "Musk"
+      ],
+      "notesAll": [
+        "Iris",
+        "Cedarwood",
+        "Oakmoss",
+        "Vanilla",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Celine/Black-Tie-57925.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Celine/Black-Tie-57925.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "celine-nightclubbing",
+      "brand": "Celine",
+      "name": "Nightclubbing",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Powder Veil",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "amber": 0.2,
+        "floral": 0.9,
+        "fresh": 0.5
+      },
+      "character": [
+        "powdery",
+        "green",
+        "smoky",
+        "musky"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "night",
+        "evening"
+      ],
+      "top": [
+        "Galbanum"
+      ],
+      "heart": [
+        "Iris",
+        "Patchouli"
+      ],
+      "base": [
+        "Vanilla",
+        "Oakmoss",
+        "Musk"
+      ],
+      "notesAll": [
+        "Galbanum",
+        "Iris",
+        "Patchouli",
+        "Vanilla",
+        "Oakmoss",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Celine/Nightclubbing-57926.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Celine/Nightclubbing-57926.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "celine-eau-de-californie",
+      "brand": "Celine",
+      "name": "Eau de Californie",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 0.45,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "powdery",
+        "fresh",
+        "smoky"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot"
+      ],
+      "heart": [
+        "Palo Santo",
+        "Iris"
+      ],
+      "base": [
+        "Oakmoss",
+        "Patchouli"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Palo Santo",
+        "Iris",
+        "Oakmoss",
+        "Patchouli"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Celine/Eau-de-Californie-57923.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Celine/Eau-de-Californie-57923.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-un-jardin-en-mediterranee",
+      "brand": "Hermès",
+      "name": "Un Jardin en Méditerranée",
+      "year": 2003,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 0.4,
+        "fresh": 1
+      },
+      "character": [
+        "green",
+        "fresh",
+        "citrusy",
+        "woody"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin"
+      ],
+      "heart": [
+        "Orange Blossom",
+        "Oleander"
+      ],
+      "base": [
+        "Fig Leaf",
+        "Cypress",
+        "Cedarwood",
+        "Juniper",
+        "Pistachio",
+        "Musk"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin",
+        "Orange Blossom",
+        "Oleander",
+        "Fig Leaf",
+        "Cypress",
+        "Cedarwood",
+        "Juniper",
+        "Pistachio",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Hermes/Un-Jardin-en-Mediterranee-19.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Hermes/Un-Jardin-en-Mediterranee-19.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "dior-jadore",
+      "brand": "Dior",
+      "name": "J'adore",
+      "year": 1999,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": null,
+      "families": {
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "creamy"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pear",
+        "Melon",
+        "Magnolia",
+        "Peach",
+        "Mandarin",
+        "Bergamot"
+      ],
+      "heart": [
+        "Jasmine",
+        "Lily of the Valley",
+        "Tuberose",
+        "Freesia",
+        "Rose",
+        "Orchid",
+        "Violet",
+        "Plum"
+      ],
+      "base": [
+        "Musk",
+        "Vanilla",
+        "Cedarwood",
+        "Blackberry"
+      ],
+      "notesAll": [
+        "Pear",
+        "Melon",
+        "Magnolia",
+        "Peach",
+        "Mandarin",
+        "Bergamot",
+        "Jasmine",
+        "Lily of the Valley",
+        "Tuberose",
+        "Freesia",
+        "Rose",
+        "Orchid",
+        "Violet",
+        "Plum",
+        "Musk",
+        "Vanilla",
+        "Cedarwood",
+        "Blackberry"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 11,
+      "sourceUrl": "https://www.scento.com/perfumes/jadore-dior",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "acqua-di-parma-mirto-di-panarea",
+      "brand": "Acqua di Parma",
+      "name": "Mirto di Panarea",
+      "year": 2008,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 0.4,
+        "fresh": 1
+      },
+      "character": [
+        "herbal",
+        "fresh",
+        "citrusy",
+        "green"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Myrtle",
+        "Basil",
+        "Lemon",
+        "Bergamot"
+      ],
+      "heart": [
+        "Sea Notes",
+        "Jasmine",
+        "Rose"
+      ],
+      "base": [
+        "Lentisk",
+        "Juniper",
+        "Cedarwood",
+        "Amber"
+      ],
+      "notesAll": [
+        "Myrtle",
+        "Basil",
+        "Lemon",
+        "Bergamot",
+        "Sea Notes",
+        "Jasmine",
+        "Rose",
+        "Lentisk",
+        "Juniper",
+        "Cedarwood",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.harrods.com/en-tw/p/acqua-di-parma-mirto-di-panarea-gift-set-000000000000316002",
+      "attribution": "Harrods — https://www.harrods.com/en-tw/p/acqua-di-parma-mirto-di-panarea-gift-set-000000000000316002 [非 CC BY 4.0]"
+    },
+    {
+      "id": "chloe-atelier-des-fleurs-cedrus",
+      "brand": "Chloé",
+      "name": "Atelier des Fleurs Cedrus",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 0.4,
+        "fresh": 0.2,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "spicy",
+        "earthy",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Cardamom",
+        "Bergamot",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Rose",
+        "Cassia"
+      ],
+      "base": [
+        "Vetiver",
+        "Sandalwood",
+        "Cedarwood"
+      ],
+      "notesAll": [
+        "Cardamom",
+        "Bergamot",
+        "Pink Pepper",
+        "Rose",
+        "Cassia",
+        "Vetiver",
+        "Sandalwood",
+        "Cedarwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.nordstrom.com/s/atelier-des-fleurs-cedrus-eau-de-parfum/5400343",
+      "attribution": "Nordstrom — https://www.nordstrom.com/s/atelier-des-fleurs-cedrus-eau-de-parfum/5400343 [非 CC BY 4.0]"
+    },
+    {
+      "id": "chloe-atelier-des-fleurs-magnolia-alba",
+      "brand": "Chloé",
+      "name": "Atelier des Fleurs Magnolia Alba",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 1,
+        "fresh": 0.15
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "creamy",
+        "clean"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin"
+      ],
+      "heart": [
+        "Magnolia",
+        "Rose"
+      ],
+      "base": [
+        "Ambrette",
+        "Akigalawood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Lemon",
+        "Mandarin",
+        "Magnolia",
+        "Rose",
+        "Ambrette",
+        "Akigalawood",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.nordstrom.com/s/atelier-des-fleurs-magnolia-alba-solid-perfume/8371408",
+      "attribution": "Nordstrom — https://www.nordstrom.com/s/atelier-des-fleurs-magnolia-alba-solid-perfume/8371408 [非 CC BY 4.0]"
+    },
+    {
+      "id": "chloe-atelier-des-fleurs-jasminum-sambac",
+      "brand": "Chloé",
+      "name": "Atelier des Fleurs Jasminum Sambac",
+      "year": 2019,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": null,
+      "families": {
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "green",
+        "creamy"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Gardenia",
+        "Green Notes"
+      ],
+      "heart": [
+        "Jasmine",
+        "Hedione"
+      ],
+      "base": [
+        "Vetiver",
+        "Ambroxan",
+        "Musk"
+      ],
+      "notesAll": [
+        "Gardenia",
+        "Green Notes",
+        "Jasmine",
+        "Hedione",
+        "Vetiver",
+        "Ambroxan",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.nordstrom.com/s/atelier-des-fleurs-jasminum-sambac-eau-de-parfum/5400342",
+      "attribution": "Nordstrom — https://www.nordstrom.com/s/atelier-des-fleurs-jasminum-sambac-eau-de-parfum/5400342 [非 CC BY 4.0]"
+    },
+    {
+      "id": "yves-saint-laurent-black-opium",
+      "brand": "Yves Saint Laurent",
+      "name": "Black Opium",
+      "year": 2014,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Velvet Sweet",
+      "familySourceSecondary": null,
+      "families": {
+        "amber": 0.3,
+        "gourmand": 1
+      },
+      "character": [
+        "sweet",
+        "warm",
+        "floral",
+        "creamy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Pear",
+        "Pink Pepper",
+        "Orange Blossom"
+      ],
+      "heart": [
+        "Coffee",
+        "Jasmine",
+        "Bitter Almond",
+        "Licorice"
+      ],
+      "base": [
+        "Vanilla",
+        "Patchouli",
+        "Cashmere Wood",
+        "Cedarwood"
+      ],
+      "notesAll": [
+        "Pear",
+        "Pink Pepper",
+        "Orange Blossom",
+        "Coffee",
+        "Jasmine",
+        "Bitter Almond",
+        "Licorice",
+        "Vanilla",
+        "Patchouli",
+        "Cashmere Wood",
+        "Cedarwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 14,
+      "sourceUrl": "https://www.scento.com/perfumes/black-opium-yves-saint-laurent",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "yves-saint-laurent-tuxedo",
+      "brand": "Yves Saint Laurent",
+      "name": "Tuxedo",
+      "year": 2015,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Spice Route",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.8,
+        "woody": 0.4
+      },
+      "character": [
+        "spicy",
+        "warm",
+        "sweet",
+        "earthy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Violet Leaf",
+        "Coriander",
+        "Bergamot"
+      ],
+      "heart": [
+        "Rose",
+        "Black Pepper",
+        "Lily of the Valley"
+      ],
+      "base": [
+        "Patchouli",
+        "Vanilla",
+        "Ambergris"
+      ],
+      "notesAll": [
+        "Violet Leaf",
+        "Coriander",
+        "Bergamot",
+        "Rose",
+        "Black Pepper",
+        "Lily of the Valley",
+        "Patchouli",
+        "Vanilla",
+        "Ambergris"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.yslbeauty.co.uk/fragrances/le-vestiaire-des-parfums/tuxedo-eau-de-parfum/3614274184785.html",
+      "attribution": "YSL Beauty 官网 — https://www.yslbeauty.co.uk/fragrances/le-vestiaire-des-parfums/tuxedo-eau-de-parfum/3614274184785.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "serge-lutens-nuit-de-cellophane",
+      "brand": "Serge Lutens",
+      "name": "Nuit de Cellophane",
+      "year": 2009,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Orchard Fruit",
+      "families": {
+        "citrus": 0.15,
+        "floral": 1,
+        "gourmand": 0.25
+      },
+      "character": [
+        "floral",
+        "fruity",
+        "sweet"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Mandarin",
+        "Green Notes"
+      ],
+      "heart": [
+        "Osmanthus",
+        "Jasmine",
+        "Lily",
+        "Carnation"
+      ],
+      "base": [
+        "Almond",
+        "Honey",
+        "Musk",
+        "Sandalwood"
+      ],
+      "notesAll": [
+        "Mandarin",
+        "Green Notes",
+        "Osmanthus",
+        "Jasmine",
+        "Lily",
+        "Carnation",
+        "Almond",
+        "Honey",
+        "Musk",
+        "Sandalwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.ferwer.com/nuit-de-cellophane-eau-de-parfum-for-women",
+      "attribution": "ferwer.com — https://www.ferwer.com/nuit-de-cellophane-eau-de-parfum-for-women [非 CC BY 4.0]"
+    },
+    {
+      "id": "serge-lutens-santal-majuscule",
+      "brand": "Serge Lutens",
+      "name": "Santal Majuscule",
+      "year": 2012,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Velvet Sweet",
+      "families": {
+        "amber": 0.15,
+        "fresh": 0.2,
+        "gourmand": 0.5,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "creamy",
+        "sweet",
+        "powdery"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Rose"
+      ],
+      "heart": [
+        "Cacao"
+      ],
+      "base": [
+        "Sandalwood"
+      ],
+      "notesAll": [
+        "Rose",
+        "Cacao",
+        "Sandalwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://parfumeriedusoleildor.com/en/products/santal-majuscule-eau-de-parfum-spray",
+      "attribution": "parfumeriedusoleildor.com — https://parfumeriedusoleildor.com/en/products/santal-majuscule-eau-de-parfum-spray [非 CC BY 4.0]"
+    },
+    {
+      "id": "frederic-malle-leau-dhiver",
+      "brand": "Frédéric Malle",
+      "name": "L'Eau d'Hiver",
+      "year": 2003,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Powder Veil",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "amber": 0.1,
+        "floral": 1
+      },
+      "character": [
+        "powdery",
+        "musky",
+        "floral",
+        "sweet"
+      ],
+      "seasons": [
+        "winter",
+        "spring",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Bergamot",
+        "Green Notes",
+        "Pink Pepper",
+        "Lemon",
+        "Calamus",
+        "Grapefruit"
+      ],
+      "heart": [
+        "Heliotrope",
+        "Iris",
+        "Violet",
+        "Hawthorn",
+        "Honey",
+        "Lily of the Valley",
+        "Jasmine",
+        "Orange Blossom",
+        "Rose",
+        "Ylang-Ylang"
+      ],
+      "base": [
+        "Musk",
+        "Angelica",
+        "Hay",
+        "Cedarwood",
+        "Sandalwood",
+        "Tonka Bean",
+        "Benzoin",
+        "Amber"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Green Notes",
+        "Pink Pepper",
+        "Lemon",
+        "Calamus",
+        "Grapefruit",
+        "Heliotrope",
+        "Iris",
+        "Violet",
+        "Hawthorn",
+        "Honey",
+        "Lily of the Valley",
+        "Jasmine",
+        "Orange Blossom",
+        "Rose",
+        "Ylang-Ylang",
+        "Musk",
+        "Angelica",
+        "Hay",
+        "Cedarwood",
+        "Sandalwood",
+        "Tonka Bean",
+        "Benzoin",
+        "Amber"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Frederic-Malle/L-Eau-d-Hiver-2797.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Frederic-Malle/L-Eau-d-Hiver-2797.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "serge-lutens-lorpheline",
+      "brand": "Serge Lutens",
+      "name": "L'Orpheline",
+      "year": 2014,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Smoke & Leather",
+      "familySourceSecondary": "Skin Musk",
+      "families": {
+        "amber": 0.9,
+        "woody": 0.4
+      },
+      "character": [
+        "smoky",
+        "musky",
+        "powdery"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Incense"
+      ],
+      "heart": [
+        "Incense"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Incense",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://fragologist.buzz/fragrances/serge-lutens/l-orpheline/",
+      "attribution": "fragologist.buzz — https://fragologist.buzz/fragrances/serge-lutens/l-orpheline/ [非 CC BY 4.0]"
+    },
+    {
+      "id": "serge-lutens-sa-majeste-la-rose",
+      "brand": "Serge Lutens",
+      "name": "Sa Majesté la Rose",
+      "year": 2000,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Velvet Sweet",
+      "families": {
+        "amber": 0.15,
+        "floral": 1,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "sweet",
+        "spicy",
+        "musky"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Clove"
+      ],
+      "heart": [
+        "Rose",
+        "Honey"
+      ],
+      "base": [
+        "Guaiac Wood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Clove",
+        "Rose",
+        "Honey",
+        "Guaiac Wood",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://basenotes.com/fragrances/sa-majeste-la-rose-by-serge-lutens.10213052",
+      "attribution": "Basenotes — https://basenotes.com/fragrances/sa-majeste-la-rose-by-serge-lutens.10213052 [非 CC BY 4.0]"
+    },
+    {
+      "id": "hermes-un-jardin-sur-la-lagune",
+      "brand": "Hermès",
+      "name": "Un Jardin sur la Lagune",
+      "year": 2019,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Salt & Mineral",
+      "families": {
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "salty"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Magnolia",
+        "Pittosporum"
+      ],
+      "heart": [
+        "Sea Notes",
+        "Lily"
+      ],
+      "base": [
+        "Cedarwood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Magnolia",
+        "Pittosporum",
+        "Sea Notes",
+        "Lily",
+        "Cedarwood",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Hermes/Un-Jardin-Sur-La-Lagune-53373.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Hermes/Un-Jardin-Sur-La-Lagune-53373.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "diptyque-lombre-dans-leau",
+      "brand": "Diptyque",
+      "name": "L'Ombre dans l'Eau",
+      "year": 1983,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Petal Garden",
+      "families": {
+        "floral": 0.5,
+        "fresh": 1
+      },
+      "character": [
+        "green",
+        "fruity",
+        "floral",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Black Currant Leaf",
+        "Bergamot"
+      ],
+      "heart": [
+        "Rose",
+        "Black Currant"
+      ],
+      "base": [
+        "Ambergris",
+        "Musk"
+      ],
+      "notesAll": [
+        "Black Currant Leaf",
+        "Bergamot",
+        "Rose",
+        "Black Currant",
+        "Ambergris",
+        "Musk"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://perfumdle.com/en/parfum/diptyque-lombre-dans-leau/",
+      "attribution": "perfumdle.com — https://perfumdle.com/en/parfum/diptyque-lombre-dans-leau/ [非 CC BY 4.0]"
+    },
+    {
+      "id": "gucci-flora-gorgeous-gardenia",
+      "brand": "Gucci",
+      "name": "Flora Gorgeous Gardenia",
+      "year": 2021,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "sweet",
+        "fruity"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pear Blossom",
+        "Red Berries",
+        "Mandarin"
+      ],
+      "heart": [
+        "Gardenia",
+        "Jasmine",
+        "Frangipani"
+      ],
+      "base": [
+        "Brown Sugar",
+        "Patchouli"
+      ],
+      "notesAll": [
+        "Pear Blossom",
+        "Red Berries",
+        "Mandarin",
+        "Gardenia",
+        "Jasmine",
+        "Frangipani",
+        "Brown Sugar",
+        "Patchouli"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Gucci/Flora-Gorgeous-Gardenia-68578.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Gucci/Flora-Gorgeous-Gardenia-68578.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "prada-paradoxe",
+      "brand": "Prada",
+      "name": "Paradoxe",
+      "year": 2022,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "floral": 1
+      },
+      "character": [
+        "floral",
+        "amber",
+        "musky",
+        "creamy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pear",
+        "Tangerine",
+        "Bergamot"
+      ],
+      "heart": [
+        "Orange Blossom",
+        "Neroli",
+        "Jasmine"
+      ],
+      "base": [
+        "Vanilla",
+        "Amber",
+        "Musk",
+        "Benzoin"
+      ],
+      "notesAll": [
+        "Pear",
+        "Tangerine",
+        "Bergamot",
+        "Orange Blossom",
+        "Neroli",
+        "Jasmine",
+        "Vanilla",
+        "Amber",
+        "Musk",
+        "Benzoin"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 28,
+      "sourceUrl": "https://www.scento.com/perfumes/prada-paradoxe-prada",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "kilian-apple-brandy-on-the-rocks",
+      "brand": "Kilian Paris",
+      "name": "Apple Brandy on the Rocks",
+      "year": 2021,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Amber & Resin",
+      "families": {
+        "amber": 0.5,
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "fruity",
+        "sweet",
+        "warm",
+        "woody"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Cardamom",
+        "Bergamot"
+      ],
+      "heart": [
+        "Apple",
+        "Rum",
+        "Brandy",
+        "Pineapple",
+        "Vanilla",
+        "Oakmoss"
+      ],
+      "base": [
+        "Cedarwood",
+        "Ambroxan"
+      ],
+      "notesAll": [
+        "Cardamom",
+        "Bergamot",
+        "Apple",
+        "Rum",
+        "Brandy",
+        "Pineapple",
+        "Vanilla",
+        "Oakmoss",
+        "Cedarwood",
+        "Ambroxan"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/By-Kilian/Apple-Brandy-on-the-Rocks-68326.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/By-Kilian/Apple-Brandy-on-the-Rocks-68326.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "miu-miu-miu-miu",
+      "brand": "Miu Miu",
+      "name": "Miu Miu",
+      "year": 2015,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "floral": 0.5,
+        "fresh": 1
+      },
+      "character": [
+        "floral",
+        "green",
+        "fresh",
+        "musky"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Lily of the Valley",
+        "Bergamot",
+        "Lemon"
+      ],
+      "heart": [
+        "Green Notes",
+        "Rose",
+        "Jasmine",
+        "Black Currant",
+        "Peach"
+      ],
+      "base": [
+        "Akigalawood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Lily of the Valley",
+        "Bergamot",
+        "Lemon",
+        "Green Notes",
+        "Rose",
+        "Jasmine",
+        "Black Currant",
+        "Peach",
+        "Akigalawood",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Miu-Miu/Miu-Miu-31468.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Miu-Miu/Miu-Miu-31468.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "miu-miu-leau-bleue",
+      "brand": "Miu Miu",
+      "name": "L'Eau Bleue",
+      "year": 2017,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "floral": 0.5,
+        "fresh": 1
+      },
+      "character": [
+        "floral",
+        "fresh",
+        "green"
+      ],
+      "seasons": [
+        "spring"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Lily of the Valley"
+      ],
+      "heart": [
+        "Honeysuckle",
+        "Green Notes",
+        "Jasmine",
+        "Rose"
+      ],
+      "base": [
+        "Akigalawood",
+        "Musk"
+      ],
+      "notesAll": [
+        "Lily of the Valley",
+        "Honeysuckle",
+        "Green Notes",
+        "Jasmine",
+        "Rose",
+        "Akigalawood",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Miu-Miu/Miu-Miu-L-Eau-Bleue-42720.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Miu-Miu/Miu-Miu-L-Eau-Bleue-42720.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "le-labo-fleur-doranger-27",
+      "brand": "Le Labo",
+      "name": "Fleur d'Oranger 27",
+      "year": 2006,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "White Bloom",
+      "familySourceSecondary": "Sunlit Citrus",
+      "families": {
+        "citrus": 0.5,
+        "floral": 1,
+        "fresh": 0.15
+      },
+      "character": [
+        "floral",
+        "citrusy",
+        "fresh",
+        "musky"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Lemon"
+      ],
+      "heart": [
+        "Orange Blossom",
+        "Petitgrain"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Lemon",
+        "Orange Blossom",
+        "Petitgrain",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrancex.com/products/le-labo/le-labo-fleur-d-oranger-27-perfume",
+      "attribution": "FragranceX — https://www.fragrancex.com/products/le-labo/le-labo-fleur-d-oranger-27-perfume [非 CC BY 4.0]"
+    },
+    {
+      "id": "to-summer-kunlun-zhuxue",
+      "brand": "观夏 (To Summer)",
+      "name": "Cedarwood 昆仑煮雪",
+      "year": 2021,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Wood & Root",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "floral": 0.2,
+        "fresh": 0.5,
+        "woody": 1
+      },
+      "character": [
+        "woody",
+        "green",
+        "fresh",
+        "earthy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Bergamot",
+        "Juniper",
+        "Pine",
+        "Cypress"
+      ],
+      "heart": [
+        "Jasmine",
+        "Cedarwood",
+        "Rose"
+      ],
+      "base": [
+        "Cedarwood",
+        "Amber",
+        "Guaiac Wood"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Juniper",
+        "Pine",
+        "Cypress",
+        "Jasmine",
+        "Cedarwood",
+        "Rose",
+        "Amber",
+        "Guaiac Wood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.Fragrantica.com/perfume/To-Summer-guan-xia/Cedarwood-72948.html",
+      "attribution": "Fragrantica — https://www.Fragrantica.com/perfume/To-Summer-guan-xia/Cedarwood-72948.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "to-summer-osmanthus-yihe-jingui",
+      "brand": "观夏 (To Summer)",
+      "name": "Osmanthus 颐和金桂",
+      "year": 2021,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "White Bloom",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "floral",
+        "fruity",
+        "sweet",
+        "fresh"
+      ],
+      "seasons": [
+        "autumn",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bitter Orange",
+        "Peach",
+        "Green Notes"
+      ],
+      "heart": [
+        "Osmanthus",
+        "Rose",
+        "Jasmine",
+        "Violet"
+      ],
+      "base": [
+        "Amber",
+        "Musk"
+      ],
+      "notesAll": [
+        "Bitter Orange",
+        "Peach",
+        "Green Notes",
+        "Osmanthus",
+        "Rose",
+        "Jasmine",
+        "Violet",
+        "Amber",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/To-Summer-guan-xia/Osmanthus-yi-he-jin-gui-72947.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/To-Summer-guan-xia/Osmanthus-yi-he-jin-gui-72947.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "chabaud-lait-concentre",
+      "brand": "Chabaud",
+      "name": "Lait Concentré",
+      "year": 2014,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Velvet Sweet",
+      "familySourceSecondary": null,
+      "families": {
+        "amber": 0.3,
+        "gourmand": 1
+      },
+      "character": [
+        "sweet",
+        "creamy",
+        "warm"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Milk"
+      ],
+      "heart": [
+        "Coconut"
+      ],
+      "base": [
+        "Caramel"
+      ],
+      "notesAll": [
+        "Milk",
+        "Coconut",
+        "Caramel"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Chabaud-Maison-de-Parfum/Lait-Concentre-30551.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Chabaud-Maison-de-Parfum/Lait-Concentre-30551.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "etat-libre-dorange-you-or-someone-like-you",
+      "brand": "Etat Libre d'Orange",
+      "name": "You or Someone Like You",
+      "year": 2017,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "citrus": 1,
+        "floral": 0.2,
+        "fresh": 0.5
+      },
+      "character": [
+        "fresh",
+        "green",
+        "citrusy",
+        "clean"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Mint",
+        "Grapefruit",
+        "Bergamot",
+        "Anise"
+      ],
+      "heart": [
+        "Green Notes",
+        "Black Currant",
+        "Rose",
+        "Hedione"
+      ],
+      "base": [
+        "Musk"
+      ],
+      "notesAll": [
+        "Mint",
+        "Grapefruit",
+        "Bergamot",
+        "Anise",
+        "Green Notes",
+        "Black Currant",
+        "Rose",
+        "Hedione",
+        "Musk"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://beta.fragrantica.com/perfume/Etat-Libre-d-Orange/You-Or-Someone-Like-You-43531.html",
+      "attribution": "Fragrantica — https://beta.fragrantica.com/perfume/Etat-Libre-d-Orange/You-Or-Someone-Like-You-43531.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "etat-libre-dorange-i-am-trash",
+      "brand": "Etat Libre d'Orange",
+      "name": "I Am Trash - Les Fleurs du Déchet",
+      "year": 2018,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Petal Garden",
+      "families": {
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "fruity",
+        "fresh",
+        "floral",
+        "woody"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Apple",
+        "Bitter Orange",
+        "Mandarin",
+        "Lemongrass"
+      ],
+      "heart": [
+        "Rose",
+        "Iso E Super",
+        "Strawberry"
+      ],
+      "base": [
+        "Cedarwood",
+        "Sandalwood",
+        "Akigalawood"
+      ],
+      "notesAll": [
+        "Apple",
+        "Bitter Orange",
+        "Mandarin",
+        "Lemongrass",
+        "Rose",
+        "Iso E Super",
+        "Strawberry",
+        "Cedarwood",
+        "Sandalwood",
+        "Akigalawood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.etatlibredorange.com/products/les-fleurs-du-dechet-i-am-trash",
+      "attribution": "Etat Libre d'Orange 官网 — https://www.etatlibredorange.com/products/les-fleurs-du-dechet-i-am-trash [非 CC BY 4.0]"
+    },
+    {
+      "id": "etat-libre-dorange-hermann-a-mes-cotes",
+      "brand": "Etat Libre d'Orange",
+      "name": "Hermann à mes Côtés me Paraissait une Ombre",
+      "year": 2015,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Smoke & Leather",
+      "families": {
+        "amber": 0.45,
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "green",
+        "earthy",
+        "spicy",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "autumn"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Black Pepper",
+        "Galbanum",
+        "Black Currant"
+      ],
+      "heart": [
+        "Incense",
+        "Geosmin",
+        "Rose"
+      ],
+      "base": [
+        "Vetiver",
+        "Patchouli",
+        "Ambroxan"
+      ],
+      "notesAll": [
+        "Black Pepper",
+        "Galbanum",
+        "Black Currant",
+        "Incense",
+        "Geosmin",
+        "Rose",
+        "Vetiver",
+        "Patchouli",
+        "Ambroxan"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.etatlibredorange.com/collections/woody/products/hermann-a-mes-cotes-me-paraissait-une-ombre",
+      "attribution": "Etat Libre d'Orange 官网 — https://www.etatlibredorange.com/collections/woody/products/hermann-a-mes-cotes-me-paraissait-une-ombre [非 CC BY 4.0]"
+    },
+    {
+      "id": "ralph-lauren-polo",
+      "brand": "Ralph Lauren",
+      "name": "Polo",
+      "year": 1978,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Green Leaf",
+      "familySourceSecondary": "Smoke & Leather",
+      "families": {
+        "amber": 0.45,
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "green",
+        "herbal",
+        "woody",
+        "leathery",
+        "earthy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Juniper",
+        "Basil",
+        "Artemisia",
+        "Caraway",
+        "Coriander",
+        "Bergamot"
+      ],
+      "heart": [
+        "Pine",
+        "Leather",
+        "Chamomile",
+        "Black Pepper",
+        "Carnation",
+        "Geranium",
+        "Jasmine",
+        "Rose"
+      ],
+      "base": [
+        "Tobacco",
+        "Oakmoss",
+        "Patchouli",
+        "Cedarwood",
+        "Vetiver",
+        "Musk",
+        "Amber"
+      ],
+      "notesAll": [
+        "Juniper",
+        "Basil",
+        "Artemisia",
+        "Caraway",
+        "Coriander",
+        "Bergamot",
+        "Pine",
+        "Leather",
+        "Chamomile",
+        "Black Pepper",
+        "Carnation",
+        "Geranium",
+        "Jasmine",
+        "Rose",
+        "Tobacco",
+        "Oakmoss",
+        "Patchouli",
+        "Cedarwood",
+        "Vetiver",
+        "Musk",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Ralph-Lauren/polo-890.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Ralph-Lauren/polo-890.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "tom-ford-oud-wood",
+      "brand": "Tom Ford",
+      "name": "Oud Wood",
+      "year": 2007,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Spice Route",
+      "familySourceSecondary": null,
+      "families": {
+        "amber": 0.8,
+        "woody": 0.4
+      },
+      "character": [
+        "warm",
+        "spicy",
+        "sweet",
+        "earthy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Rosewood",
+        "Cardamom",
+        "Sichuan Pepper"
+      ],
+      "heart": [
+        "Oud",
+        "Sandalwood",
+        "Vetiver"
+      ],
+      "base": [
+        "Tonka Bean",
+        "Vanilla",
+        "Amber"
+      ],
+      "notesAll": [
+        "Rosewood",
+        "Cardamom",
+        "Sichuan Pepper",
+        "Oud",
+        "Sandalwood",
+        "Vetiver",
+        "Tonka Bean",
+        "Vanilla",
+        "Amber"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 4,
+      "sourceUrl": "https://www.scento.com/perfumes/oud-wood-tom-ford",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "tom-ford-soleil-blanc",
+      "brand": "Tom Ford",
+      "name": "Soleil Blanc",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Velvet Sweet",
+      "familySourceSecondary": null,
+      "families": {
+        "amber": 0.3,
+        "gourmand": 1
+      },
+      "character": [
+        "warm",
+        "sweet",
+        "citrusy",
+        "floral"
+      ],
+      "seasons": [
+        "autumn",
+        "winter",
+        "spring"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Pistachio",
+        "Bergamot",
+        "Cardamom",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Tuberose",
+        "Ylang-Ylang",
+        "Jasmine"
+      ],
+      "base": [
+        "Coconut",
+        "Amber",
+        "Tonka Bean",
+        "Benzoin"
+      ],
+      "notesAll": [
+        "Pistachio",
+        "Bergamot",
+        "Cardamom",
+        "Pink Pepper",
+        "Tuberose",
+        "Ylang-Ylang",
+        "Jasmine",
+        "Coconut",
+        "Amber",
+        "Tonka Bean",
+        "Benzoin"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": 119,
+      "sourceUrl": "https://www.scento.com/perfumes/soleil-blanc-tom-ford",
+      "attribution": "Scento — https://www.scento.com/perfume-database (CC BY 4.0)"
+    },
+    {
+      "id": "acca-kappa-muschio-bianco",
+      "brand": "Acca Kappa",
+      "name": "Muschio Bianco (White Moss)",
+      "year": 2012,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Skin Musk",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "fresh": 0.8,
+        "woody": 0.3
+      },
+      "character": [
+        "clean",
+        "musky",
+        "fresh",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Juniper",
+        "Lemon",
+        "Bergamot",
+        "Citrus"
+      ],
+      "heart": [
+        "Lavender",
+        "Aldehydes",
+        "Cardamom",
+        "Woody Notes"
+      ],
+      "base": [
+        "Musk",
+        "Oakmoss",
+        "Cedarwood",
+        "Amber"
+      ],
+      "notesAll": [
+        "Juniper",
+        "Lemon",
+        "Bergamot",
+        "Citrus",
+        "Lavender",
+        "Aldehydes",
+        "Cardamom",
+        "Woody Notes",
+        "Musk",
+        "Oakmoss",
+        "Cedarwood",
+        "Amber"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://accakappa.com/en/it/products/eau-de-parfum-muschio-bianco?id=variant_01K17VJX5VXNTR0J9AXKFGF914",
+      "attribution": "Acca Kappa 官网 — https://accakappa.com/en/it/products/eau-de-parfum-muschio-bianco?id=variant_01K17VJX5VXNTR0J9AXKFGF914 [非 CC BY 4.0]"
+    },
+    {
+      "id": "kilian-roses-on-ice",
+      "brand": "Kilian Paris",
+      "name": "Roses on Ice",
+      "year": 2020,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Petal Garden",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "floral": 1,
+        "fresh": 0.5
+      },
+      "character": [
+        "fresh",
+        "green",
+        "floral",
+        "clean"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Cucumber",
+        "Juniper",
+        "Lime"
+      ],
+      "heart": [
+        "Rose"
+      ],
+      "base": [
+        "Musk",
+        "Sandalwood"
+      ],
+      "notesAll": [
+        "Cucumber",
+        "Juniper",
+        "Lime",
+        "Rose",
+        "Musk",
+        "Sandalwood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/By-Kilian/roses-on-ice-62616.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/By-Kilian/roses-on-ice-62616.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "kilian-moonlight-in-heaven",
+      "brand": "Kilian Paris",
+      "name": "Moonlight in Heaven",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Orchard Fruit",
+      "familySourceSecondary": "Velvet Sweet",
+      "families": {
+        "amber": 0.15,
+        "citrus": 0.3,
+        "floral": 0.7,
+        "gourmand": 0.5
+      },
+      "character": [
+        "fruity",
+        "creamy",
+        "sweet",
+        "fresh"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day",
+        "evening"
+      ],
+      "top": [
+        "Grapefruit",
+        "Lemon",
+        "Pink Pepper"
+      ],
+      "heart": [
+        "Mango",
+        "Coconut",
+        "Rice"
+      ],
+      "base": [
+        "Vetiver",
+        "Tonka Bean"
+      ],
+      "notesAll": [
+        "Grapefruit",
+        "Lemon",
+        "Pink Pepper",
+        "Mango",
+        "Coconut",
+        "Rice",
+        "Vetiver",
+        "Tonka Bean"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/By-Kilian/Moonlight-in-Heaven-36088.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/By-Kilian/Moonlight-in-Heaven-36088.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "kilian-smoke-for-the-soul",
+      "brand": "Kilian Paris",
+      "name": "Smoke for the Soul",
+      "year": 2014,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Smoke & Leather",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "amber": 0.45,
+        "floral": 0.4,
+        "fresh": 1,
+        "woody": 0.2
+      },
+      "character": [
+        "smoky",
+        "green",
+        "herbal",
+        "woody"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Grapefruit",
+        "Eucalyptus",
+        "Cardamom"
+      ],
+      "heart": [
+        "Cannabis",
+        "Mate",
+        "Tobacco"
+      ],
+      "base": [
+        "Birch",
+        "Cashmere Wood"
+      ],
+      "notesAll": [
+        "Grapefruit",
+        "Eucalyptus",
+        "Cardamom",
+        "Cannabis",
+        "Mate",
+        "Tobacco",
+        "Birch",
+        "Cashmere Wood"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/By-Kilian/Smoke-for-the-Soul-25993.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/By-Kilian/Smoke-for-the-Soul-25993.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "kilian-bamboo-harmony",
+      "brand": "Kilian Paris",
+      "name": "Bamboo Harmony",
+      "year": 2012,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Sunlit Citrus",
+      "familySourceSecondary": "Green Leaf",
+      "families": {
+        "citrus": 1,
+        "floral": 0.2,
+        "fresh": 0.5
+      },
+      "character": [
+        "fresh",
+        "green",
+        "citrusy",
+        "clean"
+      ],
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Bergamot",
+        "Neroli",
+        "Bitter Orange"
+      ],
+      "heart": [
+        "Tea",
+        "Bamboo",
+        "Mate",
+        "Mimosa",
+        "Spices"
+      ],
+      "base": [
+        "Fig Leaf",
+        "Holly",
+        "Oakmoss"
+      ],
+      "notesAll": [
+        "Bergamot",
+        "Neroli",
+        "Bitter Orange",
+        "Tea",
+        "Bamboo",
+        "Mate",
+        "Mimosa",
+        "Spices",
+        "Fig Leaf",
+        "Holly",
+        "Oakmoss"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/By-Kilian/Bamboo-Harmony-14330.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/By-Kilian/Bamboo-Harmony-14330.html [非 CC BY 4.0]"
+    },
+    {
+      "id": "clean-warm-cotton",
+      "brand": "CLEAN",
+      "name": "Warm Cotton [Reserve Blend]",
+      "year": 2016,
+      "concentration": "eau-de-parfum",
+      "concentrationLabelZh": "淡香精 EDP",
+      "familySource": "Skin Musk",
+      "familySourceSecondary": "Powder Veil",
+      "families": {
+        "amber": 0.1,
+        "floral": 0.45,
+        "fresh": 0.8,
+        "woody": 0.3
+      },
+      "character": [
+        "clean",
+        "musky",
+        "fresh",
+        "powdery"
+      ],
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "day"
+      ],
+      "top": [
+        "Aldehydes",
+        "Ginger",
+        "Sea Notes"
+      ],
+      "heart": [
+        "Green Notes",
+        "Floral Notes",
+        "Mint",
+        "Black Pepper"
+      ],
+      "base": [
+        "Musk",
+        "Vetiver",
+        "Incense"
+      ],
+      "notesAll": [
+        "Aldehydes",
+        "Ginger",
+        "Sea Notes",
+        "Green Notes",
+        "Floral Notes",
+        "Mint",
+        "Black Pepper",
+        "Musk",
+        "Vetiver",
+        "Incense"
+      ],
+      "longevityInferred": 4,
+      "popularityRank": null,
+      "sourceUrl": "https://www.cleanbeauty.com/products/clean-reserve-warm-cotton",
+      "attribution": "Clean Beauty Collective 官网 — https://www.cleanbeauty.com/products/clean-reserve-warm-cotton [非 CC BY 4.0]"
+    },
+    {
+      "id": "juicy-couture-dirty-english",
+      "brand": "Juicy Couture",
+      "name": "Dirty English for Men",
+      "year": 2008,
+      "concentration": "eau-de-toilette",
+      "concentrationLabelZh": "淡香水 EDT",
+      "familySource": "Smoke & Leather",
+      "familySourceSecondary": "Spice Route",
+      "families": {
+        "amber": 0.9,
+        "woody": 0.4
+      },
+      "character": [
+        "leathery",
+        "woody",
+        "spicy",
+        "earthy"
+      ],
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "timesOfDay": [
+        "evening",
+        "night"
+      ],
+      "top": [
+        "Cypress",
+        "Mandarin",
+        "Cardamom",
+        "Bergamot",
+        "Caraway",
+        "Cumin"
+      ],
+      "heart": [
+        "Leather",
+        "Cedarwood",
+        "Sandalwood",
+        "Vetiver",
+        "Marjoram"
+      ],
+      "base": [
+        "Oud",
+        "Ebony Wood",
+        "Musk",
+        "Oakmoss",
+        "Amber"
+      ],
+      "notesAll": [
+        "Cypress",
+        "Mandarin",
+        "Cardamom",
+        "Bergamot",
+        "Caraway",
+        "Cumin",
+        "Leather",
+        "Cedarwood",
+        "Sandalwood",
+        "Vetiver",
+        "Marjoram",
+        "Oud",
+        "Ebony Wood",
+        "Musk",
+        "Oakmoss",
+        "Amber"
+      ],
+      "longevityInferred": 3,
+      "popularityRank": null,
+      "sourceUrl": "https://www.fragrantica.com/perfume/Juicy-Couture/Dirty-English-for-Men-2701.html",
+      "attribution": "Fragrantica — https://www.fragrantica.com/perfume/Juicy-Couture/Dirty-English-for-Men-2701.html [非 CC BY 4.0]"
     }
   ]
 }

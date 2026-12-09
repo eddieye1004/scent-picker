@@ -207,6 +207,17 @@ Attribution: Scento — https://www.scento.com/perfume-database
 
 ---
 
+## 八之三、补充数据的两式署名（2026-12-09 起）
+
+2026-12-09 解冻并库时新增 85 支补充条目。经逐支核查，Scento 库内无同款可重取（其在线条目多为无三调平铺香调，不满足本项目三调齐全的收录口径），故按 Eddie 2026-12-09 裁定的「混合」方案处理：
+
+- **A 式（Scento 数据）**：原库 1388 支 + 补充中 7 支 Scento 来源条目，`attribution` 仍为 `Scento — https://www.scento.com/perfume-database (CC BY 4.0)`，`meta.attribution` / `meta.license` 不变，只描述这部分数据。
+- **B 式（如实署名）**：其余 78 支来自 Fragrantica、Parfumo、Basenotes、品牌官网等非 CC BY 来源，`attribution` 写作「真实来源名 — 来源链接 [非 CC BY 4.0]」，显式声明其**不**在 CC BY 4.0 授权之内；这些条目只收录事实性香调数据，不含任何来源站的描述性原文（仍受第三节与 60 字符长句扫描约束）。
+
+`scripts/lib/qa-checks.mjs` 第 7 节与 `scripts/test-scoring.mjs` 的 T9 按此两式校验：不合两式任一者一律 FAIL；`scripts/test-compliance.mjs` 含对应的负向用例（缺标记、只有标记无来源名与链接，均须被抓住）。
+
+---
+
 ## 九、如何报告问题
 
 如果你是该数据集的作者或权利人，认为本项目使用超出了 CC BY 4.0 的许可范围：

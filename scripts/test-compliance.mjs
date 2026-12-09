@@ -59,6 +59,24 @@ const cases = [
     expect: 'attribution',
   },
   {
+    name: '非 CC BY 署名缺显式标记（只有来源名+链接，2026-12-09 混合口径）',
+    build: () => {
+      const d = clone(baseD);
+      d.perfumes[2].attribution = 'Fragrantica — https://www.fragrantica.com/perfume/X.html';
+      return d;
+    },
+    expect: 'attribution',
+  },
+  {
+    name: '非 CC BY 署名只有标记、没有来源名与链接（2026-12-09 混合口径）',
+    build: () => {
+      const d = clone(baseD);
+      d.perfumes[2].attribution = '[非 CC BY 4.0]';
+      return d;
+    },
+    expect: 'attribution',
+  },
+  {
     name: '清空某瓶前调（三调承诺无法兑现）',
     build: () => {
       const d = clone(baseD);

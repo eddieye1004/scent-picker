@@ -78,9 +78,16 @@ check('T7 dislikedNotes 为负', WEIGHTS.dislikedNotes < 0);
 check('T8 全部有 sourceUrl',
   perfumes.every((p) => typeof p.sourceUrl === 'string' && p.sourceUrl.startsWith('http')));
 
-/* T9 不存在编造字段：每瓶必须携带 CC BY 归属 */
-check('T9 全部带 attribution',
-  perfumes.every((p) => typeof p.attribution === 'string' && p.attribution.includes('Scento')));
+/* T9 署名口径（2026-12-09 修订，Eddie「混合」裁定）：每瓶 attribution 必须是
+   A 式 Scento CC BY 4.0，或 B 式「真实来源名 + 链接 + [非 CC BY 4.0] 标记」。
+   与 scripts/lib/qa-checks.mjs 第 7 节同一口径，两处须同步改。 */
+const attrOkT9 = (a) => {
+  if (typeof a !== 'string') return false;
+  if (a.includes('非 CC BY')) return /https:\/\//.test(a);
+  return a.includes('Scento') && a.includes('CC BY 4.0');
+};
+check('T9 全部带合规 attribution',
+  perfumes.every((p) => attrOkT9(p.attribution)));
 
 /* T10 家族覆盖：每个家族至少 8 瓶可达（否则选到该情绪会空） */
 const reach = {};

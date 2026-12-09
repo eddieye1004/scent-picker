@@ -78,11 +78,29 @@ export function runChecks(D, T, opts = {}) {
     note(reach[f.id] >= 8, `家族 ${f.zh} 只有 ${reach[f.id]} 瓶可达（要求 >=8）`);
   }
 
-  /* 7 可溯源 */
+  /* 7 可溯源 + 署名口径
+     2026-12-09 修订（Eddie 裁定「混合」方案）：能从 Scento 重取的重取，
+     重取不到的如实署名。署名自此分两式，两者之外一律 FAIL：
+       A 式（Scento 数据）：含 Scento 与 CC BY 4.0，且不带非 CC BY 标记；
+       B 式（如实署名）：真实来源名 + https 链接 + 显式标记 [非 CC BY 4.0]。
+     判定先认 B 式标记（含「非 CC BY」）再认 A 式 —— B 式文本里同样有
+     "CC BY 4.0" 子串，不先分流就会误判。与 test-scoring.mjs 的 T9 同口径，
+     两处须同步改。 */
   const badUrl = ps.filter((p) => !/^https:\/\//.test(String(p.sourceUrl || '')));
   note(badUrl.length === 0, `sourceUrl 异常: ${badUrl.map((p) => p.id).join(', ')}`);
-  const badAttr = ps.filter((p) => !String(p.attribution || '').includes('CC BY 4.0'));
-  note(badAttr.length === 0, `attribution 缺 CC BY: ${badAttr.map((p) => p.id).join(', ')}`);
+  const attrOk = (a) => {
+    const s = String(a || '');
+    if (s.includes('非 CC BY')) {
+      if (!/https:\/\//.test(s)) return false;
+      const namePart = s.replace(/https?:\/\/\S+/g, '')
+        .replace('[非 CC BY 4.0]', '')
+        .replace(/[—\-\s]/g, '');
+      return namePart.length >= 2;
+    }
+    return s.includes('Scento') && s.includes('CC BY 4.0');
+  };
+  const badAttr = ps.filter((p) => !attrOk(p.attribution));
+  note(badAttr.length === 0, `attribution 署名不合格（须为 Scento CC BY 4.0 式或「来源名+链接+[非 CC BY 4.0]」式）: ${badAttr.map((p) => p.id).join(', ')}`);
 
   /* 7b 合规硬约束：description 必须为 0
      COMPLIANCE.md 声称"上游全部带 description，我们整字段丢弃"。
